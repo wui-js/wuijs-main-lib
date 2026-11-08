@@ -4,7 +4,7 @@
 
 # WUILanguage
 
-Versión: `0.9`
+Versión: `0.10`
 
 Utilidades para el manejo de interfaces con distintos lenguajes. Permite cargar archivos de idioma en formato JS o JSON y actualizar dinámicamente el contenido de los elementos HTML según el idioma seleccionado.
 
@@ -12,7 +12,7 @@ Utilidades para el manejo de interfaces con distintos lenguajes. Permite cargar 
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/language/wui-language-0.9.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/language/wui-language-0.9.js) |
+| JS   | [src/wui-js/main/language/wui-language-0.10.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/language/wui-language-0.10.js) |
 
 ## Constructor
 
@@ -135,7 +135,7 @@ nav select {
 Cabecera HTML:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/language/wui-language-0.9.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/language/wui-language-0.10.js"></script>
 ```
 
 Código HTML:
@@ -230,7 +230,7 @@ const language = new WUILanguage({
 	mode: "json",
 	fixedDictionary: {
 		"{app}": "WUI/JS",
-		"{version}": "0.16.1"
+		"{version}": "0.17.0"
 	},
 	langDictionary: {
 		en: {
@@ -244,7 +244,7 @@ const language = new WUILanguage({
 
 language.load();
 // titles.welcome -> "Hola, bienvenido a WUI/JS"
-// texts.version  -> "Versión 0.16.1 de WUI/JS"
+// texts.version  -> "Versión 0.17.0 de WUI/JS"
 ```
 
 > [!IMPORTANT]

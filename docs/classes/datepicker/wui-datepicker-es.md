@@ -4,7 +4,7 @@
 
 # WUIDatepicker
 
-Versión: `0.14`
+Versión: `0.15`
 
 Componente para la implementación de entradas de datos de tipo fecha basada en el elemento HTML `<input type="date">`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de entradas de datos de tipo fecha basada en 
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/datepicker/wui-datepicker-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.14.js) |
-| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.14.css) |
-| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.14.root.css) |
+| JS   | [src/wui-js/main/datepicker/wui-datepicker-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.15.js) |
+| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.15.css) |
+| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.15.root.css) |
 
 ## Constructor
 
@@ -35,7 +35,7 @@ Componente para la implementación de entradas de datos de tipo fecha basada en 
 | monthsNames   | `array`    | `[]`                 | (get/set)<br><br>Nombres personalizados para los meses. Si se define, sobrescribe los nombres generados por `locale`. |
 | weekDaysNames | `array`    | `[]`                 | (get/set)<br><br>Nombres personalizados para los días de la semana. Si se define, sobrescribe los nombres generados por `locale`. |
 | texts         | `object`   | `{}`                 | (get/set)<br><br>Textos personalizados para los botones y mensajes del componente. |
-| openDirection | `string`   | `"down"`             | (get/set)<br><br>Dirección de apertura del calendario.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo. |
+| openDirection | `string`   | `"auto"`             | (get/set)<br><br>Dirección de apertura del calendario.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo.<br>• `"auto"`, hacia abajo si cabe completo; si no, hacia el lado con más espacio. Se evalúa al abrir, considerando los contenedores con desplazamiento. En móvil se abre como modal. |
 | boxAlign      | `string`   | `"left"`             | (get/set)<br><br>Alineación horizontal del calendario respecto a la entrada de datos.<br><br>Valores:<br>• `"left"`, izquierda.<br>• `"center"`, centro.<br>• `"right"`, derecha. |
 | hidden        | `boolean`  | `false`              | (get/set)<br><br>Define si el componente está en modo oculto. Cuando el componente está en modo oculto no se despliega la previsualización del valor y sólo se puede acceder al calendario vía el método `open()`. |
 | enabled       | `boolean`  | `true`               | (get/set)<br><br>Define si la entrada de datos está habilitada. |
@@ -85,11 +85,14 @@ Componente para la implementación de entradas de datos de tipo fecha basada en 
 | `--wui-datepicker-viewinput-textcolor-out`       | Color del texto de los campos de entrada de visualización en estado normal. |
 | `--wui-datepicker-viewinput-textcolor-over`      | Color del texto de los campos de entrada de visualización en estado hover. |
 | `--wui-datepicker-viewinput-textcolor-disabled`  | Color del texto de los campos de entrada de visualización en estado deshabilitado. |
+| `--wui-datepicker-viewinput-textsize`            | Tamaño del texto de los campos de visualización. |
 | `--wui-datepicker-box-shadowcolor`               | Color de la sombra del calendario desplegable. |
 | `--wui-datepicker-box-shadowopacity`             | Opacidad de la sombra del calendario desplegable. |
 | `--wui-datepicker-box-borderradius`              | Radio de borde del calendario desplegable. |
 | `--wui-datepicker-box-bordercolor`               | Color del borde del calendario desplegable. |
 | `--wui-datepicker-box-bgcolor`                   | Color de fondo del calendario desplegable. |
+| `--wui-datepicker-box-filter`                    | Filtro de fondo (`backdrop-filter`) de la caja del calendario. |
+| `--wui-datepicker-box-textsize`                  | Tamaño del texto del período, de la fila de año y de los botones de la caja. |
 | `--wui-datepicker-box-period-iconsize`           | Tamaño del icono del selector de periodo (mes/año) del calendario. |
 | `--wui-datepicker-box-period-iconcolor-out`      | Color del icono del selector de periodo del calendario en estado normal. |
 | `--wui-datepicker-box-period-iconcolor-over`     | Color del icono del selector de periodo del calendario en estado hover. |
@@ -109,15 +112,23 @@ Componente para la implementación de entradas de datos de tipo fecha basada en 
 | `--wui-datepicker-box-month-textcolor-out`       | Color del texto de los meses del calendario en estado normal. |
 | `--wui-datepicker-box-month-textcolor-over`      | Color del texto de los meses del calendario en estado hover. |
 | `--wui-datepicker-box-month-textcolor-selected`  | Color del texto del mes seleccionado del calendario. |
+| `--wui-datepicker-box-month-textsize`            | Tamaño del texto de los meses. |
+| `--wui-datepicker-box-week-textsize`             | Tamaño del texto de los días de la semana. |
 | `--wui-datepicker-box-day-bgcolor-today`         | Color de fondo del día actual del calendario. |
 | `--wui-datepicker-box-day-bgcolor-over`          | Color de fondo de los días del calendario en estado hover. |
 | `--wui-datepicker-box-day-bgcolor-selected`      | Color de fondo del día seleccionado del calendario. |
 | `--wui-datepicker-box-day-textcolor-out`         | Color del texto de los días del calendario en estado normal. |
 | `--wui-datepicker-box-day-textcolor-over`        | Color del texto de los días del calendario en estado hover. |
 | `--wui-datepicker-box-day-textcolor-selected`    | Color del texto del día seleccionado del calendario. |
+| `--wui-datepicker-box-day-textsize`              | Tamaño del texto de los días. |
 | `--wui-datepicker-box-button-textcolor-out`      | Color del texto de los botones del calendario en estado normal. |
 | `--wui-datepicker-box-button-textcolor-over`     | Color del texto de los botones del calendario en estado hover. |
 | `--wui-datepicker-mobile-overlay-bgcolor`        | Color de fondo del overlay en modo móvil (ancho de pantalla menor a 768px). |
+| `--wui-datepicker-mobile-viewinput-textsize`     | Tamaño del texto de los campos de visualización en modo móvil. |
+| `--wui-datepicker-mobile-box-textsize`           | Tamaño del texto del período, de la fila de año y de los botones en modo móvil y en modo `hidden`. |
+| `--wui-datepicker-mobile-box-month-textsize`     | Tamaño del texto de los meses en modo móvil y en modo `hidden`. |
+| `--wui-datepicker-mobile-box-week-textsize`      | Tamaño del texto de los días de la semana en modo móvil y en modo `hidden`. |
+| `--wui-datepicker-mobile-box-day-textsize`       | Tamaño del texto de los días en modo móvil y en modo `hidden`. |
 
 ## Implementación
 
@@ -155,9 +166,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.14.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.14.css">
-<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.14.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.css">
+<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.js"></script>
 ```
 
 Código HTML:
@@ -185,7 +196,7 @@ const init = () => {
 		//monthsNames: [],
 		//weekDaysNames: [],
 		//texts: {},
-		//openDirection: "down",
+		//openDirection: "auto",
 		//boxAlign: "left",
 		//hidden: false,
 		//enabled: true,

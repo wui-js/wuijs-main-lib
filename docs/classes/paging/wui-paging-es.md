@@ -4,7 +4,7 @@
 
 # WUIPaging
 
-Versión: `0.12`
+Versión: `0.13`
 
 Componente para la implementación de vistas accesibles paginadamente con transiciones animadas.
 
@@ -12,9 +12,9 @@ Componente para la implementación de vistas accesibles paginadamente con transi
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/paging/wui-paging-0.12.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.12.js) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.12.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.12.css) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.12.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.12.root.css) |
+| JS   | [src/wui-js/main/paging/wui-paging-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.js) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.css) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.root.css) |
 
 ## Constructor
 
@@ -113,9 +113,9 @@ body {
 Cabecera HTML:
 
 ```html
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.12.root.css">
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.12.css">
-<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.12.js"></script>
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.root.css">
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.css">
+<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.13.js"></script>
 ```
 
 Código HTML:

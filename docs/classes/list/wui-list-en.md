@@ -4,7 +4,7 @@
 
 # WUIList
 
-Version: `0.12`
+Version: `0.13`
 
 Component for the implementation of data lists and buttons for each row optionally.
 
@@ -12,9 +12,9 @@ Component for the implementation of data lists and buttons for each row optional
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/list/wui-list-0.12.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.12.js) |
-| CSS  | [src/wui-js/main/list/wui-list-0.12.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.12.css) |
-| CSS  | [src/wui-js/main/list/wui-list-0.12.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.12.root.css) |
+| JS   | [src/wui-js/main/list/wui-list-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.js) |
+| CSS  | [src/wui-js/main/list/wui-list-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.css) |
+| CSS  | [src/wui-js/main/list/wui-list-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.root.css) |
 
 ## Constructor
 
@@ -53,7 +53,8 @@ Component for the implementation of data lists and buttons for each row optional
 | data         | `array`   | `[]`          | Array with the contents of the cells in the row. |
 | innerContent | `string`  | `undefined`   | Optional inner row content, displayed at the bottom of the row. |
 | innerOpened  | `boolean` | `false`       | Initial opening of optional inner row content. |
-| buttons      | `array`   | `[]`          | Array of button options for the row, in the same order as the `buttons` property. Each item accepts the `iconClass` (`string`), `bgcolor` (`string`) and `enabled` (`boolean`) options, which take precedence over the same options defined in **Row Button Options**. |
+| buttons      | `array`   | `[]`          | Array of button options for the row, in the same order as the `buttons` property. Each item accepts the `iconClass` (`string`), `bgcolor` (`string`), `danger` (`boolean`) and `enabled` (`boolean`) options, which take precedence over the same options defined in **Row Button Options**. |
+| over         | `boolean` | `true`        | Defines whether the row shows the hover/focus state (`--wui-list-row-bgcolor-over`, `--wui-list-row-textcolor-over`) and the pointer cursor. When `false`, adds the `non-over` class to the row. |
 | enabled      | `boolean` | `true`        | Defines whether the row is enabled. |
 
 ## Row Button Options
@@ -62,11 +63,12 @@ Component for the implementation of data lists and buttons for each row optional
 | --------- | ------------------- | ------------- | ----------- |
 | iconClass | `string\|function`  | `undefined`   | CSS styles that define the row button icon. This option can optionally be used with the [WUIIcon](../icon/wui-icon-en.md) library by using the `wui-icon` style in conjunction with a specific icon style. |
 | bgcolor   | `string\|function`  | `undefined`   | Background color in CSS compatible format. |
+| danger    | `boolean\|function` | `false`       | Marks the button as destructive and applies the `--wui-list-button-bgcolor-danger` background color. `bgcolor` takes precedence. |
 | enabled   | `boolean\|function` | `true`        | Defines whether the button is enabled. |
 | onClick   | `function`          | `null`        | Function run when the button is clicked. It receives the parameters `index`, corresponding to the row position starting from `0`; and `id`, corresponding to the row's unique identifier. |
 
 > [!IMPORTANT]
-> Options that accept optional function values ​​(`iconClass`, `bgcolor` and `enabled`) receive the parameters `index`, corresponding to the row position starting from `0`; and `id`, corresponding to the row's unique identifier.
+> Options that accept optional function values ​​(`iconClass`, `bgcolor`, `danger` and `enabled`) receive the parameters `index`, corresponding to the row position starting from `0`; and `id`, corresponding to the row's unique identifier.
 
 > [!NOTE]
 > When the list defines row buttons, dragging a row to the left slides it to reveal its buttons and dragging it to the right closes it. The click that ends a drag does not execute `onClick`. The slide animation respects the `prefers-reduced-motion` preference.
@@ -95,12 +97,13 @@ Component for the implementation of data lists and buttons for each row optional
 
 | Variable                             | Description |
 | ------------------------------------ | ----------- |
-| `--wui-list-shadowcolor`             | Shadow color for the list. |
+| `--wui-list-shadow`                  | Shadow of the list (`box-shadow`). |
 | `--wui-list-borderradius`            | Border radius for the list. |
 | `--wui-list-borderwidth`             | Border width for the list. |
 | `--wui-list-bordercolor`             | Border color for the list. |
 | `--wui-list-scroll-bgcolor-out`      | Background color of the scrollbar in normal state. |
 | `--wui-list-scroll-bgcolor-over`     | Background color of the scrollbar in hover/active state. |
+| `--wui-list-textsize`                | Text size of the list. |
 | `--wui-list-row-height`              | Height of list rows. |
 | `--wui-list-row-borderwidth`         | Border width for rows. |
 | `--wui-list-row-bordercolor-out`     | Border color of rows in normal state. |
@@ -122,7 +125,9 @@ Component for the implementation of data lists and buttons for each row optional
 | `--wui-list-button-horizontalmargin` | Horizontal margin between row buttons. |
 | `--wui-list-button-borderradius`     | Border radius for row buttons. |
 | `--wui-list-button-bgcolor-enabled`  | Background color of row buttons in enabled state. |
+| `--wui-list-button-bgcolor-danger`   | Background color of destructive row buttons. Applied with the `danger` button option. |
 | `--wui-list-button-bgcolor-disabled` | Background color of row buttons in disabled state. |
+| `--wui-list-mobile-textsize`         | Text size of the list in mobile mode. |
 
 ## Implementation
 
@@ -187,11 +192,11 @@ footer {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.12.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.12.css">
-<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.12.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.css">
+<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.13.js"></script>
 ```
 
 HTML code:
@@ -259,7 +264,7 @@ const init = () => {
 			enabled: true
 		}, {
 			iconClass: "wui-icon trash-fill",
-			bgcolor: "#f44343",
+			bgcolor: "#ef4444",
 			onClick: (index, id) => {
 				output.textContent = `Click delete button - index: ${index}, id: ${id}`;
 			},

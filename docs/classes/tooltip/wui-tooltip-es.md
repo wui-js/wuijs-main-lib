@@ -4,7 +4,7 @@
 
 # WUITooltip
 
-Versión: `0.6`
+Versión: `0.7`
 
 Componente para la implementación de textos de información emergente (tooltip).
 
@@ -12,9 +12,9 @@ Componente para la implementación de textos de información emergente (tooltip)
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/tooltip/wui-tooltip-0.6.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tooltip/wui-tooltip-0.6.js) |
-| CSS  | [src/wui-js/main/tooltip/wui-tooltip-0.6.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tooltip/wui-tooltip-0.6.css) |
-| CSS  | [src/wui-js/main/tooltip/wui-tooltip-0.6.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tooltip/wui-tooltip-0.6.root.css) |
+| JS   | [src/wui-js/main/tooltip/wui-tooltip-0.7.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tooltip/wui-tooltip-0.7.js) |
+| CSS  | [src/wui-js/main/tooltip/wui-tooltip-0.7.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tooltip/wui-tooltip-0.7.css) |
+| CSS  | [src/wui-js/main/tooltip/wui-tooltip-0.7.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tooltip/wui-tooltip-0.7.root.css) |
 
 ## Constructor
 
@@ -45,6 +45,7 @@ Componente para la implementación de textos de información emergente (tooltip)
 | `--wui-tooltip-open-delay` | Retraso antes de que aparezca el tooltip. |
 | `--wui-tooltip-bgcolor`    | Color de fondo del tooltip. |
 | `--wui-tooltip-textcolor`  | Color del texto del tooltip. |
+| `--wui-tooltip-textsize`   | Tamaño del texto del tooltip. |
 
 ## Implementación
 
@@ -89,9 +90,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tooltip/wui-tooltip-0.6.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tooltip/wui-tooltip-0.6.css">
-<script type="text/javascript" src="/libraries/wui-js/main/tooltip/wui-tooltip-0.6.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.css">
+<script type="text/javascript" src="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.js"></script>
 ```
 
 Código HTML:

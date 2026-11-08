@@ -1,7 +1,7 @@
 /*
  * @file wui.js
  * @class WUI
- * @version 0.16.1
+ * @version 0.17.0
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
@@ -15,14 +15,14 @@
 		const getParams = get.split("&");
 		const jsParams = {};
 		const cacheBuster = Date.now();
-		const version = "0.16.1";
+		const version = "0.17.0";
 		const libraries = {};
 		const createResource = (tag, attributes) => {
 			return new Promise((resolve, reject) => {
 				const resource = document.createElement(tag);
 				Object.assign(resource, attributes);
 				resource.onload = () => resolve(resource);
-				resource.onerror = () => reject(new Error(`WUI loading resource error: ${attributes.src || attributes.href}`));
+				resource.onerror = () => reject(new Error(`resource ${attributes.src || attributes.href} could not be loaded`));
 				document.head.appendChild(resource);
 			});
 		};
@@ -274,6 +274,36 @@
 			"form": { v: "0.15" },
 			"avatarpicker": { v: "0.2" }
 		});
+		libraries["0.17.0"] = Object.assign({}, libraries["0.16.1"], {
+			"cookie": { v: "0.6", css: false },
+			"head": { v: "0.6", css: false },
+			"body": { v: "0.11", css: false },
+			"language": { v: "0.10", css: false },
+			"scrolly": { v: "0.9" },
+			"icon": { v: "0.15" },
+			"fade": { v: "0.8", css: false },
+			"tooltip": { v: "0.7" },
+			"modal": { v: "0.14" },
+			"paging": { v: "0.13" },
+			"slider": { v: "0.11" },
+			"tabs": { v: "0.8" },
+			"menubar": { v: "0.11" },
+			"tree": { v: "0.3" },
+			"list": { v: "0.13" },
+			"table": { v: "0.14" },
+			"form": { v: "0.16" },
+			"format": { v: "0.8", css: false },
+			"selectpicker": { v: "0.16" },
+			"datepicker": { v: "0.15" },
+			"timepicker": { v: "0.14" },
+			"colorpicker": { v: "0.15" },
+			"avatarpicker": { v: "0.3" },
+			"switch": { v: "0.11" },
+			"intensity": { v: "0.8" },
+			"button": { v: "0.17" },
+			"codebox": { v: "0.3", sheets: ["styles"] },
+			"markdown": { v: "0.3", sheets: ["texts"] }
+		});
 		const tasks = [];
 		let ver = version;
 		let cls = "";
@@ -304,6 +334,13 @@
 						}));
 					}
 					if (lib.css !== false) {
+						(lib.sheets || []).forEach(sheet => {
+							tasks.push(createResource("link", {
+								href: `${dir}${name}/wui-${name}-${lib.v}.${sheet}.css?_=${cacheBuster}`,
+								type: "text/css",
+								rel: "stylesheet"
+							}));
+						});
 						tasks.push(createResource("link", {
 							href: `${dir}${name}/wui-${name}-${lib.v}.css?_=${cacheBuster}`,
 							type: "text/css",
@@ -326,7 +363,7 @@
 			} else {
 				window.addEventListener("DOMContentLoaded", onLoad);
 			}
-		}).catch(error => console.error("WUI loading error:", error));
+		}).catch(error => console.error(`WUIJS: ${error.message}`));
 	}
 	const onLoad = () => {
 		const event = new CustomEvent("wuiLoad");

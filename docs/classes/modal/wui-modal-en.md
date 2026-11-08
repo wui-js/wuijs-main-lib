@@ -4,7 +4,7 @@
 
 # WUIModal
 
-Version: `0.13`
+Version: `0.14`
 
 Component for the implementation of dialog boxes (type `message`) and pop-up windows (type `page`).
 
@@ -12,9 +12,9 @@ Component for the implementation of dialog boxes (type `message`) and pop-up win
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/modal/wui-modal-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.13.js) |
-| CSS  | [src/wui-js/main/modal/wui-modal-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.13.css) |
-| CSS  | [src/wui-js/main/modal/wui-modal-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.13.root.css) |
+| JS   | [src/wui-js/main/modal/wui-modal-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.js) |
+| CSS  | [src/wui-js/main/modal/wui-modal-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.css) |
+| CSS  | [src/wui-js/main/modal/wui-modal-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.root.css) |
 
 ## Constructor
 
@@ -77,29 +77,39 @@ Component for the implementation of dialog boxes (type `message`) and pop-up win
 | ---------------------------------------------------- | ----------- |
 | `--wui-modal-transition-delay`                       | Duration of the modal transitions. The `open()`, `maximize()` and `close()` methods assign it on the container element from the `transitionDelay` property. |
 | `--wui-modal-overlay-bgcolor`                        | Background color of the modal overlay. |
+| `--wui-modal-box-shadow`                             | Shadow (`box-shadow`) of the modal box, also in slide pages (`slidepage`). |
 | `--wui-modal-box-borderwidth`                        | Border width of the modal box. |
 | `--wui-modal-box-bordercolor`                        | Border color of the modal box. |
 | `--wui-modal-box-borderradius`                       | Border radius of the modal box. |
 | `--wui-modal-box-bgcolor`                            | Background color of the modal box. |
+| `--wui-modal-box-filter`                             | Backdrop filter (`backdrop-filter`) of the modal box. |
 | `--wui-modal-back-textcolor`                         | Text color of the back button. |
+| `--wui-modal-back-textsize`                          | Text size of the back button. |
 | `--wui-modal-close-bgcolor`                          | Background color of the close button. |
 | `--wui-modal-topbar-height`                          | Height of the modal top bar. |
 | `--wui-modal-title-textfont`                         | Font of the modal title text. |
 | `--wui-modal-title-textcase`                         | Text transformation of the title (uppercase, lowercase, none). |
 | `--wui-modal-title-textcolor`                        | Text color of the modal title. |
+| `--wui-modal-title-textsize`                         | Text size of the modal title. |
 | `--wui-modal-body-scroll-bgcolor-out`                | Scrollbar color of the body in normal state. |
 | `--wui-modal-body-scroll-bgcolor-over`               | Scrollbar color of the body in hover state. |
+| `--wui-modal-body-textsize`                          | Text size of the modal body. |
+| `--wui-modal-body-text-textsize`                     | Text size of the paragraphs of the body `.text` block. |
 | `--wui-modal-footer-bordercolor`                     | Border color of the modal footer. |
-| `--wui-modal-button-submit-bgcolor-mobile`           | Background color of the submit button in mobile mode. |
-| `--wui-modal-button-submit-textcolor-mobile`         | Text color of the submit button in mobile mode. |
-| `--wui-modal-button-warning-textcolor-mobile`        | Text color of the warning button in mobile mode. |
+| `--wui-modal-footer-justify`                         | Horizontal alignment of the modal footer buttons on desktop (`justify-content`). |
+| `--wui-modal-footer-horizontalmargin`                | Outer horizontal margin of the first and last visible buttons of the modal footer on desktop. |
+| `--wui-modal-mobile-button-submit-bgcolor`           | Background color of the submit button in mobile mode. |
+| `--wui-modal-mobile-button-submit-textcolor`         | Text color of the submit button in mobile mode. |
+| `--wui-modal-mobile-button-danger-textcolor`         | Text color of the danger button in mobile mode. |
 | `--wui-modal-message-box-width`                      | Width of the message type modal box. |
 | `--wui-modal-message-box-bgcolor`                    | Background color of the message type modal box. |
 | `--wui-modal-message-box-textcolor`                  | Text color of the message type modal box. |
-| `--wui-modal-message-linkcolor`                      | Link color in the message type modal. |
+| `--wui-modal-message-text-textsize`                  | Text size of the paragraphs and lists of the `message` type modal. |
 | `--wui-modal-message-mobile-box-width`               | Width of the message type modal box in mobile mode. |
 | `--wui-modal-message-mobile-footer-bordercolor`      | Footer border color of the message type modal in mobile mode. |
 | `--wui-modal-message-mobile-button-bordercolor`      | Button border color of the message type modal in mobile mode. |
+| `--wui-modal-message-linkcolor`                      | Link color in the message type modal. |
+| `--wui-modal-message-link-textsize`                  | Text size of the footer link of the `message` type modal. |
 | `--wui-modal-page-box-width`                         | Width of the page type modal box. |
 | `--wui-modal-page-box-height`                        | Height of the page type modal box. |
 | `--wui-modal-page-box-borderradius`                  | Border radius of the page type modal box. |
@@ -113,6 +123,11 @@ Component for the implementation of dialog boxes (type `message`) and pop-up win
 | `--wui-modal-slidepage-box-margin`                   | Margin of the slide page type modal box. |
 | `--wui-modal-mobile-page-box-topmargin`              | Top margin of the page type modal box in mobile mode. |
 | `--wui-modal-mobile-page-box-borderradius-maximized` | Border radius of the maximized page type modal box in mobile mode. |
+| `--wui-modal-mobile-box-filter`                      | Backdrop filter of the modal box in mobile mode. |
+| `--wui-modal-mobile-back-textsize`                   | Text size of the back button in mobile mode. |
+| `--wui-modal-mobile-body-textsize`                   | Text size of the modal body in mobile mode. |
+| `--wui-modal-mobile-body-text-textsize`              | Text size of the paragraphs of the body `.text` block in mobile mode. |
+| `--wui-modal-mobile-footer-button-textsize`          | Text size of the footer buttons in mobile mode. |
 
 ## Implementation
 
@@ -159,11 +174,11 @@ nav > button {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.13.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.13.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.14.js"></script>
 ```
 
 HTML code:

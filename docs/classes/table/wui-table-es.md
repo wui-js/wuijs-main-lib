@@ -4,7 +4,7 @@
 
 # WUITable
 
-Versión: `0.13`
+Versión: `0.14`
 
 Componente para la implementación de tablas de datos. A diferencia del objeto `WUIList`, el objeto `WUITable` incluye una cabecera de columnas.
 
@@ -12,9 +12,9 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/table/wui-table-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.13.js) |
-| CSS  | [src/wui-js/main/table/wui-table-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.13.css) |
-| CSS  | [src/wui-js/main/table/wui-table-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.13.root.css) |
+| JS   | [src/wui-js/main/table/wui-table-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.js) |
+| CSS  | [src/wui-js/main/table/wui-table-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.css) |
+| CSS  | [src/wui-js/main/table/wui-table-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.root.css) |
 
 ## Constructor
 
@@ -101,11 +101,12 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 
 | Variable                                       | Descripción |
 | ---------------------------------------------- | ----------- |
-| `--wui-table-shadowcolor`                      | Color de la sombra de la tabla. |
 | `--wui-table-width`                            | Ancho de la tabla. |
+| `--wui-table-shadow`                           | Sombra de la tabla (`box-shadow`). |
 | `--wui-table-borderradius`                     | Radio de borde de la tabla. |
 | `--wui-table-scroll-bgcolor-out`               | Color de fondo de la barra de desplazamiento horizontal en estado normal. |
 | `--wui-table-scroll-bgcolor-over`              | Color de fondo de la barra de desplazamiento horizontal en estado hover/activo. |
+| `--wui-table-textsize`                         | Tamaño del texto de la tabla. |
 | `--wui-table-column-borderwidth`               | Ancho del borde de las columnas. |
 | `--wui-table-column-bordercolor-out`           | Color del borde de las columnas en estado normal. |
 | `--wui-table-column-bordercolor-over`          | Color del borde de las columnas en estado hover/focus. |
@@ -142,6 +143,7 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 | `--wui-table-row-textcolor-over`               | Color del texto de las filas en estado hover/focus. |
 | `--wui-table-row-textcolor-selected`           | Color del texto de las filas en estado seleccionado. |
 | `--wui-table-row-textcolor-disabled`           | Color del texto de las filas en estado deshabilitado. |
+| `--wui-table-mobile-textsize`                  | Tamaño del texto de la tabla en modo móvil. |
 
 ## Implementación
 
@@ -206,9 +208,9 @@ footer {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.13.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.13.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.14.js"></script>
 ```
 
 Código HTML:

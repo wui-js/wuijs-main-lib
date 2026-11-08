@@ -4,7 +4,7 @@
 
 # WUIPaging
 
-Version: `0.12`
+Version: `0.13`
 
 Component for the implementation of paginated views with animated transitions.
 
@@ -12,9 +12,9 @@ Component for the implementation of paginated views with animated transitions.
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/paging/wui-paging-0.12.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.12.js) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.12.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.12.css) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.12.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.12.root.css) |
+| JS   | [src/wui-js/main/paging/wui-paging-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.js) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.css) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.root.css) |
 
 ## Constructor
 
@@ -113,9 +113,9 @@ body {
 HTML header:
 
 ```html
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.12.root.css">
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.12.css">
-<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.12.js"></script>
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.root.css">
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.css">
+<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.13.js"></script>
 ```
 
 HTML code:

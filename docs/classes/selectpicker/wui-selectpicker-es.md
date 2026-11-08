@@ -4,7 +4,7 @@
 
 # WUISelectpicker
 
-Versión: `0.15`
+Versión: `0.16`
 
 Componente para la implementación de entradas de datos de tipo lista de selección múltiple o excluyente basada en el elemento HTML `<select>`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/selectpicker/wui-selectpicker-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.15.js) |
-| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.15.css) |
-| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.15.root.css) |
+| JS   | [src/wui-js/main/selectpicker/wui-selectpicker-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.16.js) |
+| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.16.css) |
+| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css) |
 
 ## Constructor
 
@@ -33,9 +33,10 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | options        | `array`    | `[]`                  | (get/set)<br><br>Arreglo de opciones del selector según la definición de **Opciones de Menú**. |
 | text           | `string`   | `""`                  | (get)<br><br>Texto de la selección de opciones inicial. |
 | texts          | `object`   | `{}`                  | (get/set)<br><br>Textos personalizados para los botones y mensajes del componente. |
-| openDirection  | `string`   | `"down"`              | (get/set)<br><br>Dirección de apertura del selector.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo. |
+| openDirection  | `string`   | `"auto"`              | (get/set)<br><br>Dirección de apertura del selector.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo.<br>• `"auto"`, hacia abajo si cabe completo; si no, hacia el lado con más espacio. Se evalúa al abrir, considerando los contenedores con desplazamiento. En móvil se abre como modal. |
 | boxAlign       | `string`   | `"center"`            | (get/set)<br><br>Alineación horizontal del selector respecto a la entrada de datos.<br><br>Valores:<br>• `"left"`, izquierda.<br>• `"center"`, centro.<br>• `"right"`, derecha. |
-| required       | `boolean`  | `false`               | (get/set)<br><br>Define si la selección de opciones es obligatoria. Propiedad deshabilitada si `multiple` es `true`. |
+| maxOptions     | `number`   | `11`                  | (get/set)<br><br>Número máximo de opciones visibles en la lista del selector. Si el espacio disponible no alcanza, se muestran menos opciones. Debe ser un entero mayor que 0. |
+| required       | `boolean`  | `true`                | (get/set)<br><br>Define si la selección de opciones es obligatoria. Propiedad deshabilitada si `multiple` es `true`. |
 | hidden         | `boolean`  | `false`               | (get/set)<br><br>Define si el componente está en modo oculto. Cuando el componente está en modo oculto no se despliega la previsualización del valor y sólo se puede acceder al selector vía el método `open()`. |
 | autochange     | `boolean`  | `true`                | (get/set)<br><br>Define si el selector ejecuta la propiedad `onChange` al cambiar una opción o espera hasta el final del proceso. En caso que esta propiedad sea falsa y la propiedad `hidden` esté activada o se esté visualizando en modo móvil (en una pantalla con ancho menor o igual a 767px) el botón "cancelar" sólo cerrará el modal, en caso contrario, el botón "cancelar" restaurará el valor original del selector al momento de abrirlo. |
 | multiple       | `boolean`  | `false`               | (get/set)<br><br>Define si el selector permite selección múltiple. |
@@ -108,6 +109,7 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | `--wui-selectpicker-viewicon-iconcolor`              | Color del icono de la opción seleccionada. |
 | `~~--wui-selectpicker-viewinput-paddingleft~~`       | Padding izquierdo del campo de entrada de visualización. |
 | `--wui-selectpicker-viewinput-leftpadding`           | Padding izquierdo del campo de entrada de visualización. |
+| `--wui-selectpicker-viewinput-textsize`              | Tamaño del texto del campo de visualización. |
 | `--wui-selectpicker-viewinput-textcolor-out`         | Color del texto del campo de entrada de visualización en estado normal. |
 | `--wui-selectpicker-viewinput-textcolor-over`        | Color del texto del campo de entrada de visualización en estado hover. |
 | `--wui-selectpicker-viewinput-textcolor-disabled`    | Color del texto del campo de entrada de visualización en estado deshabilitado. |
@@ -117,6 +119,7 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | `--wui-selectpicker-box-borderradius`                | Radio de borde de la caja desplegable. |
 | `--wui-selectpicker-box-bordercolor`                 | Color del borde de la caja desplegable. |
 | `--wui-selectpicker-box-bgcolor`                     | Color de fondo de la caja desplegable. |
+| `--wui-selectpicker-box-filter`                      | Filtro de fondo (`backdrop-filter`) de la caja de opciones. |
 | `--wui-selectpicker-box-scroll-bgcolor-out`          | Color de la barra de desplazamiento de la caja desplegable en estado normal. |
 | `--wui-selectpicker-box-scroll-bgcolor-over`         | Color de la barra de desplazamiento de la caja desplegable en estado hover. |
 | `--wui-selectpicker-box-option-borderradius`         | Radio de borde de las opciones de la caja desplegable. |
@@ -134,6 +137,7 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | `--wui-selectpicker-box-option-iconcolor-selected`   | Color del icono de las opciones de la caja desplegable en estado seleccionado. |
 | `--wui-selectpicker-box-option-iconcolor-disabled`   | Color del icono de las opciones de la caja desplegable en estado deshabilitado. |
 | `--wui-selectpicker-box-option-checkicon-src`        | Fuente de la imagen del icono de verificación de las opciones<br>(formato: `url()` o `none` para utilizar la fuente predeterminada). |
+| `--wui-selectpicker-box-option-textsize`             | Tamaño del texto de las opciones de la caja desplegable. |
 | `--wui-selectpicker-box-option-textcolor-empty`      | Color del texto de las opciones vacías de la caja desplegable. |
 | `--wui-selectpicker-box-option-textcolor-out`        | Color del texto de las opciones de la caja desplegable en estado normal. |
 | `--wui-selectpicker-box-option-textcolor-over`       | Color del texto de las opciones de la caja desplegable en estado hover. |
@@ -146,14 +150,18 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | `--wui-selectpicker-box-button-bordercolor-over`     | Color del borde de los botones del pie de la caja desplegable en estado hover (aplica en modo normal con `hidden: true`). |
 | `--wui-selectpicker-box-button-bgcolor-out`          | Color de fondo de los botones del pie de la caja desplegable en estado normal (aplica en modo normal con `hidden: true`). |
 | `--wui-selectpicker-box-button-bgcolor-over`         | Color de fondo de los botones del pie de la caja desplegable en estado hover (aplica en modo normal con `hidden: true`). |
-| `--wui-selectpicker-box-button-horizpadding`         | Padding horizontal de los botones del pie de la caja desplegable (aplica en modo normal con `hidden: true`). |
-| `--wui-selectpicker-box-button-vertpadding`          | Padding vertical de los botones del pie de la caja desplegable (aplica en modo normal con `hidden: true`). |
+| `--wui-selectpicker-box-button-horizontalpadding`    | Padding horizontal de los botones del pie de la caja desplegable (aplica en modo normal con `hidden: true`). |
+| `--wui-selectpicker-box-button-verticalpadding`      | Padding vertical de los botones del pie de la caja desplegable (aplica en modo normal con `hidden: true`). |
+| `--wui-selectpicker-box-button-textsize`             | Tamaño del texto de los botones de la caja. |
 | `--wui-selectpicker-box-button-textcolor-out`        | Color del texto de los botones del pie de la caja desplegable en estado normal. |
 | `--wui-selectpicker-box-button-textcolor-over`       | Color del texto de los botones del pie de la caja desplegable en estado hover. |
+| `--wui-selectpicker-mobile-viewinput-textsize`       | Tamaño del texto del campo de visualización en modo móvil. |
 | `--wui-selectpicker-mobile-overlay-bgcolor`          | Color de fondo del overlay en modo móvil (ancho de pantalla menor a 768px). |
 | `--wui-selectpicker-mobile-box-width`                | Ancho de la caja desplegable en modo móvil (ancho de pantalla menor a 768px). |
 | `--wui-selectpicker-mobile-box-borderradius`         | Radio de borde de la caja desplegable en modo móvil (ancho de pantalla menor a 768px). |
+| `--wui-selectpicker-mobile-box-option-textsize`      | Tamaño del texto de las opciones de la caja desplegable en modo móvil (ancho de pantalla menor a 768px). |
 | `--wui-selectpicker-mobile-box-button-bordercolor`   | Color del borde de los botones de la caja desplegable en modo móvil. |
+| `--wui-selectpicker-mobile-box-button-textsize`      | Tamaño del texto de los botones de la caja en modo móvil y en modo `hidden`. |
 
 ## Implementación
 
@@ -191,9 +199,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.js"></script>
 ```
 
 Código HTML:
@@ -241,8 +249,9 @@ const init = () => {
 		//options: [],
 		value: "2",
 		//texts: {},
-		//openDirection: "down",
+		//openDirection: "auto",
 		//boxAlign: "center",
+		//maxOptions: 11,
 		//required: true,
 		//hidden: false,
 		//autochange: true,

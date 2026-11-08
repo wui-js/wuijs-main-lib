@@ -4,7 +4,7 @@
 
 # WUIScrolly
 
-Version: `0.8`
+Version: `0.9`
 
 Utilities for animating HTML elements management using the "onscroll" event of the HTML page body.
 
@@ -12,9 +12,9 @@ Utilities for animating HTML elements management using the "onscroll" event of t
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/scrolly/wui-scrolly-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.8.js) |
-| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.8.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.8.css) |
-| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.8.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.8.root.css) |
+| JS   | [src/wui-js/main/scrolly/wui-scrolly-0.9.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.9.js) |
+| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.9.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.9.css) |
+| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.9.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.9.root.css) |
 
 ## Constructor
 
@@ -162,9 +162,9 @@ body {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.8.css">
-<script type="text/javascript" src="/libraries/wui-js/main/scrolly/wui-scrolly-0.8.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.css">
+<script type="text/javascript" src="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.js"></script>
 ```
 
 HTML code:

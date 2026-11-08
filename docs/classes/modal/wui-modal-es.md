@@ -4,7 +4,7 @@
 
 # WUIModal
 
-Versión: `0.13`
+Versión: `0.14`
 
 Componente para la implementación de cuadros de diálogo (tipo `message`) y ventanas emergentes (tipo `page`).
 
@@ -12,9 +12,9 @@ Componente para la implementación de cuadros de diálogo (tipo `message`) y ven
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/modal/wui-modal-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.13.js) |
-| CSS  | [src/wui-js/main/modal/wui-modal-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.13.css) |
-| CSS  | [src/wui-js/main/modal/wui-modal-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.13.root.css) |
+| JS   | [src/wui-js/main/modal/wui-modal-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.js) |
+| CSS  | [src/wui-js/main/modal/wui-modal-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.css) |
+| CSS  | [src/wui-js/main/modal/wui-modal-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.root.css) |
 
 ## Constructor
 
@@ -77,29 +77,39 @@ Componente para la implementación de cuadros de diálogo (tipo `message`) y ven
 | ---------------------------------------------------- | ----------- |
 | `--wui-modal-transition-delay`                       | Duración de las transiciones del modal. Los métodos `open()`, `maximize()` y `close()` la asignan en el elemento contenedor a partir de la propiedad `transitionDelay`. |
 | `--wui-modal-overlay-bgcolor`                        | Color de fondo del overlay del modal. |
+| `--wui-modal-box-shadow`                             | Sombra (`box-shadow`) de la caja del modal, también en las páginas deslizantes (`slidepage`). |
 | `--wui-modal-box-borderwidth`                        | Ancho del borde de la caja del modal. |
 | `--wui-modal-box-bordercolor`                        | Color del borde de la caja del modal. |
 | `--wui-modal-box-borderradius`                       | Radio de borde de la caja del modal. |
 | `--wui-modal-box-bgcolor`                            | Color de fondo de la caja del modal. |
+| `--wui-modal-box-filter`                             | Filtro de fondo (`backdrop-filter`) de la caja del modal. |
 | `--wui-modal-back-textcolor`                         | Color del texto del botón de retroceso. |
+| `--wui-modal-back-textsize`                          | Tamaño del texto del botón de retroceso. |
 | `--wui-modal-close-bgcolor`                          | Color de fondo del botón de cierre. |
 | `--wui-modal-topbar-height`                          | Altura de la barra superior del modal. |
 | `--wui-modal-title-textfont`                         | Fuente del texto del título del modal. |
 | `--wui-modal-title-textcase`                         | Transformación del texto del título (uppercase, lowercase, none). |
 | `--wui-modal-title-textcolor`                        | Color del texto del título del modal. |
+| `--wui-modal-title-textsize`                         | Tamaño del texto del título del modal. |
 | `--wui-modal-body-scroll-bgcolor-out`                | Color de la barra de desplazamiento del cuerpo en estado normal. |
 | `--wui-modal-body-scroll-bgcolor-over`               | Color de la barra de desplazamiento del cuerpo en estado hover. |
+| `--wui-modal-body-textsize`                          | Tamaño del texto del cuerpo del modal. |
+| `--wui-modal-body-text-textsize`                     | Tamaño de los párrafos del bloque `.text` del cuerpo. |
 | `--wui-modal-footer-bordercolor`                     | Color del borde del pie del modal. |
-| `--wui-modal-button-submit-bgcolor-mobile`           | Color de fondo del botón de envío en modo móvil. |
-| `--wui-modal-button-submit-textcolor-mobile`         | Color del texto del botón de envío en modo móvil. |
-| `--wui-modal-button-warning-textcolor-mobile`        | Color del texto del botón de advertencia en modo móvil. |
+| `--wui-modal-footer-justify`                         | Alineación horizontal de los botones del pie del modal en escritorio (`justify-content`). |
+| `--wui-modal-footer-horizontalmargin`                | Margen exterior horizontal del primer y del último botón visible del pie del modal en escritorio. |
+| `--wui-modal-mobile-button-submit-bgcolor`           | Color de fondo del botón de envío en modo móvil. |
+| `--wui-modal-mobile-button-submit-textcolor`         | Color del texto del botón de envío en modo móvil. |
+| `--wui-modal-mobile-button-danger-textcolor`         | Color del texto del botón de peligro en modo móvil. |
 | `--wui-modal-message-box-width`                      | Ancho de la caja del modal tipo mensaje. |
 | `--wui-modal-message-box-bgcolor`                    | Color de fondo de la caja del modal tipo mensaje. |
 | `--wui-modal-message-box-textcolor`                  | Color del texto de la caja del modal tipo mensaje. |
-| `--wui-modal-message-linkcolor`                      | Color de los enlaces en el modal tipo mensaje. |
+| `--wui-modal-message-text-textsize`                  | Tamaño de los párrafos y listas del modal de tipo `message`. |
 | `--wui-modal-message-mobile-box-width`               | Ancho de la caja del modal tipo mensaje en modo móvil. |
 | `--wui-modal-message-mobile-footer-bordercolor`      | Color del borde del pie del modal tipo mensaje en modo móvil. |
 | `--wui-modal-message-mobile-button-bordercolor`      | Color del borde de los botones del modal tipo mensaje en modo móvil. |
+| `--wui-modal-message-linkcolor`                      | Color de los enlaces en el modal tipo mensaje. |
+| `--wui-modal-message-link-textsize`                  | Tamaño del texto del enlace del pie del modal de tipo `message`. |
 | `--wui-modal-page-box-width`                         | Ancho de la caja del modal tipo página. |
 | `--wui-modal-page-box-height`                        | Altura de la caja del modal tipo página. |
 | `--wui-modal-page-box-borderradius`                  | Radio de borde de la caja del modal tipo página. |
@@ -113,6 +123,11 @@ Componente para la implementación de cuadros de diálogo (tipo `message`) y ven
 | `--wui-modal-slidepage-box-margin`                   | Margen de la caja del modal tipo página deslizante. |
 | `--wui-modal-mobile-page-box-topmargin`              | Margen superior de la caja del modal tipo página en modo móvil. |
 | `--wui-modal-mobile-page-box-borderradius-maximized` | Radio de borde maximizado de la caja del modal tipo página en modo móvil. |
+| `--wui-modal-mobile-box-filter`                      | Filtro de fondo de la caja del modal en modo móvil. |
+| `--wui-modal-mobile-back-textsize`                   | Tamaño del texto del botón de retroceso en modo móvil. |
+| `--wui-modal-mobile-body-textsize`                   | Tamaño del texto del cuerpo del modal en modo móvil. |
+| `--wui-modal-mobile-body-text-textsize`              | Tamaño de los párrafos del bloque `.text` del cuerpo en modo móvil. |
+| `--wui-modal-mobile-footer-button-textsize`          | Tamaño del texto de los botones del pie en modo móvil. |
 
 ## Implementación
 
@@ -159,11 +174,11 @@ nav > button {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.13.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.13.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.14.js"></script>
 ```
 
 Código HTML:

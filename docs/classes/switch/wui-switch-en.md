@@ -4,7 +4,7 @@
 
 # WUISwitch
 
-Version: `0.10`
+Version: `0.11`
 
 Component for the implementation of checkbox type data inputs based on HTML element `<input type="checkbox">`.
 
@@ -12,9 +12,9 @@ Component for the implementation of checkbox type data inputs based on HTML elem
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/switch/wui-switch-0.10.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/switch/wui-switch-0.10.js) |
-| CSS  | [src/wui-js/main/switch/wui-switch-0.10.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/switch/wui-switch-0.10.css) |
-| CSS  | [src/wui-js/main/switch/wui-switch-0.10.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/switch/wui-switch-0.10.root.css) |
+| JS   | [src/wui-js/main/switch/wui-switch-0.11.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/switch/wui-switch-0.11.js) |
+| CSS  | [src/wui-js/main/switch/wui-switch-0.11.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/switch/wui-switch-0.11.css) |
+| CSS  | [src/wui-js/main/switch/wui-switch-0.11.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/switch/wui-switch-0.11.root.css) |
 
 ## Constructor
 
@@ -96,9 +96,9 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/switch/wui-switch-0.10.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/switch/wui-switch-0.10.css">
-<script type="text/javascript" src="/libraries/wui-js/main/switch/wui-switch-0.10.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/switch/wui-switch-0.11.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/switch/wui-switch-0.11.css">
+<script type="text/javascript" src="/libraries/wui-js/main/switch/wui-switch-0.11.js"></script>
 ```
 
 HTML code:

@@ -4,7 +4,7 @@
 
 # WUIColorpicker
 
-Versión: `0.14`
+Versión: `0.15`
 
 Componente para la implementación de entradas de datos de tipo selector de color basada en el elemento HTML `<input type="color">`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de entradas de datos de tipo selector de colo
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/colorpicker/wui-colorpicker-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.14.js) |
-| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.14.css) |
-| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.14.root.css) |
+| JS   | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.js) |
+| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.css) |
+| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css) |
 
 ## Constructor
 
@@ -32,7 +32,7 @@ Componente para la implementación de entradas de datos de tipo selector de colo
 | value         | `string`   | `""`                 | (get/set)<br><br>Color seleccionado en formato hexadecimal o nombre de color CSS. Retorna el valor en hexadecimal. |
 | emptyValue    | `string`   | `"#000001"`          | (get/set)<br><br>Valor hexadecimal que representa un color vacío o no seleccionado. |
 | texts         | `object`   | `{}`                 | (get/set)<br><br>Textos personalizados para los botones y mensajes del componente. |
-| openDirection | `string`   | `"down"`             | (get/set)<br><br>Dirección de apertura del selector de color.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo. |
+| openDirection | `string`   | `"auto"`             | (get/set)<br><br>Dirección de apertura del selector de color.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo.<br>• `"auto"`, hacia abajo si cabe completo; si no, hacia el lado con más espacio. Se evalúa al abrir, considerando los contenedores con desplazamiento. En móvil se abre como modal. |
 | boxAlign      | `string`   | `"left"`             | (get/set)<br><br>Alineación horizontal del calendario respecto a la entrada de datos.<br><br>Valores:<br>• `"left"`, izquierda.<br>• `"center"`, centro.<br>• `"right"`, derecha. |
 | hidden        | `boolean`  | `false`              | (get/set)<br><br>Define si el componente está en modo oculto. Cuando el componente está en modo oculto no se despliega la previsualización del valor y sólo se puede acceder al selector de color vía el método `open()`. |
 | enabled       | `boolean`  | `true`               | (get/set)<br><br>Define si la entrada de datos está habilitada. |
@@ -84,6 +84,8 @@ Componente para la implementación de entradas de datos de tipo selector de colo
 | `--wui-colorpicker-box-borderradius`                | Radio de borde del selector de color desplegable. |
 | `--wui-colorpicker-box-bordercolor`                 | Color del borde del selector de color desplegable. |
 | `--wui-colorpicker-box-bgcolor`                     | Color de fondo del selector de color desplegable. |
+| `--wui-colorpicker-box-filter`                      | Filtro de fondo (`backdrop-filter`) de la caja de colores. |
+| `--wui-colorpicker-box-textsize`                    | Tamaño del texto de la caja: pestañas, opciones, vista previa y botones. |
 | `--wui-colorpicker-box-scroll-bgcolor-out`          | Color de la barra de desplazamiento del selector en estado normal. |
 | `--wui-colorpicker-box-scroll-bgcolor-over`         | Color de la barra de desplazamiento del selector en estado hover. |
 | `--wui-colorpicker-box-tab-textcolor-out`           | Color del texto de las pestañas del selector en estado normal. |
@@ -101,6 +103,7 @@ Componente para la implementación de entradas de datos de tipo selector de colo
 | `--wui-colorpicker-box-button-textcolor-out`        | Color del texto de los botones del selector en estado normal. |
 | `--wui-colorpicker-box-button-textcolor-over`       | Color del texto de los botones del selector en estado hover. |
 | `--wui-colorpicker-mobile-overlay-bgcolor`          | Color de fondo del overlay en modo móvil (ancho de pantalla menor a 768px). |
+| `--wui-colorpicker-mobile-box-textsize`             | Tamaño del texto de la caja en modo móvil y en modo `hidden`. |
 
 ## Implementación
 
@@ -120,7 +123,7 @@ Código CSS:
 	--wui-colorpicker-viewbutton-size: 30px;
 	--wui-colorpicker-viewbutton-bordercolor-out: rgb(from #1e90ff r g b / 20%);
 	--wui-colorpicker-viewbutton-bordercolor-over: #1e90ff;
-	--wui-colorpicker-viewbutton-bordercolor-invalid: #f44343;
+	--wui-colorpicker-viewbutton-bordercolor-invalid: #ef4444;
 	--wui-colorpicker-viewbutton-bordercolor-disabled: #d5dce3;
 	--wui-colorpicker-viewbutton-bgcolor-out: transparent;
 	--wui-colorpicker-viewbutton-bgcolor-over: transparent;
@@ -184,9 +187,9 @@ nav {
 Código HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.14.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.14.css">
-<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.14.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.css">
+<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.js"></script>
 ```
 
 Código HTML:
@@ -211,7 +214,7 @@ const init = () => {
 		value: "#1e90ff",
 		//emptyValue: "#000001",
 		//texts: {},
-		//openDirection: "down",
+		//openDirection: "auto",
 		//boxAlign: "left",
 		//hidden: false,
 		//enabled: true,

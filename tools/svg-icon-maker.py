@@ -1,23 +1,26 @@
+#!/usr/bin/env python3
+"""Make SVG icons from the WUIIcon CSS file."""
+
 import os
 import re
 import urllib.parse
 import argparse
 
 # Default arguments
-default_css_path = "../src/wui-js/main/icon/wui-icon-0.14.css"
-default_out_dir = "../imgs/icons/"
-default_icon_color = "#a2a9b6"
-default_icon_size = 24
+DEFAULT_CSS_PATH = "../src/wui-js/main/icon/wui-icon-0.15.css"
+DEFAULT_OUT_DIR = "../imgs/icons/"
+DEFAULT_ICON_COLOR = "#a2a9b6"
+DEFAULT_ICON_SIZE = 24
 
 # Get arguments
 parser = argparse.ArgumentParser(
-    description="Make SVG icons from WUIIcon CSS file.",
-    formatter_class=argparse.ArgumentDefaultsHelpFormatter
+	description="Make SVG icons from WUIIcon CSS file.",
+	formatter_class=argparse.ArgumentDefaultsHelpFormatter
 )
-parser.add_argument("--css", type=str, help="Path to the CSS file.", default=default_css_path)
-parser.add_argument("-o", "--out", type=str, help="Output directory for SVG icons.", default=default_out_dir)
-parser.add_argument("-c", "--color", type=str, help="CSS-compatible color format that will replace the 'currentColor' statement in the SVG code.", default=default_icon_color)
-parser.add_argument("-s", "--size", type=int, help="Size (width and height) of the images in the set.", default=default_icon_size)
+parser.add_argument("--css", type=str, help="Path to the CSS file.", default=DEFAULT_CSS_PATH)
+parser.add_argument("-o", "--out", type=str, help="Output directory for SVG icons.", default=DEFAULT_OUT_DIR)
+parser.add_argument("-c", "--color", type=str, help="CSS-compatible color format that will replace the 'currentColor' statement in the SVG code.", default=DEFAULT_ICON_COLOR)
+parser.add_argument("-s", "--size", type=int, help="Size (width and height) of the images in the set.", default=DEFAULT_ICON_SIZE)
 args = parser.parse_args()
 
 # Create output directory if it doesn't exist
@@ -25,86 +28,86 @@ os.makedirs(args.out, exist_ok=True)
 
 # Clean up existing .svg files in the destination directory
 for filename in os.listdir(args.out):
-    if filename.lower().endswith(".svg"):
-        os.remove(os.path.join(args.out, filename))
+	if filename.lower().endswith(".svg"):
+		os.remove(os.path.join(args.out, filename))
 
 # Regular expressions
-rule_regex = re.compile(r"([^{}]+)\{(.*?)\}", re.DOTALL | re.MULTILINE)
-mask_regex = re.compile(r"--icon-mask\s*:\s*url\(['\"]?(.*?)['\"]?\)\s*;", re.IGNORECASE)
-bg_regex = re.compile(r"background-image\s*:\s*url\(['\"]?(.*?)['\"]?\)\s*;", re.IGNORECASE)
-comment_regex = re.compile(r"/\*.*?\*/", re.DOTALL)  # delete comments
+RE_RULE = re.compile(r"([^{}]+)\{(.*?)\}", re.DOTALL | re.MULTILINE)
+RE_MASK = re.compile(r"--icon-mask\s*:\s*url\(['\"]?(.*?)['\"]?\)\s*;", re.IGNORECASE)
+RE_BG = re.compile(r"background-image\s*:\s*url\(['\"]?(.*?)['\"]?\)\s*;", re.IGNORECASE)
+RE_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)  # delete comments
 
 # Results table
-icon_table = []
+iconTable = []
 
 # Read CSS and remove comments
 with open(args.css, "r", encoding="utf-8") as f:
-    css_content = f.read()
+	cssContent = f.read()
 
-css_content = re.sub(comment_regex, "", css_content)
+cssContent = re.sub(RE_COMMENT, "", cssContent)
 
 # Search for CSS rules
-for selectors_block, body in rule_regex.findall(css_content):
-    selectors_block = selectors_block.strip()
-    body = body.strip()
-    selectors = [s.strip() for s in selectors_block.split(",") if s.strip().startswith(".wui-icon.")]
-    if not selectors:
-        continue
+for selectorsBlock, body in RE_RULE.findall(cssContent):
+	selectorsBlock = selectorsBlock.strip()
+	body = body.strip()
+	selectors = [s.strip() for s in selectorsBlock.split(",") if s.strip().startswith(".wui-icon.")]
+	if not selectors:
+		continue
 
-    svg_data = None
+	svgData = None
 
-    # Search --icon-mask
-    mask_match = mask_regex.search(body)
-    if mask_match and mask_match.group().lower() != "none":
-        svg_data = mask_match.group(1)
+	# Search --icon-mask
+	maskMatch = RE_MASK.search(body)
+	if maskMatch and maskMatch.group().lower() != "none":
+		svgData = maskMatch.group(1)
 
-    # If there is no --icon-mask, try background-image
-    if not svg_data:
-        bg_match = bg_regex.search(body)
-        if bg_match and bg_match.group().lower() != "none":
-            svg_data = bg_match.group(1)
+	# If there is no --icon-mask, try background-image
+	if not svgData:
+		bgMatch = RE_BG.search(body)
+		if bgMatch and bgMatch.group().lower() != "none":
+			svgData = bgMatch.group(1)
 
-    if svg_data and svg_data.startswith("data:image/svg+xml"):
-        svg_data = svg_data.split(",", 1)[1]  # separate metadata
+	if svgData and svgData.startswith("data:image/svg+xml"):
+		svgData = svgData.split(",", 1)[1]  # separate metadata
 
-        # Decode only if it appears to be URL-encoded
-        if "%" in svg_data or "+" in svg_data:
-            svg_data = urllib.parse.unquote(svg_data)
+		# Decode only if it appears to be URL-encoded
+		if "%" in svgData or "+" in svgData:
+			svgData = urllib.parse.unquote(svgData)
 
-        # Extract only the <svg>...</svg> block
-        match_svg = re.search(r"(<svg.*?</svg>)", svg_data, re.DOTALL | re.IGNORECASE)
-        if not match_svg:
-            continue
-        svg_data = match_svg.group(0)
+		# Extract only the <svg>...</svg> block
+		matchSvg = re.search(r"(<svg.*?</svg>)", svgData, re.DOTALL | re.IGNORECASE)
+		if not matchSvg:
+			continue
+		svgData = matchSvg.group(0)
 
-        # Replacing currentColor
-        if args.color:
-            svg_data = svg_data.replace("currentColor", args.color)
+		# Replacing currentColor
+		if args.color:
+			svgData = svgData.replace("currentColor", args.color)
 
-        # Insert width and height after xmlns and before viewBox
-        svg_data = re.sub(
-            r'(<svg[^>]*\sxmlns=["\'][^"\']+["\'])',
-            rf'\1 width="{args.size}" height="{args.size}"',
-            svg_data,
-            count=1
-        )
+		# Insert width and height after xmlns and before viewBox
+		svgData = re.sub(
+			r'(<svg[^>]*\sxmlns=["\'][^"\']+["\'])',
+			rf'\1 width="{args.size}" height="{args.size}"',
+			svgData,
+			count=1
+		)
 
-        # Save to table with all style names
-        for selector in selectors:
-            style_name = selector.replace(".wui-icon.", "")
-            icon_table.append((style_name, "<?xml version='1.0' encoding='UTF-8'?>\n" + svg_data))
-            print(f"Found style: {style_name}")
+		# Save to table with all style names
+		for selector in selectors:
+			styleName = selector.replace(".wui-icon.", "")
+			iconTable.append((styleName, "<?xml version='1.0' encoding='UTF-8'?>\n" + svgData))
+			print(f"Found style: {styleName}")
 
 # Sort table by style name
-icon_table.sort(key=lambda x: x[0].lower())
+iconTable.sort(key=lambda x: x[0].lower())
 
 # Print total
-total = len(icon_table)
+total = len(iconTable)
 print(f"Total styles found: {total}")
 
 # Save SVGs with counter
-for idx, (style_name, svg_content) in enumerate(icon_table, start=1):
-    file_path = os.path.join(args.out, f"{style_name}.svg")
-    with open(file_path, "w", encoding="utf-8") as f:
-        f.write(svg_content)
-    print(f"[{idx}/{total}] File created: {file_path}")
+for idx, (styleName, svgContent) in enumerate(iconTable, start=1):
+	filePath = os.path.join(args.out, f"{styleName}.svg")
+	with open(filePath, "w", encoding="utf-8") as f:
+		f.write(svgContent)
+	print(f"[{idx}/{total}] File created: {filePath}")

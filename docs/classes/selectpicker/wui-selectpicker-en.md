@@ -4,7 +4,7 @@
 
 # WUISelectpicker
 
-Version: `0.15`
+Version: `0.16`
 
 Component for the implementation of multiple or exclusive selection list data inputs based on HTML element `<select>`.
 
@@ -12,9 +12,9 @@ Component for the implementation of multiple or exclusive selection list data in
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/selectpicker/wui-selectpicker-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.15.js) |
-| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.15.css) |
-| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.15.root.css) |
+| JS   | [src/wui-js/main/selectpicker/wui-selectpicker-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.16.js) |
+| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.16.css) |
+| CSS  | [src/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css) |
 
 ## Constructor
 
@@ -33,9 +33,10 @@ Component for the implementation of multiple or exclusive selection list data in
 | options        | `array`    | `[]`                  | (get/set)<br><br>Array of options for the selector according to the **Menu Options** definition. |
 | text           | `string`   | `""`                  | (get)<br><br>Text of the initial options selection. |
 | texts          | `object`   | `{}`                  | (get/set)<br><br>Custom texts for component buttons and messages. |
-| openDirection  | `string`   | `"down"`              | (get/set)<br><br>Opening direction of the selector.<br><br>Values:<br>• `"up"`, upwards.<br>• `"down"`, downwards. |
+| openDirection  | `string`   | `"auto"`              | (get/set)<br><br>Opening direction of the selector.<br><br>Values:<br>• `"up"`, upwards.<br>• `"down"`, downwards.<br>• `"auto"`, downwards if it fits completely; otherwise, towards the side with more space. It is evaluated when opening, considering scrolling containers. On mobile it opens as a modal. |
 | boxAlign       | `string`   | `"center"`            | (get/set)<br><br>Horizontal alignment of the selector box relative to the data entry.<br><br>Values:<br>• `"left"`, left.<br>• `"center"`, center.<br>• `"right"`, right. |
-| required       | `boolean`  | `false`               | (get/set)<br><br>Defines if the selection of options is mandatory. Property disabled if `multiple` is `true`. |
+| maxOptions     | `number`   | `11`                  | (get/set)<br><br>Maximum number of options visible in the selector list. If the available space is not enough, fewer options are shown. Must be an integer greater than 0. |
+| required       | `boolean`  | `true`                | (get/set)<br><br>Defines if the selection of options is mandatory. Property disabled if `multiple` is `true`. |
 | hidden         | `boolean`  | `false`               | (get/set)<br><br>Defines whether the component is in hidden mode. When the component is hidden, the value preview is not displayed and the selector can only be accessed via the `open()` method. |
 | autochange     | `boolean`  | `true`                | (get/set)<br><br>Defines whether the selector executes the `onChange` property when an option changes or waits until the end of the process. If this property is false and the `hidden` property is enabled or the modal is being displayed in movable mode (on a screen with a width less than or equal to 767px), the "cancel" button will only close the modal; otherwise, the "cancel" button will restore the selector's original value when it is opened. |
 | multiple       | `boolean`  | `false`               | (get/set)<br><br>Defines if the selector allows multiple selection. |
@@ -108,6 +109,7 @@ Component for the implementation of multiple or exclusive selection list data in
 | `--wui-selectpicker-viewicon-iconcolor`              | Color of the icon of the selected option. |
 | `~~--wui-selectpicker-viewinput-paddingleft~~`       | Left padding of the view input field. |
 | `--wui-selectpicker-viewinput-leftpadding`           | Left padding of the view input field. |
+| `--wui-selectpicker-viewinput-textsize`              | Text size of the view input. |
 | `--wui-selectpicker-viewinput-textcolor-out`         | Text color of the view input field in normal state. |
 | `--wui-selectpicker-viewinput-textcolor-over`        | Text color of the view input field in hover state. |
 | `--wui-selectpicker-viewinput-textcolor-disabled`    | Text color of the view input field in disabled state. |
@@ -117,6 +119,7 @@ Component for the implementation of multiple or exclusive selection list data in
 | `--wui-selectpicker-box-borderradius`                | Border radius of the dropdown box. |
 | `--wui-selectpicker-box-bordercolor`                 | Border color of the dropdown box. |
 | `--wui-selectpicker-box-bgcolor`                     | Background color of the dropdown box. |
+| `--wui-selectpicker-box-filter`                      | Backdrop filter (`backdrop-filter`) of the options box. |
 | `--wui-selectpicker-box-scroll-bgcolor-out`          | Scrollbar color of the dropdown box in normal state. |
 | `--wui-selectpicker-box-scroll-bgcolor-over`         | Scrollbar color of the dropdown box in hover state. |
 | `--wui-selectpicker-box-option-borderradius`         | Border radius of the dropdown box options. |
@@ -134,6 +137,7 @@ Component for the implementation of multiple or exclusive selection list data in
 | `--wui-selectpicker-box-option-iconcolor-selected`   | Icon color of the dropdown box options in selected state. |
 | `--wui-selectpicker-box-option-iconcolor-disabled`   | Icon color of the dropdown box options in disabled state. |
 | `--wui-selectpicker-box-option-checkicon-src`        | Image source of the option check icon<br>(format: `url()` or `none` for the default source). |
+| `--wui-selectpicker-box-option-textsize`             | Text size of the dropdown box options. |
 | `--wui-selectpicker-box-option-textcolor-empty`      | Text color of empty dropdown box options. |
 | `--wui-selectpicker-box-option-textcolor-out`        | Text color of the dropdown box options in normal state. |
 | `--wui-selectpicker-box-option-textcolor-over`       | Text color of the dropdown box options in hover state. |
@@ -146,14 +150,18 @@ Component for the implementation of multiple or exclusive selection list data in
 | `--wui-selectpicker-box-button-bordercolor-over`     | Border color of the dropdown box footer buttons in hover state (applies in normal mode with `hidden: true`). |
 | `--wui-selectpicker-box-button-bgcolor-out`          | Background color of the dropdown box footer buttons in normal state (applies in normal mode with `hidden: true`). |
 | `--wui-selectpicker-box-button-bgcolor-over`         | Background color of the dropdown box footer buttons in hover state (applies in normal mode with `hidden: true`). |
-| `--wui-selectpicker-box-button-horizpadding`         | Horizontal padding of the dropdown box footer buttons (applies in normal mode with `hidden: true`). |
-| `--wui-selectpicker-box-button-vertpadding`          | Vertical padding of the dropdown box footer buttons (applies in normal mode with `hidden: true`). |
+| `--wui-selectpicker-box-button-horizontalpadding`    | Horizontal padding of the dropdown box footer buttons (applies in normal mode with `hidden: true`). |
+| `--wui-selectpicker-box-button-verticalpadding`      | Vertical padding of the dropdown box footer buttons (applies in normal mode with `hidden: true`). |
+| `--wui-selectpicker-box-button-textsize`             | Text size of the box buttons. |
 | `--wui-selectpicker-box-button-textcolor-out`        | Text color of the dropdown box footer buttons in normal state. |
 | `--wui-selectpicker-box-button-textcolor-over`       | Text color of the dropdown box footer buttons in hover state. |
+| `--wui-selectpicker-mobile-viewinput-textsize`       | Text size of the view input in mobile mode. |
 | `--wui-selectpicker-mobile-overlay-bgcolor`          | Background color of the overlay in mobile mode (screen width less than 768px). |
 | `--wui-selectpicker-mobile-box-width`                | Width of the dropdown box in mobile mode (screen width less than 768px). |
 | `--wui-selectpicker-mobile-box-borderradius`         | Border radius of the dropdown box in mobile mode (screen width less than 768px). |
+| `--wui-selectpicker-mobile-box-option-textsize`      | Text size of the dropdown box options in mobile mode (screen width less than 768px). |
 | `--wui-selectpicker-mobile-box-button-bordercolor`   | Border color of the dropdown box buttons in mobile mode. |
+| `--wui-selectpicker-mobile-box-button-textsize`      | Text size of the box buttons in mobile mode and in `hidden` mode. |
 
 ## Implementation
 
@@ -191,9 +199,9 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.js"></script>
 ```
 
 HTML code:
@@ -241,8 +249,9 @@ const init = () => {
 		//options: [],
 		value: "2",
 		//texts: {},
-		//openDirection: "down",
+		//openDirection: "auto",
 		//boxAlign: "center",
+		//maxOptions: 11,
 		//required: true,
 		//hidden: false,
 		//autochange: true,

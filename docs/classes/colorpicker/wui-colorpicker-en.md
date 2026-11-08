@@ -4,7 +4,7 @@
 
 # WUIColorpicker
 
-Version: `0.14`
+Version: `0.15`
 
 Component for the implementation of color picker type data inputs based on HTML element `<input type="color">`.
 
@@ -12,9 +12,9 @@ Component for the implementation of color picker type data inputs based on HTML 
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/colorpicker/wui-colorpicker-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.14.js) |
-| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.14.css) |
-| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.14.root.css) |
+| JS   | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.js) |
+| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.css) |
+| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css) |
 
 ## Constructor
 
@@ -32,7 +32,7 @@ Component for the implementation of color picker type data inputs based on HTML 
 | value         | `string`   | `""`                 | (get/set)<br><br>Selected color in hexadecimal format or CSS color name. Returns the value in hexadecimal. |
 | emptyValue    | `string`   | `"#000001"`          | (get/set)<br><br>Hexadecimal value representing an empty or unselected color. |
 | texts         | `object`   | `{}`                 | (get/set)<br><br>Custom texts for the component buttons and messages. |
-| openDirection | `string`   | `"down"`             | (get/set)<br><br>Opening direction of the color picker.<br><br>Values:<br>• `"up"`, upwards.<br>• `"down"`, downwards. |
+| openDirection | `string`   | `"auto"`             | (get/set)<br><br>Opening direction of the color picker.<br><br>Values:<br>• `"up"`, upwards.<br>• `"down"`, downwards.<br>• `"auto"`, downwards if it fits completely; otherwise, towards the side with more space. It is evaluated when opening, considering scrolling containers. On mobile it opens as a modal. |
 | boxAlign      | `string`   | `"left"`             | (get/set)<br><br>Horizontal alignment of the calendar relative to the input.<br><br>Values:<br>• `"left"`, left.<br>• `"center"`, center.<br>• `"right"`, right. |
 | hidden        | `boolean`  | `false`              | (get/set)<br><br>Defines whether the component is hidden. When the component is hidden, the value preview is not displayed and the color picker can only be accessed via the `open()` method. |
 | enabled       | `boolean`  | `true`               | (get/set)<br><br>Defines whether the data input is enabled. |
@@ -84,6 +84,8 @@ Component for the implementation of color picker type data inputs based on HTML 
 | `--wui-colorpicker-box-borderradius`                | Border radius of the color picker dropdown. |
 | `--wui-colorpicker-box-bordercolor`                 | Border color of the color picker dropdown. |
 | `--wui-colorpicker-box-bgcolor`                     | Background color of the color picker dropdown. |
+| `--wui-colorpicker-box-filter`                      | Backdrop filter (`backdrop-filter`) of the color box. |
+| `--wui-colorpicker-box-textsize`                    | Text size of the box: tabs, options, preview and buttons. |
 | `--wui-colorpicker-box-scroll-bgcolor-out`          | Scrollbar color of the picker dropdown in normal state. |
 | `--wui-colorpicker-box-scroll-bgcolor-over`         | Scrollbar color of the picker dropdown in hover state. |
 | `--wui-colorpicker-box-tab-textcolor-out`           | Text color of the picker tabs in normal state. |
@@ -101,6 +103,7 @@ Component for the implementation of color picker type data inputs based on HTML 
 | `--wui-colorpicker-box-button-textcolor-out`        | Text color of the picker buttons in normal state. |
 | `--wui-colorpicker-box-button-textcolor-over`       | Text color of the picker buttons in hover state. |
 | `--wui-colorpicker-mobile-overlay-bgcolor`          | Background color of the overlay in mobile mode (screen width less than 768px). |
+| `--wui-colorpicker-mobile-box-textsize`             | Text size of the box in mobile mode and in `hidden` mode. |
 
 ## Implementation
 
@@ -120,7 +123,7 @@ CSS code:
 	--wui-colorpicker-viewbutton-size: 30px;
 	--wui-colorpicker-viewbutton-bordercolor-out: rgb(from #1e90ff r g b / 20%);
 	--wui-colorpicker-viewbutton-bordercolor-over: #1e90ff;
-	--wui-colorpicker-viewbutton-bordercolor-invalid: #f44343;
+	--wui-colorpicker-viewbutton-bordercolor-invalid: #ef4444;
 	--wui-colorpicker-viewbutton-bordercolor-disabled: #d5dce3;
 	--wui-colorpicker-viewbutton-bgcolor-out: transparent;
 	--wui-colorpicker-viewbutton-bgcolor-over: transparent;
@@ -184,9 +187,9 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.14.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.14.css">
-<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.14.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.css">
+<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.js"></script>
 ```
 
 HTML code:
@@ -211,7 +214,7 @@ const init = () => {
 		value: "#1e90ff",
 		//emptyValue: "#000001",
 		//texts: {},
-		//openDirection: "down",
+		//openDirection: "auto",
 		//boxAlign: "left",
 		//hidden: false,
 		//enabled: true,

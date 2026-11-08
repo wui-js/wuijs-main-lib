@@ -4,7 +4,7 @@
 
 # WUIList
 
-Versión: `0.12`
+Versión: `0.13`
 
 Componente para la implementación de listas de datos y botoneras para cada fila de manera opcional.
 
@@ -12,9 +12,9 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/list/wui-list-0.12.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.12.js) |
-| CSS  | [src/wui-js/main/list/wui-list-0.12.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.12.css) |
-| CSS  | [src/wui-js/main/list/wui-list-0.12.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.12.root.css) |
+| JS   | [src/wui-js/main/list/wui-list-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.js) |
+| CSS  | [src/wui-js/main/list/wui-list-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.css) |
+| CSS  | [src/wui-js/main/list/wui-list-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.root.css) |
 
 ## Constructor
 
@@ -53,7 +53,8 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 | data         | `array`   | `[]`                 | Arreglo con el contenido de las celdas de la fila. |
 | innerContent | `string`  | `undefined`          | Contenido opcional de la fila interna, desplegado en la parte inferior de la fila. |
 | innerOpened  | `boolean` | `false`              | Apertura inicial del contenido opcional de la fila interna. |
-| buttons      | `array`   | `[]`                 | Arreglo de opciones de botón para la fila, en el mismo orden que la propiedad `buttons`. Cada elemento acepta las opciones `iconClass` (`string`), `bgcolor` (`string`) y `enabled` (`boolean`), las que tienen prioridad sobre las mismas opciones definidas en **Opciones de Botón de Fila**. |
+| buttons      | `array`   | `[]`                 | Arreglo de opciones de botón para la fila, en el mismo orden que la propiedad `buttons`. Cada elemento acepta las opciones `iconClass` (`string`), `bgcolor` (`string`), `danger` (`boolean`) y `enabled` (`boolean`), las que tienen prioridad sobre las mismas opciones definidas en **Opciones de Botón de Fila**. |
+| over         | `boolean` | `true`               | Define si la fila muestra el estado hover/focus (`--wui-list-row-bgcolor-over`, `--wui-list-row-textcolor-over`) y el cursor de puntero. En `false` agrega la clase `non-over` a la fila. |
 | enabled      | `boolean` | `true`               | Define si la fila está habilitada. |
 
 ## Opciones de Botón de Fila
@@ -62,11 +63,12 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 | --------- | ------------------- | -------------------- | ----------- |
 | iconClass | `string\|function`  | `undefined`          | Estilos CSS que define el ícono del botón de fila. Esta opción puede ser utilizado opcionalmente con la librería [WUIIcon](../icon/wui-icon-es.md) mediante el estilo `wui-icon` conjuntamente a un estilo de ícono específico. |
 | bgcolor   | `string\|function`  | `undefined`          | Color de fondo en formato compatible CSS. |
+| danger    | `boolean\|function` | `false`              | Marca el botón como destructivo y aplica el color de fondo `--wui-list-button-bgcolor-danger`. `bgcolor` tiene prioridad. |
 | enabled   | `boolean\|function` | `true`               | Define si el botón está habilitado. |
 | onClick   | `function`          | `null`               | Función que se ejecuta cuando el botón es presionado. Reciben los parámetro `index`, correspondiente a la posición de la fila partiendo desde `0`; y `id`, correspondiente al Identificador único de fila. |
 
 > [!IMPORTANT]
-> Las opciones que aceptan valores opcionales de tipo función (`iconClass`, `bgcolor` y `enabled`), reciben los parámetro `index`, correspondiente a la posición de la fila partiendo desde `0`; e `id`, correspondiente al Identificador único de fila.
+> Las opciones que aceptan valores opcionales de tipo función (`iconClass`, `bgcolor`, `danger` y `enabled`), reciben los parámetro `index`, correspondiente a la posición de la fila partiendo desde `0`; e `id`, correspondiente al Identificador único de fila.
 
 > [!NOTE]
 > Cuando la lista define botones de fila, al arrastrar una fila hacia la izquierda esta se desplaza mostrando sus botones y al arrastrarla hacia la derecha se cierra. El clic que finaliza un arrastre no ejecuta `onClick`. La animación de desplazamiento respeta la preferencia `prefers-reduced-motion`.
@@ -95,12 +97,13 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 
 | Variable                             | Descripción |
 | ------------------------------------ | ----------- |
-| `--wui-list-shadowcolor`             | Color de la sombra de la lista. |
+| `--wui-list-shadow`                  | Sombra de la lista (`box-shadow`). |
 | `--wui-list-borderradius`            | Radio de borde de la lista. |
 | `--wui-list-borderwidth`             | Ancho del borde de la lista. |
 | `--wui-list-bordercolor`             | Color del borde de la lista. |
 | `--wui-list-scroll-bgcolor-out`      | Color de fondo de la barra de desplazamiento en estado normal. |
 | `--wui-list-scroll-bgcolor-over`     | Color de fondo de la barra de desplazamiento en estado hover/activo. |
+| `--wui-list-textsize`                | Tamaño del texto de la lista. |
 | `--wui-list-row-height`              | Altura de las filas de la lista. |
 | `--wui-list-row-borderwidth`         | Ancho del borde de las filas. |
 | `--wui-list-row-bordercolor-out`     | Color del borde de las filas en estado normal. |
@@ -122,7 +125,9 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 | `--wui-list-button-horizontalmargin` | Margen horizontal entre botones de fila. |
 | `--wui-list-button-borderradius`     | Radio de borde de los botones de fila. |
 | `--wui-list-button-bgcolor-enabled`  | Color de fondo de los botones de fila en estado habilitado. |
+| `--wui-list-button-bgcolor-danger`   | Color de fondo de los botones destructivos de fila. Se aplica con la opción de botón `danger`. |
 | `--wui-list-button-bgcolor-disabled` | Color de fondo de los botones de fila en estado deshabilitado. |
+| `--wui-list-mobile-textsize`         | Tamaño del texto de la lista en modo móvil. |
 
 ## Implementación
 
@@ -187,11 +192,11 @@ footer {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.12.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.12.css">
-<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.12.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.css">
+<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.13.js"></script>
 ```
 
 Código HTML:
@@ -259,7 +264,7 @@ const init = () => {
 			enabled: true
 		}, {
 			iconClass: "wui-icon trash-fill",
-			bgcolor: "#f44343",
+			bgcolor: "#ef4444",
 			onClick: (index, id) => {
 				output.textContent = `Clic botón borrar - índice: ${index}, id: ${id}`;
 			},

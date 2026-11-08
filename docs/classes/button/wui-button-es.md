@@ -4,7 +4,7 @@
 
 # WUIButton
 
-Versión: `0.16`
+Versión: `0.17`
 
 Componente para la implementación de botones basada en el elemento HTML `<button>`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/button/wui-button-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.16.js) |
-| CSS  | [src/wui-js/main/button/wui-button-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.16.css) |
-| CSS  | [src/wui-js/main/button/wui-button-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.16.root.css) |
+| JS   | [src/wui-js/main/button/wui-button-0.17.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.js) |
+| CSS  | [src/wui-js/main/button/wui-button-0.17.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.css) |
+| CSS  | [src/wui-js/main/button/wui-button-0.17.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.root.css) |
 
 ## Constructor
 
@@ -33,8 +33,11 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 | textClass    | `string`   | `null`               | (get/set)<br><br>Clase CSS aplicada al elemento `<span>` renderizado dentro del botón. Cuando no es `null`, se renderiza `<span class="{textClass}">` en lugar del texto plano. |
 | textData     | `array`    | `null`               | (get/set)<br><br>Arreglo de pares `[key, value]` agregados como atributos `data-*` al elemento `<span>`. Requiere que `textClass` esté definido. Ejemplo: `[["id", "42"], ["lang", "es"]]` genera `data-id="42" data-lang="es"`. |
 | submit       | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `submit` al elemento `<button>`, aplicando los estilos de botón de envío. |
-| warning      | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `warning` al elemento `<button>`, aplicando los estilos de botón de advertencia. |
+| danger       | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `danger` al elemento `<button>`, aplicando los estilos de botón de peligro. |
+| warning      | `boolean`  | `false`              | (get/set)<br><br>Obsoleta: alias de `danger`, se mantiene por compatibilidad. |
+| outlined     | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `outlined` al elemento `<button>`, aplicando el estilo de contorno: fondo transparente, y borde, texto e ícono con el color de acento de la variante (`--wui-button-{default,submit,danger}-bordercolor-selected`). Seleccionado, el botón se rellena; deshabilitado, conserva los colores de deshabilitado sobre fondo transparente. |
 | flat         | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `flat` al elemento `<button>`, aplicando los estilos de botón plano. |
+| join         | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `join` al elemento `<button>` y lo une a los botones `join` visibles contiguos del mismo contenedor, formando un grupo: se elimina la separación entre ellos, el radio y el borde de los lados compartidos, y un separador (`::after`) divide cada par. El primero y el último del grupo conservan su borde y radio exteriores. Los botones con la clase `hidden` quedan fuera del grupo. El contenedor debe tener solo los botones del grupo: el grupo no salta de línea y, en móvil, los botones se encogen para caber. Puede cambiarse después de `init()`. |
 | selectable   | `boolean`  | `false`              | (get/set)<br><br>Define si el botón es seleccionable. |
 | locked       | `boolean`  | `false`              | (get/set)<br><br>Define si el botón está bloqueado. |
 | enabled      | `boolean`  | `true`               | (get/set)<br><br>Define si el botón está habilitado. |
@@ -60,9 +63,11 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 
 | Variable                                    | Descripción |
 | ------------------------------------------- | ----------- |
+| `--wui-button-default-shadow`               | Sombra (`box-shadow`) del botón. |
 | `--wui-button-default-minwidth`             | Ancho mínimo del botón por defecto. |
 | `--wui-button-default-height`               | Altura del botón por defecto. |
 | `--wui-button-default-borderwidth`          | Ancho del borde del botón por defecto. |
+| `--wui-button-default-borderradius`         | Radio de las esquinas del botón (`9999px` dibuja una cápsula a cualquier altura). |
 | `--wui-button-default-bordercolor-out`      | Color del borde del botón por defecto en estado normal. |
 | `--wui-button-default-bordercolor-over`     | Color del borde del botón por defecto en estado hover. |
 | `--wui-button-default-bordercolor-selected` | Color del borde del botón por defecto en estado seleccionado. |
@@ -71,8 +76,8 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 | `--wui-button-default-bgcolor-over`         | Color de fondo del botón por defecto en estado hover. |
 | `--wui-button-default-bgcolor-selected`     | Color de fondo del botón por defecto en estado seleccionado. |
 | `--wui-button-default-bgcolor-disabled`     | Color de fondo del botón por defecto en estado deshabilitado. |
-| `--wui-button-default-horizpadding`         | Padding horizontal máximo del botón por defecto. El valor aplicado se calcula con `clamp(min(5px, máximo), 5%, máximo)`, donde el porcentaje se calcula sobre el ancho del elemento contenedor del botón: se reduce en contenedores angostos hasta un mínimo de `5px`, o hasta el máximo si este es menor a `5px`. |
-| `--wui-button-default-vertpadding`          | Padding vertical del botón por defecto. |
+| `--wui-button-default-horizontalpadding`         | Padding horizontal máximo del botón por defecto. El valor aplicado se calcula con `clamp(min(7px, máximo), 2.5vw, máximo)`: es el 2.5% del ancho de la pantalla, se reduce en pantallas angostas hasta un mínimo de `7px` (o hasta el máximo si este es menor a `7px`) y no supera el máximo. Con el valor por defecto (`20px`), el padding es de `7px` hasta 280px de ancho y llega a `20px` desde 800px. |
+| `--wui-button-default-verticalpadding`          | Padding vertical del botón por defecto. |
 | `--wui-button-default-textcolor-out`        | Color del texto del botón por defecto en estado normal. |
 | `--wui-button-default-textcolor-over`       | Color del texto del botón por defecto en estado hover. |
 | `--wui-button-default-textcolor-selected`   | Color del texto del botón por defecto en estado seleccionado. |
@@ -93,24 +98,40 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 | `--wui-button-submit-textcolor-selected`    | Color del texto del botón de envío en estado seleccionado. |
 | `--wui-button-submit-textcolor-disabled`    | Color del texto del botón de envío en estado deshabilitado. |
 | `--wui-button-submit-textsize`              | Tamaño del texto del botón de envío. |
-| `--wui-button-warning-bordercolor-out`      | Color del borde del botón de advertencia en estado normal. |
-| `--wui-button-warning-bordercolor-over`     | Color del borde del botón de advertencia en estado hover. |
-| `--wui-button-warning-bordercolor-selected` | Color del borde del botón de advertencia en estado seleccionado. |
-| `--wui-button-warning-bordercolor-disabled` | Color del borde del botón de advertencia en estado deshabilitado. |
-| `--wui-button-warning-bgcolor-out`          | Color de fondo del botón de advertencia en estado normal. |
-| `--wui-button-warning-bgcolor-over`         | Color de fondo del botón de advertencia en estado hover. |
-| `--wui-button-warning-bgcolor-selected`     | Color de fondo del botón de advertencia en estado seleccionado. |
-| `--wui-button-warning-bgcolor-disabled`     | Color de fondo del botón de advertencia en estado deshabilitado. |
-| `--wui-button-warning-textcolor-out`        | Color del texto del botón de advertencia en estado normal. |
-| `--wui-button-warning-textcolor-over`       | Color del texto del botón de advertencia en estado hover. |
-| `--wui-button-warning-textcolor-selected`   | Color del texto del botón de advertencia en estado seleccionado. |
-| `--wui-button-warning-textcolor-disabled`   | Color del texto del botón de advertencia en estado deshabilitado. |
-| `--wui-button-icon-float-padding`           | Padding de los iconos flotantes del botón. |
+| `--wui-button-danger-bordercolor-out`       | Color del borde del botón de peligro en estado normal. |
+| `--wui-button-danger-bordercolor-over`      | Color del borde del botón de peligro en estado hover. |
+| `--wui-button-danger-bordercolor-selected`  | Color del borde del botón de peligro en estado seleccionado. |
+| `--wui-button-danger-bordercolor-disabled`  | Color del borde del botón de peligro en estado deshabilitado. |
+| `--wui-button-danger-bgcolor-out`           | Color de fondo del botón de peligro en estado normal. |
+| `--wui-button-danger-bgcolor-over`          | Color de fondo del botón de peligro en estado hover. |
+| `--wui-button-danger-bgcolor-selected`      | Color de fondo del botón de peligro en estado seleccionado. |
+| `--wui-button-danger-bgcolor-disabled`      | Color de fondo del botón de peligro en estado deshabilitado. |
+| `--wui-button-danger-textcolor-out`         | Color del texto del botón de peligro en estado normal. |
+| `--wui-button-danger-textcolor-over`        | Color del texto del botón de peligro en estado hover. |
+| `--wui-button-danger-textcolor-selected`    | Color del texto del botón de peligro en estado seleccionado. |
+| `--wui-button-danger-textcolor-disabled`    | Color del texto del botón de peligro en estado deshabilitado. |
+| `--wui-button-join-bordercolor-out` | Color del borde de los botones unidos sin estilo `submit` ni `danger`, en estado normal. |
+| `--wui-button-join-bordercolor-disabled` | Color del borde de los botones unidos deshabilitados. |
+| `--wui-button-join-bordercolor-submit-out` | Color del borde de los botones `submit` unidos, en estado normal. |
+| `--wui-button-join-bordercolor-danger-out` | Color del borde de los botones `danger` unidos, en estado normal. |
+| `--wui-button-join-bordercolor-danger-over` | Color del borde de los botones `danger` unidos, en estado hover/focus. |
+| `--wui-button-join-bgcolor-out` | Color de fondo de los botones unidos sin estilo `submit` ni `danger` (y de los `submit`/`danger` con `outlined`), en estado normal. |
+| `--wui-button-join-bgcolor-over` | Color de fondo de los botones unidos sin estilo `submit` ni `danger`, en estado hover/focus. |
+| `--wui-button-join-bgcolor-selected` | Color de fondo de los botones unidos sin estilo `submit` ni `danger`, en estado seleccionado. |
+| `--wui-button-join-bgcolor-disabled` | Color de fondo de los botones unidos sin estilo `submit` ni `danger`, en estado deshabilitado. |
+| `--wui-button-join-separatorcolor-out` | Color del separador entre botones unidos. |
+| `--wui-button-join-separatorcolor-over` | Color del separador junto a un botón unido en estado hover/focus; el separador ocupa todo el alto. |
+| `--wui-button-join-separatorcolor-selected` | Color de los separadores de un botón unido seleccionado (a ambos lados); el separador ocupa todo el alto. |
+| `--wui-button-join-separatorcolor-disabled` | Color del separador a la derecha de un botón unido deshabilitado. |
+| `--wui-button-join-separator-verticalmargin` | Margen superior e inferior del separador entre botones unidos. |
+| `--wui-button-icon-float-horizontalpadding`           | Padding de los iconos flotantes del botón. |
 | `--wui-button-mobile-default-minwidth`      | Ancho mínimo del botón por defecto en modo móvil (ancho de pantalla menor a 768px). |
 | `--wui-button-mobile-default-height`        | Altura del botón por defecto en modo móvil (ancho de pantalla menor a 768px). |
+| `--wui-button-mobile-default-textsize`      | Tamaño del texto del botón por defecto en modo móvil. |
 | `--wui-button-mobile-submit-minwidth`       | Ancho mínimo del botón de envío en modo móvil (ancho de pantalla menor a 768px). |
 | `--wui-button-mobile-submit-height`         | Altura del botón de envío en modo móvil (ancho de pantalla menor a 768px). |
-| `--wui-button-mobile-icon-float-padding`    | Padding de los iconos flotantes del botón en modo móvil (ancho de pantalla menor a 768px). |
+| `--wui-button-mobile-submit-textsize`       | Tamaño del texto del botón de envío en modo móvil. |
+| `--wui-button-mobile-icon-float-horizontalpadding`    | Padding de los iconos flotantes del botón en modo móvil (ancho de pantalla menor a 768px). |
 
 ## Implementación
 
@@ -143,11 +164,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.16.css">
-<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.16.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.css">
+<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.17.js"></script>
 ```
 
 Código HTML:
@@ -173,8 +194,10 @@ const init = () => {
 		//textClass: null,
 		//textData: null,
 		//submit: false,
-		//warning: false,
+		//danger: false,
+		//outlined: false,
 		//flat: false,
+		//join: false,
 		//selectable: false,
 		//locked: false,
 		//enabled: true,

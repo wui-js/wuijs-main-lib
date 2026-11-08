@@ -4,7 +4,7 @@
 
 # WUIIntensity
 
-Version: `0.7`
+Version: `0.8`
 
 Component for the implementation of 4-level intensity selector type data inputs: none, low, half, and high based on HTML element `<input type="range">`.
 
@@ -12,9 +12,9 @@ Component for the implementation of 4-level intensity selector type data inputs:
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/intensity/wui-intensity-0.7.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.7.js) |
-| CSS  | [src/wui-js/main/intensity/wui-intensity-0.7.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.7.css) |
-| CSS  | [src/wui-js/main/intensity/wui-intensity-0.7.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.7.root.css) |
+| JS   | [src/wui-js/main/intensity/wui-intensity-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.8.js) |
+| CSS  | [src/wui-js/main/intensity/wui-intensity-0.8.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.8.css) |
+| CSS  | [src/wui-js/main/intensity/wui-intensity-0.8.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.8.root.css) |
 
 ## Constructor
 
@@ -84,9 +84,9 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.7.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.7.css">
-<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.7.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.css">
+<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.8.js"></script>
 ```
 
 HTML code:

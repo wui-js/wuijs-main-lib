@@ -4,7 +4,7 @@
 
 # WUISlider
 
-Versión: `0.10`
+Versión: `0.11`
 
 Componente para la implementación de presentaciones de diapositivas controladas por arrastre de ratón/táctil y/o por evento.
 
@@ -12,9 +12,9 @@ Componente para la implementación de presentaciones de diapositivas controladas
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/slider/wui-slider-0.10.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.10.js) |
-| CSS  | [src/wui-js/main/slider/wui-slider-0.10.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.10.css) |
-| CSS  | [src/wui-js/main/slider/wui-slider-0.10.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.10.root.css) |
+| JS   | [src/wui-js/main/slider/wui-slider-0.11.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.11.js) |
+| CSS  | [src/wui-js/main/slider/wui-slider-0.11.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.11.css) |
+| CSS  | [src/wui-js/main/slider/wui-slider-0.11.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.11.root.css) |
 
 ## Constructor
 
@@ -52,6 +52,8 @@ Componente para la implementación de presentaciones de diapositivas controladas
 | `--wui-slider-paging-bgcolor-visible` | Color del indicador de paginación en estado seleccionado. |
 
 ## Implementación
+
+Código CSS:
 
 ```css
 html,
@@ -109,9 +111,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.10.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.10.css">
-<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.10.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.css">
+<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.11.js"></script>
 ```
 
 Código HTML:

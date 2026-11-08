@@ -4,7 +4,7 @@
 
 # WUIForm
 
-Versión: `0.15`
+Versión: `0.16`
 
 Componente para la implementación de formularios de datos. Este componente permite la implementación de elementos HTML de entrada de datos tales como `<input>`, `<select>` y `<textarea>` y objetos de la librería WUI como `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity` y `WUIButton`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de formularios de datos. Este componente perm
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/form/wui-form-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.15.js) |
-| CSS  | [src/wui-js/main/form/wui-form-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.15.css) |
-| CSS  | [src/wui-js/main/form/wui-form-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.15.root.css) |
+| JS   | [src/wui-js/main/form/wui-form-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.js) |
+| CSS  | [src/wui-js/main/form/wui-form-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.css) |
+| CSS  | [src/wui-js/main/form/wui-form-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.root.css) |
 
 ## Constructor
 
@@ -24,18 +24,17 @@ Componente para la implementación de formularios de datos. Este componente perm
 
 ## Propiedades
 
-| Propiedad         | Tipo       | Valor predeterminado | Descripción |
-| ----------------- | ---------- | -------------------- | ----------- |
-| selector          | `string`   | `".wui-form"`        | (get/set)<br><br>Selector CSS que define el elemento HTML contenedor del formulario. En caso de existir más de un elemento coincidente con el selector se incluirá únicamente la primera coincidencia. |
-| bodyItems         | `array`    | `[]`                 | (get/set)<br><br>Arreglo de conjuntos de campos (`{ items: [...] }`) que describen declarativamente el cuerpo del formulario. Se utiliza como valor por defecto del parámetro `bodyItems` de `buildHtml()`. |
-| footerItems       | `array`    | `[]`                 | (get/set)<br><br>Arreglo de descriptores de botones/enlaces del pie del formulario. Se utiliza como valor por defecto del parámetro `footerItems` de `buildHtml()`. |
-| fieldStyle        | `string`   | `"fill"`             | (get/set)<br><br>Estilo de los campos del formulario. Agrega las clases CSS correspondientes al elemento principal del formulario al ejecutar `init()`.<br><br>Valores:<br>• `"fill"`, relleno (`fill-fields`).<br>• `"roundfill"`, relleno con esquinas redondeadas (`fill-fields round-fields`).<br>• `"border"`, borde (`border-fields`).<br>• `"roundborder"`, borde con esquinas redondeadas (`border-fields round-fields`).<br>• `"line"`, línea inferior (`line-fields`). |
-| headerButtonStyle | `string`   | `"none"`             | (get/set)<br><br>Estilo de los botones de la cabecera (`.header`) del formulario.<br><br>Valores:<br>• `"none"`, sin estilo.<br>• `"join"`, une los botones contiguos (agrega la clase CSS `join-buttons` a `.header` al ejecutar `init()`). |
-| bodyButtonStyle   | `string`   | `"none"`             | (get/set)<br><br>Estilo de los botones del cuerpo (`.body`) del formulario.<br><br>Valores:<br>• `"none"`, sin estilo.<br>• `"join"`, une los botones contiguos (agrega la clase CSS `join-buttons` a `.body` al ejecutar `init()`). |
-| footerButtonStyle | `string`   | `"none"`             | (get/set)<br><br>Estilo de los botones del pie (`.footer`) del formulario.<br><br>Valores:<br>• `"none"`, sin estilo.<br>• `"join"`, une los botones contiguos (agrega la clase CSS `join-buttons` a `.footer` al ejecutar `init()`). |
-| submit            | `boolean`  | `true`               | (get/set)<br><br>Define si el formulario debe enviarse de forma nativa al ocurrir el evento submit. |
-| onScrolling       | `function` | `null`               | (get/set)<br><br>Función que se ejecuta al desplazar el contenido del cuerpo del formulario. |
-| onSubmit          | `function` | `null`               | (get/set)<br><br>Función que se ejecuta al enviar el formulario. |
+| Propiedad          | Tipo       | Valor predeterminado | Descripción |
+| ------------------ | ---------- | -------------------- | ----------- |
+| selector           | `string`   | `".wui-form"`        | (get/set)<br><br>Selector CSS que define el elemento HTML contenedor del formulario. En caso de existir más de un elemento coincidente con el selector se incluirá únicamente la primera coincidencia. |
+| bodyItems          | `array`    | `[]`                 | (get/set)<br><br>Arreglo de conjuntos de campos (`{ items: [...] }`) que describen declarativamente el cuerpo del formulario. Se utiliza como valor por defecto del parámetro `bodyItems` de `buildHtml()`. |
+| footerItems        | `array`    | `[]`                 | (get/set)<br><br>Arreglo de descriptores de botones/enlaces del pie del formulario. Se utiliza como valor por defecto del parámetro `footerItems` de `buildHtml()`. |
+| fieldsetBackground | `boolean`  | `true`               | (get/set)<br><br>Define si los conjuntos de campos (`fieldset`) muestran el fondo `--wui-form-fieldset-bgcolor`. En `false` agrega la clase `transparent-fieldsets` al elemento principal al ejecutar `init()`. Para un conjunto puntual se usa la opción `background` de `bodyItems`. |
+| fieldMode          | `string`   | `"stack"`            | (get/set)<br><br>Orden de la etiqueta y la entrada de datos de los campos. Se aplica al ejecutar `init()`.<br><br>Valores:<br>• `"stack"`, en columna, excepto los campos con la clase `inline`.<br>• `"inline"`, en fila, excepto los campos con la clase `stack` (agrega `inline-fields` al elemento principal).<br>• `"auto"`, como `"inline"` y, en móvil (ancho de hasta 767px), como `"stack"`. |
+| fieldStyle         | `string`   | `"fill"`             | (get/set)<br><br>Estilo de los campos del formulario. Agrega las clases CSS correspondientes al elemento principal del formulario al ejecutar `init()`.<br><br>Valores:<br>• `"fill"`, relleno (`fill-fields`).<br>• `"roundfill"`, relleno con esquinas redondeadas (`fill-fields round-fields`).<br>• `"border"`, borde (`border-fields`).<br>• `"roundborder"`, borde con esquinas redondeadas (`border-fields round-fields`).<br>• `"line"`, línea inferior (`line-fields`). |
+| submit             | `boolean`  | `true`               | (get/set)<br><br>Define si el formulario debe enviarse de forma nativa al ocurrir el evento submit. |
+| onScrolling        | `function` | `null`               | (get/set)<br><br>Función que se ejecuta al desplazar el contenido del cuerpo del formulario. |
+| onSubmit           | `function` | `null`               | (get/set)<br><br>Función que se ejecuta al enviar el formulario. |
 
 ## Métodos
 
@@ -77,21 +76,23 @@ Componente para la implementación de formularios de datos. Este componente perm
 | `--wui-form-header-titlecolor`                   | Color del texto del título en la cabecera del formulario. |
 | `--wui-form-body-scroll-bgcolor-out`             | Color de fondo de la barra de desplazamiento del cuerpo en estado normal. |
 | `--wui-form-body-scroll-bgcolor-over`            | Color de fondo de la barra de desplazamiento del cuerpo en estado hover/activo. |
-| `--wui-form-line-bordercolor`                    | Color del borde de las líneas divisorias del formulario. |
-| `--wui-form-fieldset-bgcolor`                    | Color de fondo de los conjuntos de campos (fieldset). |
+| `--wui-form-textsize`                            | Tamaño del texto del formulario: leyendas, campos, textos, mensajes y enlaces `.link`. |
+| `--wui-form-small-textsize`                      | Tamaño del texto de los textos y mensajes `.small`. |
+| `--wui-form-fieldset-bgcolor`                    | Color de fondo de los conjuntos de campos (`fieldset`). |
+| `--wui-form-fieldset-borderradius`               | Radio de borde de los conjuntos de campos (`fieldset`). |
 | `--wui-form-legend-texttransform`                | Transformación de texto para las leyendas (legend) de los conjuntos de campos. |
 | `--wui-form-legend-textcolor`                    | Color del texto de las leyendas (legend) de los conjuntos de campos. |
-| `--wui-form-label-inline-right`                  | Distancia de la etiqueta desde el lado derecho del borde del campo en modo `inline`. |
+| `--wui-form-label-inline-width`                  | Ancho de la columna izquierda (ícono izquierdo y etiqueta) de los campos en fila (clase `inline`, o `fieldMode` `inline` o `auto`). |
 | `--wui-form-label-textcolor-out`                 | Color del texto de las etiquetas (label) en estado normal. |
 | `--wui-form-label-textcolor-focus`               | Color del texto de las etiquetas (label) en estado focus. |
 | `--wui-form-label-textcolor-notempty`            | Color del texto de las etiquetas (label) cuando el campo no está vacío. |
 | `--wui-form-label-textcolor-disabled`            | Color del texto de las etiquetas (label) en estado deshabilitado. |
-| `--wui-form-input-height`                        | Altura de los campos de entrada. |
+| `--wui-form-input-height`                        | Altura exterior de los campos de entrada (incluye el borde de `--wui-form-input-borderwidth`); también es la altura de los botones dentro de los campos. |
 | `--wui-form-input-borderwidth`                   | Ancho del borde de los campos de entrada. |
 | `--wui-form-input-borderradius`                  | Radio de borde de los campos de entrada. |
 | `--wui-form-input-bordercolor-out`               | Color del borde de los campos de entrada en estado normal. |
 | `--wui-form-input-bordercolor-focus`             | Color del borde de los campos de entrada en estado focus. |
-| `--wui-form-input-bordercolor-invalid`           | Color del borde de los campos de entrada cuando son inválidos. |
+| `--wui-form-input-bordercolor-invalid`           | Color del borde de los campos de entrada cuando son inválidos, incluidos `wui-switch` y `wui-colorpicker` en campos en fila. |
 | `--wui-form-input-bordercolor-disabled`          | Color del borde de los campos de entrada en estado deshabilitado. |
 | `--wui-form-input-bgcolor-out`                   | Color de fondo de los campos de entrada en estado normal. |
 | `--wui-form-input-bgcolor-focus`                 | Color de fondo de los campos de entrada en estado focus. |
@@ -136,26 +137,48 @@ Componente para la implementación de formularios de datos. Este componente perm
 | `--wui-form-progress-valuecolor`                 | Color del valor/relleno de las barras de progreso. En barras indeterminadas (sin atributo `value`), color del centro del degradado animado. |
 | `--wui-form-progress-bgcolor`                    | Color de fondo de las barras de progreso. En barras indeterminadas (sin atributo `value`), color de los extremos del degradado animado. |
 | `--wui-form-button-minwidth`                     | Ancho mínimo de los botones de acción del formulario. |
+| `--wui-form-button-smallwidth`                   | Ancho mínimo de los botones de los campos que solo contienen un ícono. |
+| `--wui-form-button-textsize`                     | Tamaño del texto de los botones de los campos. |
+| `--wui-form-button-bordercolor-out` | Color del borde de los botones de la cabecera y el cuerpo sin estilo `submit` ni `danger`, unidos o no, en estado normal. |
+| `--wui-form-button-bordercolor-disabled` | Color del borde de los botones deshabilitados de la cabecera y el cuerpo. |
+| `--wui-form-button-bordercolor-submit-out` | Color del borde de los botones `submit` de la cabecera y el cuerpo, en estado normal. |
+| `--wui-form-button-bordercolor-danger-out` | Color del borde de los botones `danger` de la cabecera y el cuerpo, en estado normal. |
+| `--wui-form-button-bordercolor-danger-over` | Color del borde de los botones `danger` de la cabecera y el cuerpo, en estado hover/focus. |
+| `--wui-form-button-bgcolor-out` | Color de fondo de los botones de la cabecera y el cuerpo sin estilo `submit` ni `danger`, en estado normal. |
+| `--wui-form-button-bgcolor-over` | Color de fondo de los botones de la cabecera y el cuerpo sin estilo `submit` ni `danger`, en estado hover/focus. |
 | `--wui-form-text-textcolor-out`                  | Color del texto auxiliar en estado normal. |
 | `--wui-form-text-textcolor-disabled`             | Color del texto auxiliar en estado deshabilitado. |
 | `--wui-form-text-linkcolor-out`                  | Color de los enlaces en el texto auxiliar en estado normal. |
 | `--wui-form-text-linkcolor-highlight`            | Color de los enlaces en el texto auxiliar al resaltar. |
-| `--wui-form-message-shadowcolor`                 | Color de la sombra de los mensajes del formulario. |
+| `--wui-form-message-shadow`                      | Sombra (`box-shadow`) de los mensajes del formulario. |
 | `--wui-form-message-bgcolor`                     | Color de fondo de los mensajes del formulario. |
 | `--wui-form-message-textcolor`                   | Color del texto de los mensajes del formulario. |
+| `--wui-form-message-textsize`                    | Tamaño del texto de los mensajes del formulario. |
 | `--wui-form-message-highlight-bgcolor`           | Color de fondo resaltado de los mensajes del formulario. |
 | `--wui-form-message-highlight-textcolor`         | Color del texto resaltado de los mensajes del formulario. |
-| `--wui-form-mobile-field-bordercolor`            | Color del borde de los campos en modo móvil. |
-| `--wui-form-mobile-label-textcolor`              | Color del texto de las etiquetas en modo móvil. |
-| `--wui-form-mobile-input-height`                 | Altura de los campos de entrada en modo móvil. |
-| `--wui-form-mobile-input-bgcolor`                | Color de fondo de los campos de entrada en modo móvil. |
+| `--wui-form-line-bordercolor`                    | Color del borde de las líneas divisorias del formulario. |
+| `--wui-form-mobile-textsize`                     | Tamaño del texto del formulario en modo móvil. |
+| `--wui-form-mobile-input-height`                 | Altura exterior de los campos de entrada en modo móvil (incluye el borde). |
 | `--wui-form-mobile-input-borderradius`           | Radio de borde de los campos de entrada en modo móvil. |
+| `--wui-form-mobile-button-textsize`              | Tamaño del texto de los botones de los campos en modo móvil. |
+| `--wui-form-mobile-message-textsize`             | Tamaño del texto de los mensajes del formulario en modo móvil. |
+| `--wui-form-mobile-small-textsize`               | Tamaño del texto de los textos y mensajes `.small` en modo móvil. |
+
+> [!NOTE]
+> Los botones de la cabecera (`.header`) y del cuerpo (`.body`) toman los colores de `--wui-form-button-*`, unidos (`join` de `WUIButton`) o no: el formulario redefine en esas zonas las variables de color de `WUIButton` (`--wui-button-{default,submit,danger}-*` y `--wui-button-join-*`) con las suyas. Los botones del pie (`.footer`) conservan los colores de `WUIButton`.
 
 ## Implementación
 
 Código CSS:
 
 ```css
+html,
+body {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
 body {
 	font-family: Arial, Helvetica, Verdana, sans-serif;
 	font-size: 14px;
@@ -170,11 +193,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.16.js"></script>
 ```
 
 Código HTML:
@@ -255,10 +278,10 @@ Código HTML:
 
 > [!NOTE]
 > Clases de estilo asignadas al ejecutar `init()`:
+> - Elemento principal, según `fieldMode`: `inline-fields` en `"inline"`, y en `"auto"` solo fuera de móvil. Cada campo invierte el modo con la clase `inline` (en fila) o `stack` (en columna). En fila, el ícono izquierdo y la etiqueta ocupan una columna izquierda de ancho `--wui-form-label-inline-width`, y la entrada de datos se alinea a la derecha: los campos de texto llenan la segunda columna con el estilo de `fieldStyle`, el switch, colorpicker, intensity y los botones conservan su tamaño, y `data` alinea su texto a la derecha. En columna, la etiqueta flota sobre la entrada de datos y, si no cabe, se acorta con puntos suspensivos; en un campo `data` sin borde (clase `noborder` o estilo `line`) salta de línea, y en un campo con switch, colorpicker, intensity, botón o casilla de verificación queda a la izquierda sin flotar, salta de línea y el control se alinea a la derecha. Para cambiar el ancho en un campo, use la llave `labelWidth` de `bodyItems` o redefina la variable en una regla CSS que apunte al campo (por ejemplo, `#myForm .field.name { --wui-form-label-inline-width: 240px; }`).
 > - Elemento principal, según `fieldStyle`: `fill-fields`, `border-fields` o `line-fields` (relleno, borde o línea inferior), más `round-fields` (esquinas redondeadas) en `"roundfill"` y `"roundborder"`.
-> - `.header`, `.body` y `.footer`, según `headerButtonStyle`, `bodyButtonStyle` y `footerButtonStyle`: `join-buttons` une los botones contiguos (`<button>` e `<input type="button">`) de la zona, incluidos los que están dentro de contenedores anidados como `<fieldset>`. Se elimina la separación entre ellos y el radio de las esquinas que quedan en contacto.
 >
-> No declare estas clases en el HTML: `fieldStyle` siempre agrega su clase (por defecto `fill-fields`) y se combinaría con la declarada.
+> No declare estas clases en el HTML: `fieldStyle` siempre agrega su clase (por defecto `fill-fields`) y se combinaría con la declarada, y `fieldMode` agrega o quita `inline-fields`.
 
 Código JS:
 
@@ -291,26 +314,33 @@ campos de tipo `wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colo
 tras `init()`, se instancien sus clases (`WUISelectpicker`, `WUIDatepicker`, etc.) sobre el HTML ya construido, igual
 que en un formulario escrito a mano.
 
-`bodyItems` es un arreglo de conjuntos de campos, cada uno con la forma `{ items: [...] }`; cada conjunto se traduce en
-un `<fieldset>` propio. Cada elemento de `items` admite:
+`bodyItems` es un arreglo de conjuntos de campos, cada uno con la forma `{ align, background, items: [...] }`; cada conjunto se traduce en
+un `<fieldset>` propio. `align` es opcional: `"center"` agrega la clase `center` al `<fieldset>`, que centra su contenido; cualquier otro valor o sin definir no agrega clase. `background` es opcional: `false` agrega la clase `transparent` al `<fieldset>`, que lo muestra sin fondo. Cada elemento de `items` admite:
 
-| Propiedad | Tipo               | Descripción |
-| --------- | ------------------ | ----------- |
-| type      | `string`           | Tipo de campo. Uno de: `text`, `number`, `date`, `month`, `week`, `time`, `color`, `range`, `checkbox`, `textarea`, `select`, `data`, `wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker`, `wui-switch`, o uno de los tipos estructurales `legend`, `hr`, `div`, `p`, `message` (sin campo de entrada asociado). Por defecto `text`. |
-| name      | `string`           | Atributo `name` del control de entrada. |
-| value     | `string\|number`   | Valor inicial del control. |
-| label     | `string\|object`   | Si es `string`, crea un `<label>` con ese texto. Si es `object`, crea el `<label>` sin texto (útil con `class`/`data` para integraciones como `WUILanguage`) y admite `for` (id del control a enlazar). |
-| icon      | `object`           | `{ class }`. Agrega el ícono a la izquierda del campo (clase `icon-left`). |
-| options   | `array`            | Para `select`/`wui-selectpicker`: arreglo de `{ value, text, selected, class, data }`. |
-| id        | `string`           | Id del elemento contenedor (para tipos `wui-*`, el `<div>` envolvente). |
-| inputId   | `string`           | Id del control de entrada real (el `<input>`/`<select>` interno). |
-| min/max   | `string\|number`   | Límites para `number`, `date`, `month`, `week`, `time`, `range`. |
-| noborder  | `boolean`          | Agrega la clase `noborder` al campo. |
-| autosize  | `boolean`          | Para `textarea`: ajusta la altura automáticamente. |
-| validate  | `boolean`          | Agrega el ícono/clase de validación (`icon-right`/`validate`). |
-| text      | `string`           | Para los tipos estructurales `legend`, `p`, `message`: contenido de texto. |
-| class     | `string`           | Clase CSS adicional del elemento. |
-| data      | `object`           | Atributos `data-*` del elemento. |
+| Propiedad  | Tipo             | Descripción |
+| ---------- | ---------------- | ----------- |
+| type       | `string`         | Tipo de campo. Uno de: `text`, `number`, `date`, `month`, `week`, `time`, `color`, `range`, `checkbox`, `textarea`, `select`, `data`, `wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker`, `wui-switch`, o uno de los tipos estructurales `legend`, `hr`, `div`, `p`, `message` (sin campo de entrada asociado). Por defecto `text`. |
+| name       | `string`         | Atributo `name` del control de entrada. |
+| value      | `string\|number` | Valor inicial del control. |
+| label      | `string\|object` | Si es `string`, crea un `<label>` con ese texto. Si es `object`, crea el `<label>` sin texto (útil con `class`/`data` para integraciones como `WUILanguage`) y admite `for` (id del control a enlazar). |
+| icon       | `object`         | `{ class }`. Agrega el ícono a la izquierda del campo (clase `icon-left`). |
+| iconRight  | `object`         | `{ class }`. Agrega el ícono a la derecha del campo (clase `icon-right`). Si también se define `validate`, se usa este ícono y no se agrega uno vacío. |
+| options    | `array`          | Para `select`/`wui-selectpicker`: arreglo de `{ value, text, selected, class, data }`. |
+| id         | `string`         | Id del elemento contenedor (para tipos `wui-*`, el `<div>` envolvente). |
+| inputId    | `string`         | Id del control de entrada real (el `<input>`/`<select>` interno). |
+| min/max    | `string\|number` | Límites para `number`, `date`, `month`, `week`, `time`, `range`. |
+| mode       | `string`         | `"inline"` o `"stack"`: agrega esa clase al campo, que lo ordena en fila o en columna sin importar `fieldMode`. |
+| labelWidth | `string`         | Ancho de la columna de la etiqueta del campo en fila (por ejemplo, `"240px"`); redefine `--wui-form-label-inline-width` en el campo. Por defecto `"auto"`, que usa el ancho del formulario. |
+| align      | `string`         | Alineación del contenido del campo: `"left"` (por defecto), `"center"` o `"right"`. `"center"` y `"right"` agregan esa clase al campo; `"left"` o sin definir no agregan clase. |
+| noborder   | `boolean`        | Agrega la clase `noborder` al campo. |
+| autosize   | `boolean`        | Para `textarea`: ajusta la altura automáticamente. |
+| resize     | `string`         | Para `textarea`: `"none"`, `"vertical"` u `"horizontal"`; agrega la clase `noresize`, `vresize` o `hresize`. |
+| hidden     | `boolean`        | Agrega la clase `hidden` al campo, que lo oculta. |
+| enabled    | `boolean`        | `false` deshabilita el campo, igual que `setEnabled(name, false)`: agrega el atributo `disabled` al control (o la clase `disabled` a `data`) y la clase `disabled` al ícono izquierdo. Por defecto `true`. |
+| validate   | `boolean`        | Agrega la clase `validate` al control y, si no se define `iconRight`, un ícono vacío a la derecha (clase `icon-right`). |
+| text       | `string`         | Para los tipos estructurales `legend`, `p`, `message`: contenido de texto. |
+| class      | `string`         | Clase CSS adicional del elemento. |
+| data       | `object`         | Atributos `data-*` del elemento. |
 
 `footerItems` es un arreglo plano de descriptores de botón/enlace. Cada elemento admite `type` (`button`, por
 defecto, o `link`), `class`, `data`, `text` (`string` o `{ class }` para texto vía `WUILanguage`), `icon: { class }`,

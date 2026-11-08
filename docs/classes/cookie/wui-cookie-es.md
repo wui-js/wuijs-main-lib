@@ -4,7 +4,7 @@
 
 # WUICookie
 
-Versión: `0.5`
+Versión: `0.6`
 
 Utilidades para el manejo de cookies.
 
@@ -12,7 +12,7 @@ Utilidades para el manejo de cookies.
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/cookie/wui-cookie-0.5.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/cookie/wui-cookie-0.5.js) |
+| JS   | [src/wui-js/main/cookie/wui-cookie-0.6.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/cookie/wui-cookie-0.6.js) |
 
 ## Constructor
 
@@ -34,7 +34,7 @@ Utilidades para el manejo de cookies.
 | Método | Tipo retorno | Descripción |
 | ------ | ------------ | ----------- |
 | encode | `string`     | `encode(name, value[, options])`<br><br>Parámetros:<br>**• name:** `string` <br>**• value:** `string` <br>**• options:** `object` *opcional*<br><br>Retorna la cadena codificada de una cookie. |
-| set    | `string`     | `set(name, value[, options])`<br><br>Parámetros:<br>**• name:** `string` <br>**• value:** `string` <br>**• options:** `object` *opcional*<br><br>Agrega o modifica una cookie y retorna su cadena codificada. |
+| set    | `string`     | `set(name, value[, options])`<br><br>Parámetros:<br>**• name:** `string` <br>**• value:** `string` <br>**• options:** `object` *opcional*<br><br>Agrega o modifica una cookie y retorna su cadena codificada. Si la cookie no se puede escribir, retorna `error=` seguido del detalle del error. |
 | get    | `string`     | `get(name)`<br><br>Parámetros:<br>**• name:** `string`<br><br>Lee el contenido de una cookie mediante su nombre. |
 | remove | `void`       | `remove(name)`<br><br>Parámetros:<br>**• name:** `string`<br><br>Elimina una cookie mediante su nombre. |
 
@@ -63,7 +63,7 @@ body {
 Cabecera HTML:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/cookie/wui-cookie-0.5.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/cookie/wui-cookie-0.6.js"></script>
 ```
 
 Código HTML:

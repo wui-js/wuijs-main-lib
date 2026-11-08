@@ -4,7 +4,7 @@
 
 # WUIForm
 
-Version: `0.15`
+Version: `0.16`
 
 Component for the implementation of data forms. This component allows the implementation of HTML data input elements such as `<input>`, `<select>`, and `<textarea>`, and WUI library objects such as `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity`, and `WUIButton`.
 
@@ -12,9 +12,9 @@ Component for the implementation of data forms. This component allows the implem
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/form/wui-form-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.15.js) |
-| CSS  | [src/wui-js/main/form/wui-form-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.15.css) |
-| CSS  | [src/wui-js/main/form/wui-form-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.15.root.css) |
+| JS   | [src/wui-js/main/form/wui-form-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.js) |
+| CSS  | [src/wui-js/main/form/wui-form-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.css) |
+| CSS  | [src/wui-js/main/form/wui-form-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.root.css) |
 
 ## Constructor
 
@@ -24,18 +24,17 @@ Component for the implementation of data forms. This component allows the implem
 
 ## Properties
 
-| Property          | Type       | Default value | Description |
-| ----------------- | ---------- | ------------- | ----------- |
-| selector          | `string`   | `".wui-form"` | (get/set)<br><br>CSS selector that defines the HTML container element of the form. If more than one element matches the selector, only the first match will be included. |
-| bodyItems         | `array`    | `[]`          | (get/set)<br><br>Array of field sets (`{ items: [...] }`) that declaratively describe the form body. Used as the default value of `buildHtml()`'s `bodyItems` parameter. |
-| footerItems       | `array`    | `[]`          | (get/set)<br><br>Array of button/link descriptors for the form footer. Used as the default value of `buildHtml()`'s `footerItems` parameter. |
-| fieldStyle        | `string`   | `"fill"`      | (get/set)<br><br>Form field style. Adds the corresponding CSS classes to the main form element when `init()` is executed.<br><br>Values:<br>• `"fill"`, fill (`fill-fields`).<br>• `"roundfill"`, fill with rounded corners (`fill-fields round-fields`).<br>• `"border"`, border (`border-fields`).<br>• `"roundborder"`, border with rounded corners (`border-fields round-fields`).<br>• `"line"`, bottom line (`line-fields`). |
-| headerButtonStyle | `string`   | `"none"`      | (get/set)<br><br>Style of the form header (`.header`) buttons.<br><br>Values:<br>• `"none"`, no style.<br>• `"join"`, joins the contiguous buttons (adds the `join-buttons` CSS class to `.header` when `init()` is executed). |
-| bodyButtonStyle   | `string`   | `"none"`      | (get/set)<br><br>Style of the form body (`.body`) buttons.<br><br>Values:<br>• `"none"`, no style.<br>• `"join"`, joins the contiguous buttons (adds the `join-buttons` CSS class to `.body` when `init()` is executed). |
-| footerButtonStyle | `string`   | `"none"`      | (get/set)<br><br>Style of the form footer (`.footer`) buttons.<br><br>Values:<br>• `"none"`, no style.<br>• `"join"`, joins the contiguous buttons (adds the `join-buttons` CSS class to `.footer` when `init()` is executed). |
-| submit            | `boolean`  | `true`        | (get/set)<br><br>Defines whether the form should be submitted natively when the submit event occurs. |
-| onScrolling       | `function` | `null`        | (get/set)<br><br>Function run when the content of the form body is scrolled. |
-| onSubmit          | `function` | `null`        | (get/set)<br><br>Function run when the form is submitted. |
+| Property           | Type       | Default value | Description |
+| ------------------ | ---------- | ------------- | ----------- |
+| selector           | `string`   | `".wui-form"` | (get/set)<br><br>CSS selector that defines the HTML container element of the form. If more than one element matches the selector, only the first match will be included. |
+| bodyItems          | `array`    | `[]`          | (get/set)<br><br>Array of field sets (`{ items: [...] }`) that declaratively describe the form body. Used as the default value of `buildHtml()`'s `bodyItems` parameter. |
+| footerItems        | `array`    | `[]`          | (get/set)<br><br>Array of button/link descriptors for the form footer. Used as the default value of `buildHtml()`'s `footerItems` parameter. |
+| fieldsetBackground | `boolean`  | `true`        | (get/set)<br><br>Defines whether the field sets (`fieldset`) show the `--wui-form-fieldset-bgcolor` background. When `false`, adds the `transparent-fieldsets` class to the main element when `init()` is executed. For a single set, use the `background` option of `bodyItems`. |
+| fieldMode          | `string`   | `"stack"`     | (get/set)<br><br>Order of the label and the data input of the fields. Applied when `init()` is executed.<br><br>Values:<br>• `"stack"`, in a column, except the fields with the `inline` class.<br>• `"inline"`, in a row, except the fields with the `stack` class (adds `inline-fields` to the main element).<br>• `"auto"`, like `"inline"` and, on mobile (width up to 767px), like `"stack"`. |
+| fieldStyle         | `string`   | `"fill"`      | (get/set)<br><br>Form field style. Adds the corresponding CSS classes to the main form element when `init()` is executed.<br><br>Values:<br>• `"fill"`, fill (`fill-fields`).<br>• `"roundfill"`, fill with rounded corners (`fill-fields round-fields`).<br>• `"border"`, border (`border-fields`).<br>• `"roundborder"`, border with rounded corners (`border-fields round-fields`).<br>• `"line"`, bottom line (`line-fields`). |
+| submit             | `boolean`  | `true`        | (get/set)<br><br>Defines whether the form should be submitted natively when the submit event occurs. |
+| onScrolling        | `function` | `null`        | (get/set)<br><br>Function run when the content of the form body is scrolled. |
+| onSubmit           | `function` | `null`        | (get/set)<br><br>Function run when the form is submitted. |
 
 ## Methods
 
@@ -77,21 +76,23 @@ Component for the implementation of data forms. This component allows the implem
 | `--wui-form-header-titlecolor`                   | Text color of the title in the form header. |
 | `--wui-form-body-scroll-bgcolor-out`             | Background color of the body scrollbar in normal state. |
 | `--wui-form-body-scroll-bgcolor-over`            | Background color of the body scrollbar in hover/active state. |
-| `--wui-form-line-bordercolor`                    | Border color of the form divider lines. |
-| `--wui-form-fieldset-bgcolor`                    | Background color of fieldsets. |
+| `--wui-form-textsize`                            | Text size of the form: legends, fields, texts, messages and `.link` links. |
+| `--wui-form-small-textsize`                      | Text size of the `.small` texts and messages. |
+| `--wui-form-fieldset-bgcolor`                    | Background color of the field sets (`fieldset`). |
+| `--wui-form-fieldset-borderradius`               | Border radius of the field sets (`fieldset`). |
 | `--wui-form-legend-texttransform`                | Text transformation for fieldset legends. |
 | `--wui-form-legend-textcolor`                    | Text color of fieldset legends. |
-| `--wui-form-label-inline-right`                  | Distance of the label from the right side of the field edge in `inline` mode. |
+| `--wui-form-label-inline-width`                  | Width of the left column (left icon and label) of fields in a row (`inline` class, or `fieldMode` `inline` or `auto`). |
 | `--wui-form-label-textcolor-out`                 | Text color of labels in normal state. |
 | `--wui-form-label-textcolor-focus`               | Text color of labels in focus state. |
 | `--wui-form-label-textcolor-notempty`            | Text color of labels when the field is not empty. |
 | `--wui-form-label-textcolor-disabled`            | Text color of labels in disabled state. |
-| `--wui-form-input-height`                        | Height of input fields. |
+| `--wui-form-input-height`                        | Outer height of input fields (includes the `--wui-form-input-borderwidth` border); also the height of buttons inside fields. |
 | `--wui-form-input-borderwidth`                   | Border width of input fields. |
 | `--wui-form-input-borderradius`                  | Border radius of input fields. |
 | `--wui-form-input-bordercolor-out`               | Border color of input fields in normal state. |
 | `--wui-form-input-bordercolor-focus`             | Border color of input fields in focus state. |
-| `--wui-form-input-bordercolor-invalid`           | Border color of input fields when invalid. |
+| `--wui-form-input-bordercolor-invalid`           | Border color of input fields when invalid, including `wui-switch` and `wui-colorpicker` in row fields. |
 | `--wui-form-input-bordercolor-disabled`          | Border color of input fields in disabled state. |
 | `--wui-form-input-bgcolor-out`                   | Background color of input fields in normal state. |
 | `--wui-form-input-bgcolor-focus`                 | Background color of input fields in focus state. |
@@ -136,20 +137,35 @@ Component for the implementation of data forms. This component allows the implem
 | `--wui-form-progress-valuecolor`                 | Color of the progress bar value/fill. In indeterminate bars (without the `value` attribute), color of the center of the animated gradient. |
 | `--wui-form-progress-bgcolor`                    | Background color of progress bars. In indeterminate bars (without the `value` attribute), color of the ends of the animated gradient. |
 | `--wui-form-button-minwidth`                     | Minimum width for form action buttons. |
+| `--wui-form-button-smallwidth`                   | Minimum width of the field buttons that contain only an icon. |
+| `--wui-form-button-textsize`                     | Text size of the field buttons. |
+| `--wui-form-button-bordercolor-out` | Border color of header and body buttons without `submit` or `danger` style, joined or not, in normal state. |
+| `--wui-form-button-bordercolor-disabled` | Border color of disabled header and body buttons. |
+| `--wui-form-button-bordercolor-submit-out` | Border color of header and body `submit` buttons, in normal state. |
+| `--wui-form-button-bordercolor-danger-out` | Border color of header and body `danger` buttons, in normal state. |
+| `--wui-form-button-bordercolor-danger-over` | Border color of header and body `danger` buttons, in hover/focus state. |
+| `--wui-form-button-bgcolor-out` | Background color of header and body buttons without `submit` or `danger` style, in normal state. |
+| `--wui-form-button-bgcolor-over` | Background color of header and body buttons without `submit` or `danger` style, in hover/focus state. |
 | `--wui-form-text-textcolor-out`                  | Text color of auxiliary text in normal state. |
 | `--wui-form-text-textcolor-disabled`             | Text color of auxiliary text in disabled state. |
 | `--wui-form-text-linkcolor-out`                  | Color of links in auxiliary text in normal state. |
 | `--wui-form-text-linkcolor-highlight`            | Color of links in auxiliary text when highlighted. |
-| `--wui-form-message-shadowcolor`                 | Shadow color of form messages. |
+| `--wui-form-message-shadow`                      | Shadow (`box-shadow`) of form messages. |
 | `--wui-form-message-bgcolor`                     | Background color of form messages. |
 | `--wui-form-message-textcolor`                   | Text color of form messages. |
+| `--wui-form-message-textsize`                    | Text size of form messages. |
 | `--wui-form-message-highlight-bgcolor`           | Highlighted background color of form messages. |
 | `--wui-form-message-highlight-textcolor`         | Highlighted text color of form messages. |
-| `--wui-form-mobile-field-bordercolor`            | Border color of fields in mobile mode. |
-| `--wui-form-mobile-label-textcolor`              | Text color of labels in mobile mode. |
-| `--wui-form-mobile-input-height`                 | Height of input fields in mobile mode. |
-| `--wui-form-mobile-input-bgcolor`                | Background color of input fields in mobile mode. |
+| `--wui-form-line-bordercolor`                    | Border color of the form divider lines. |
+| `--wui-form-mobile-textsize`                     | Text size of the form in mobile mode. |
+| `--wui-form-mobile-input-height`                 | Outer height of input fields in mobile mode (includes the border). |
 | `--wui-form-mobile-input-borderradius`           | Border radius of input fields in mobile mode. |
+| `--wui-form-mobile-button-textsize`              | Text size of the field buttons in mobile mode. |
+| `--wui-form-mobile-message-textsize`             | Text size of form messages in mobile mode. |
+| `--wui-form-mobile-small-textsize`               | Text size of the `.small` texts and messages in mobile mode. |
+
+> [!NOTE]
+> Header (`.header`) and body (`.body`) buttons take the `--wui-form-button-*` colors, joined (`join` of `WUIButton`) or not: in those areas the form redefines the `WUIButton` color variables (`--wui-button-{default,submit,danger}-*` and `--wui-button-join-*`) with its own. Footer (`.footer`) buttons keep the `WUIButton` colors.
 
 ## Implementation
 
@@ -177,11 +193,11 @@ nav {
 HTML Head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.16.js"></script>
 ```
 
 HTML code:
@@ -262,10 +278,10 @@ HTML code:
 
 > [!NOTE]
 > Style classes assigned when `init()` is executed:
+> - Main element, according to `fieldMode`: `inline-fields` for `"inline"`, and for `"auto"` only outside mobile. Each field inverts the mode with the `inline` (in a row) or `stack` (in a column) class. In a row, the left icon and the label take a left column of width `--wui-form-label-inline-width`, and the data entry is aligned to the right: text fields fill the second column with the `fieldStyle` style, the switch, colorpicker, intensity and buttons keep their size, and `data` aligns its text to the right. In a column, the label floats over the data entry and, if it does not fit, is shortened with an ellipsis; in a `data` field without border (`noborder` class or `line` style) it wraps, and in a field with a switch, colorpicker, intensity, button or checkbox it stays on the left without floating, wraps and the control is aligned to the right. To change the width in a field, use the `bodyItems` `labelWidth` key or redefine the variable in a CSS rule that targets the field (for example, `#myForm .field.name { --wui-form-label-inline-width: 240px; }`).
 > - Main element, according to `fieldStyle`: `fill-fields`, `border-fields` or `line-fields` (fill, border or bottom line), plus `round-fields` (rounded corners) for `"roundfill"` and `"roundborder"`.
-> - `.header`, `.body` and `.footer`, according to `headerButtonStyle`, `bodyButtonStyle` and `footerButtonStyle`: `join-buttons` joins the contiguous buttons (`<button>` and `<input type="button">`) of the area, including those inside nested containers such as `<fieldset>`. The gap between them and the radius of the corners in contact are removed.
 >
-> Do not declare these classes in the HTML: `fieldStyle` always adds its class (`fill-fields` by default) and it would be combined with the declared one.
+> Do not declare these classes in the HTML: `fieldStyle` always adds its class (`fill-fields` by default) and it would be combined with the declared one, and `fieldMode` adds or removes `inline-fields`.
 
 JS Code:
 
@@ -298,26 +314,33 @@ type `wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker` a
 `init()`, instantiating their classes (`WUISelectpicker`, `WUIDatepicker`, etc.) over the already-built HTML, same as
 with a hand-written form.
 
-`bodyItems` is an array of field sets, each shaped `{ items: [...] }`; each set becomes its own `<fieldset>`. Each
+`bodyItems` is an array of field sets, each shaped `{ align, background, items: [...] }`; each set becomes its own `<fieldset>`. `align` is optional: `"center"` adds the `center` class to the `<fieldset>`, which centers its content; any other value or undefined adds no class. Each
 item in `items` accepts:
 
-| Property  | Type               | Description |
-| --------- | ------------------ | ----------- |
-| type      | `string`           | Field type. One of: `text`, `number`, `date`, `month`, `week`, `time`, `color`, `range`, `checkbox`, `textarea`, `select`, `data`, `wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker`, `wui-switch`, or one of the structural types `legend`, `hr`, `div`, `p`, `message` (no associated input). Defaults to `text`. |
-| name      | `string`           | `name` attribute of the input control. |
-| value     | `string\|number`   | Initial value of the control. |
-| label     | `string\|object`   | If `string`, creates a `<label>` with that text. If `object`, creates the `<label>` with no text (useful with `class`/`data` for integrations like `WUILanguage`) and accepts `for` (id of the control to bind). |
-| icon      | `object`           | `{ class }`. Adds the icon on the left of the field (`icon-left` class). |
-| options   | `array`            | For `select`/`wui-selectpicker`: array of `{ value, text, selected, class, data }`. |
-| id        | `string`           | Id of the container element (for `wui-*` types, the wrapping `<div>`). |
-| inputId   | `string`           | Id of the actual input control (the inner `<input>`/`<select>`). |
-| min/max   | `string\|number`   | Limits for `number`, `date`, `month`, `week`, `time`, `range`. |
-| noborder  | `boolean`          | Adds the `noborder` class to the field. |
-| autosize  | `boolean`          | For `textarea`: automatically adjusts the height. |
-| validate  | `boolean`          | Adds the validation icon/class (`icon-right`/`validate`). |
-| text      | `string`           | For the structural types `legend`, `p`, `message`: text content. |
-| class     | `string`           | Additional CSS class for the element. |
-| data      | `object`           | `data-*` attributes of the element. |
+| Property   | Type             | Description |
+| ---------- | ---------------- | ----------- |
+| type       | `string`         | Field type. One of: `text`, `number`, `date`, `month`, `week`, `time`, `color`, `range`, `checkbox`, `textarea`, `select`, `data`, `wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker`, `wui-switch`, or one of the structural types `legend`, `hr`, `div`, `p`, `message` (no associated input). Defaults to `text`. |
+| name       | `string`         | `name` attribute of the input control. |
+| value      | `string\|number` | Initial value of the control. |
+| label      | `string\|object` | If `string`, creates a `<label>` with that text. If `object`, creates the `<label>` with no text (useful with `class`/`data` for integrations like `WUILanguage`) and accepts `for` (id of the control to bind). |
+| icon       | `object`         | `{ class }`. Adds the icon on the left of the field (`icon-left` class). |
+| iconRight  | `object`         | `{ class }`. Adds the icon on the right of the field (`icon-right` class). If `validate` is also defined, this icon is used and no empty icon is added. |
+| options    | `array`          | For `select`/`wui-selectpicker`: array of `{ value, text, selected, class, data }`. |
+| id         | `string`         | Id of the container element (for `wui-*` types, the wrapping `<div>`). |
+| inputId    | `string`         | Id of the actual input control (the inner `<input>`/`<select>`). |
+| min/max    | `string\|number` | Limits for `number`, `date`, `month`, `week`, `time`, `range`. |
+| mode       | `string`         | `"inline"` or `"stack"`: adds that class to the field, which orders it in a row or in a column regardless of `fieldMode`. |
+| labelWidth | `string`         | Width of the label column of the field in a row (for example, `"240px"`); redefines `--wui-form-label-inline-width` in the field. Default `"auto"`, which uses the form width. |
+| align      | `string`         | Alignment of the field content: `"left"` (default), `"center"` or `"right"`. `"center"` and `"right"` add that class to the field; `"left"` or undefined add no class. |
+| noborder   | `boolean`        | Adds the `noborder` class to the field. |
+| autosize   | `boolean`        | For `textarea`: automatically adjusts the height. |
+| resize     | `string`         | For `textarea`: `"none"`, `"vertical"` or `"horizontal"`; adds the `noresize`, `vresize` or `hresize` class. |
+| hidden     | `boolean`        | Adds the `hidden` class to the field, which hides it. |
+| enabled    | `boolean`        | `false` disables the field, like `setEnabled(name, false)`: adds the `disabled` attribute to the control (or the `disabled` class to `data`) and the `disabled` class to the left icon. Default `true`. |
+| validate   | `boolean`        | Adds the `validate` class to the control and, if `iconRight` is not defined, an empty icon on the right (`icon-right` class). |
+| text       | `string`         | For the structural types `legend`, `p`, `message`: text content. |
+| class      | `string`         | Additional CSS class for the element. |
+| data       | `object`         | `data-*` attributes of the element. |
 
 `footerItems` is a flat array of button/link descriptors. Each item accepts `type` (`button`, default, or `link`),
 `class`, `data`, `text` (`string` or `{ class }` for text via `WUILanguage`), `icon: { class }`, and — only for

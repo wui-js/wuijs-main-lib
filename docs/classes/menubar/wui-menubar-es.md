@@ -4,7 +4,7 @@
 
 # WUIMenubar
 
-Versión: `0.10`
+Versión: `0.11`
 
 Componente para la implementación de barras de menú.
 
@@ -12,9 +12,9 @@ Componente para la implementación de barras de menú.
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/menubar/wui-menubar-0.10.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/menubar/wui-menubar-0.10.js) |
-| CSS  | [src/wui-js/main/menubar/wui-menubar-0.10.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/menubar/wui-menubar-0.10.css) |
-| CSS  | [src/wui-js/main/menubar/wui-menubar-0.10.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/menubar/wui-menubar-0.10.root.css) |
+| JS   | [src/wui-js/main/menubar/wui-menubar-0.11.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/menubar/wui-menubar-0.11.js) |
+| CSS  | [src/wui-js/main/menubar/wui-menubar-0.11.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/menubar/wui-menubar-0.11.css) |
+| CSS  | [src/wui-js/main/menubar/wui-menubar-0.11.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/menubar/wui-menubar-0.11.root.css) |
 
 ## Constructor
 
@@ -35,9 +35,9 @@ Componente para la implementación de barras de menú.
 | hiddenPassiveBorder | `boolean`  | `false`              | (get/set)<br><br>Oculta el borde pasivo de la barra principal (top, left y bottom modo normal y left, right, bottom en modo móvil). |
 | separations         | `boolean`  | `false`              | (get/set)<br><br>Define si entre las secciones de la barra de menú se incluye una línea de separación. |
 | nowrapTooltips      | `boolean`  | `false`              | (get/set)<br><br>Define si los tooltips de los botones mantienen su texto en una sola línea (`white-space: nowrap`) en vez de ajustarse al ancho de su contenido. |
-| topButtons          | `array`    | `[]`                 | (get/set)<br><br>Lista de botones de menú superior, según la definición de **Opciones de Botón**. Los botónes de esta sección no son visibles en modo móvil (cuando el ancho de la pantalla es inferior a `768px`). |
-| mainButtons         | `array`    | `[]`                 | (get/set)<br><br>Lista de botones de menú principal, según la definición de **Opciones de Botón**. |
-| bottomButtons       | `array`    | `[]`                 | (get/set)<br><br>Lista de botones de menú inferior, según la definición de **Opciones de Botón**. Los botónes de esta sección no son visibles en modo móvil (cuando el ancho de la pantalla es inferior a `768px`). |
+| topOptions          | `array`    | `[]`                 | (get/set)<br><br>Lista de botones de menú superior, según la definición de **Opciones de Botón**. Los botónes de esta sección no son visibles en modo móvil (cuando el ancho de la pantalla es inferior a `768px`). |
+| mainOptions         | `array`    | `[]`                 | (get/set)<br><br>Lista de botones de menú principal, según la definición de **Opciones de Botón**. |
+| bottomOptions       | `array`    | `[]`                 | (get/set)<br><br>Lista de botones de menú inferior, según la definición de **Opciones de Botón**. Los botónes de esta sección no son visibles en modo móvil (cuando el ancho de la pantalla es inferior a `768px`). |
 | onClick             | `function` | `null`               | (get/set)<br><br>Función que se ejecuta cuando un botón es presionado. La función recibe por parámetro:<br><br>**• id:** `string`, identificador único de botón. |
 | onSelect            | `function` | `null`               | (get/set)<br><br>Función que se ejecuta cuando un botón con propiedad `selectable` es seleccionado. La función recibe por parámetro:<br><br>**• id:** `string`, identificador único de botón. |
 
@@ -62,21 +62,33 @@ Componente para la implementación de barras de menú.
 | Método           | Tipo retorno  | Descripción |
 | ---------------- | ------------- | ----------- |
 | getElement       | `HTMLElement` | `getElement()`<br><br>Retorna el elemento HTML contenedor del objeto. |
-| getButtonOptions | `object`      | `getButtonOptions(id)`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br><br>Retorna el objeto de opciones del botón de menú según el identificador único pasado por parámetro, o `null` si no existe. |
+| getOption        | `object`      | `getOption(id)`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br><br>Retorna el objeto de opciones del botón de menú según el identificador único pasado por parámetro, o `null` si no existe. |
 | init             | `void`        | `init()`<br><br>Inicializa el objeto. |
-| selectButton     | `void`        | `selectButton(id[, selected[, runCallback]])`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br>**• selected:** `boolean`, estado de selección del botón. El valor predeterminado `true`.<br>**• runCallback:** `boolean`, ejecuta las funciones `onClick` y `onSelect` del botón. El valor predeterminado `true`.<br><br>Selecciona o deselecciona un botón de menú. |
-| enableButton     | `void`        | `enableButton(id[, enabled])`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br>**• enabled:** `boolean`, estado de habilitación del botón. El valor predeterminado `true`.<br><br>Hablita o deshabilita un botón de menú. |
+| selectOption     | `void`        | `selectOption(id[, selected[, runCallback]])`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br>**• selected:** `boolean`, estado de selección del botón. El valor predeterminado `true`.<br>**• runCallback:** `boolean`, ejecuta las funciones `onClick` y `onSelect` del botón. El valor predeterminado `true`.<br><br>Selecciona o deselecciona un botón de menú. |
+| enableOption     | `void`        | `enableOption(id[, enabled])`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br>**• enabled:** `boolean`, estado de habilitación del botón. El valor predeterminado `true`.<br><br>Hablita o deshabilita un botón de menú. |
 | setPhoto         | `void`        | `setPhoto(id[, src])`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br>**• src:** `string`, fuente de la imagen. El valor predeterminado `""`.<br><br>Carga una imagen por encima del ícono de un botón. |
 | setBubble        | `void`        | `setBubble(id, number)`<br><br>Parámetros:<br>**• id:** `string`, identificador único de botón.<br>**• number:** `number`, número que aparecerá en la burbuja. El valor `0` oculta la burbuja. |
 | close            | `void`        | `close()`<br><br>Cierra el submenú en caso de estar desplegado. |
 | destroy          | `void`        | `destroy()`<br><br>Destructor. |
 
+## Compatibilidad v0.10
+
+Los nombres de la versión `0.10` se mantienen como alias que delegan en los nombres actuales, incluso en el constructor. Están obsoletos y pueden eliminarse en una versión futura.
+
+| Nombre `0.10`    | Nombre actual  |
+| ---------------- | -------------- |
+| topButtons       | topOptions     |
+| mainButtons      | mainOptions    |
+| bottomButtons    | bottomOptions  |
+| getButtonOptions | getOption      |
+| selectButton     | selectOption   |
+| enableButton     | enableOption   |
+
 ## Variables CSS
 
 | Variable                                          | Descripción |
 | ------------------------------------------------- | ----------- |
-| `--wui-menubar-shadowcolor`                       | Color de la sombra de las barras de menú y submenú. |
-| `--wui-menubar-shadowopacity`                     | Opacidad de la sombra de las barras de menú y submenú. |
+| `--wui-menubar-shadow`                            | Sombra (`box-shadow`) de las barras de menú y submenú. |
 | `--wui-menubar-margin`                            | Margen exterior de la barra de menú respecto a los bordes de la ventana. |
 | `--wui-menubar-bar-borderradius`                  | Radio de borde de la barra principal de menú. |
 | `--wui-menubar-bar-bordercolor`                   | Color del borde de la barra principal de menú. |
@@ -124,14 +136,21 @@ Componente para la implementación de barras de menú.
 | `--wui-menubar-submenu-button-textcolor-over`     | Color del texto de los botones del submenú en estado hover/focus. |
 | `--wui-menubar-submenu-button-textcolor-selected` | Color del texto de los botones del submenú en estado seleccionado. |
 | `--wui-menubar-submenu-button-textcolor-disabled` | Color del texto de los botones del submenú en estado deshabilitado. |
+| `--wui-menubar-button-textsize`                   | Tamaño del texto de los botones de la barra y del submenú. |
 | `--wui-menubar-tooltip-bgcolor`                   | Color de fondo del tooltip que aparece al pasar el cursor sobre un botón contraído (solo desktop). |
 | `--wui-menubar-tooltip-textcolor`                 | Color del texto del tooltip. |
+| `--wui-menubar-tooltip-textsize`                  | Tamaño del texto del tooltip de los botones. |
 | `--wui-menubar-bubble-bgcolor`                    | Color de fondo de la burbuja de notificación en los botones. |
 | `--wui-menubar-bubble-textcolor`                  | Color del texto de la burbuja de notificación. |
+| `--wui-menubar-bubble-textsize`                   | Tamaño del texto de la burbuja de notificación. |
+| `--wui-menubar-mobile-bar-height`                 | Altura de la barra principal de menú en modo móvil. |
+| `--wui-menubar-mobile-bar-borderradius`           | Radio de las esquinas de la barra principal de menú en modo móvil. |
 | `--wui-menubar-mobile-bar-bgcolor-top`            | Color de fondo de la barra principal de menú en modo móvil. |
 | `--wui-menubar-mobile-bar-bgcolor-bottom`         | Color de fondo de la barra principal de menú en modo móvil. |
-| `--wui-menubar-mobile-bar-horizpadding`           | Margen horizontal interno de la barra principal de menú en modo móvil. |
-| `--wui-menubar-mobile-bar-vertpadding`            | Margen vertical interno de la barra principal de menú en modo móvil. |
+| `--wui-menubar-mobile-bar-button-width`           | Ancho de los botones de la barra principal de menú en modo móvil. |
+| `--wui-menubar-mobile-bar-button-height`          | Altura de los botones de la barra principal de menú en modo móvil. La diferencia con `--wui-menubar-mobile-bar-height` define el margen horizontal de la barra. |
+| `--wui-menubar-mobile-bar-button-borderradius`    | Radio de las esquinas de los botones de la barra principal de menú en modo móvil. |
+| `--wui-menubar-mobile-bar-filter`                 | Filtro de fondo (`backdrop-filter`) de la barra principal de menú en modo móvil. |
 | `--wui-menubar-mobile-opener-closeicon-src`       | Fuente del ícono de cierre del submenú en modo móvil<br>(formato: `url()` o `none` para utilizar la fuente predeterminada). |
 
 ## Implementación
@@ -170,11 +189,11 @@ body {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.10.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.10.css">
-<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.10.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.css">
+<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.11.js"></script>
 ```
 
 Cuerpo HTML:
@@ -199,14 +218,14 @@ const init = () => {
 		//hiddenPassiveBorder: false,
 		separations: true,
 		//nowrapTooltips: false,
-		topButtons: [{
+		topOptions: [{
 			id: "logo",
 			iconImage: "https://wuijs.dev/Images/Logo/wuijs-isotype-color.svg",
 			label: "WUI /JS Lib",
 			tooltipable: false,
 			selectable: false
 		}],
-		mainButtons: [{
+		mainOptions: [{
 			id: "home",
 			iconClass: "wui-icon home-fill",
 			label: "Inicio",
@@ -249,7 +268,7 @@ const init = () => {
 			label: "Notificaciones",
 			radio: false
 		}],
-		bottomButtons: [{
+		bottomOptions: [{
 			id: "logout",
 			iconClass: "wui-icon logout-line",
 			label: "Cerrar sesión",

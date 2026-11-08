@@ -4,7 +4,7 @@
 
 # WUIIcon
 
-Versión: `0.14`
+Versión: `0.15`
 
 Conjunto de íconos prediseñados y carga mediante CSS, para uso en interfaces.
 
@@ -12,9 +12,9 @@ Conjunto de íconos prediseñados y carga mediante CSS, para uso en interfaces.
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/icon/wui-icon-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/icon/wui-icon-0.14.js) |
-| CSS  | [src/wui-js/main/icon/wui-icon-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/icon/wui-icon-0.14.css) |
-| CSS  | [src/wui-js/main/icon/wui-icon-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/icon/wui-icon-0.14.root.css) |
+| JS   | [src/wui-js/main/icon/wui-icon-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/icon/wui-icon-0.15.js) |
+| CSS  | [src/wui-js/main/icon/wui-icon-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/icon/wui-icon-0.15.css) |
+| CSS  | [src/wui-js/main/icon/wui-icon-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/icon/wui-icon-0.15.root.css) |
 
 ## Métodos
 
@@ -199,13 +199,14 @@ Conjunto de íconos prediseñados y carga mediante CSS, para uso en interfaces.
 | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/at-line.svg)              | .at-line              | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/at-lg-line.svg)            | .at-lg-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/award-line.svg)            | .award-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/award-fill.svg)            | .award-fill            |
 | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/basket-line.svg)          | .basket-line          | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/basket-fill.svg)           | .basket-fill           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/bell-line.svg)             | .bell-line             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/bell-fill.svg)             | .bell-fill             |
 | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/bluetooth-line.svg)       | .bluetooth-line       | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/bluetooth-fill.svg)        | .bluetooth-fill        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/bug-line.svg)              | .bug-line              | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/bug-fill.svg)              | .bug-fill              |
-| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/cash-line.svg)            | .cash-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/cash-alt-line.svg)         | .cash-alt-line         | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/circle-line.svg)           | .circle-line           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/circle-fill.svg)           | .circle-fill           |
-| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/contacts-line.svg)        | .contacts-line        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/contacts-fill.svg)         | .contacts-fill         | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-line.svg)             | .copy-line             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-fill.svg)             | .copy-fill             |
-| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-link-line.svg)       | .copy-link-line       | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-link-fill.svg)        | .copy-link-fill        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/credit-card-line.svg)      | .credit-card-line      | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/credit-card-fill.svg)      | .credit-card-fill      |
-| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/crown-line.svg)           | .crown-line           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/crown-fill.svg)            | .crown-fill            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/easel-line.svg)            | .easel-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/easel-fill.svg)            | .easel-fill            |
-| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-line.svg)             | .eye-line             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-fill.svg)              | .eye-fill              | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-slash-line.svg)        | .eye-slash-line        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-slash-fill.svg)        | .eye-slash-fill        |
-| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/flag-line.svg)            | .flag-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/flag-fill.svg)             | .flag-fill             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/floppy-line.svg)           | .floppy-line           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/floppy-fill.svg)           | .floppy-fill           |
-| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gear-line.svg)            | .gear-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gear-fill.svg)             | .gear-fill             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gears-line.svg)            | .gears-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gears-fill.svg)            | .gears-fill            |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/building-line.svg)        | .building-line        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/building-fill.svg)         | .building-fill         | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/cash-line.svg)             | .cash-line             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/cash-alt-line.svg)         | .cash-alt-line         |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/circle-line.svg)          | .circle-line          | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/circle-fill.svg)           | .circle-fill           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/contacts-line.svg)         | .contacts-line         | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/contacts-fill.svg)         | .contacts-fill         |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-line.svg)            | .copy-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-fill.svg)             | .copy-fill             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-link-line.svg)        | .copy-link-line        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/copy-link-fill.svg)        | .copy-link-fill        |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/credit-card-line.svg)     | .credit-card-line     | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/credit-card-fill.svg)      | .credit-card-fill      | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/crown-line.svg)            | .crown-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/crown-fill.svg)            | .crown-fill            |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/easel-line.svg)           | .easel-line           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/easel-fill.svg)            | .easel-fill            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-line.svg)              | .eye-line              | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-fill.svg)              | .eye-fill              |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-slash-line.svg)       | .eye-slash-line       | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/eye-slash-fill.svg)        | .eye-slash-fill        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/flag-line.svg)             | .flag-line             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/flag-fill.svg)             | .flag-fill             |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/floppy-line.svg)          | .floppy-line          | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/floppy-fill.svg)           | .floppy-fill           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gear-line.svg)             | .gear-line             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gear-fill.svg)             | .gear-fill             |
+| ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gear-wide-alt-fill.svg)   | .gear-wide-alt-fill   | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gear-wide-fill.svg)        | .gear-wide-fill        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gears-line.svg)            | .gears-line            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/gears-fill.svg)            | .gears-fill            |
 | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/health-line.svg)          | .health-line          | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/health-fill.svg)           | .health-fill           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/home-line.svg)             | .home-line             | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/home-fill.svg)             | .home-fill             |
 | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/hourglass-empty-line.svg) | .hourglass-empty-line | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/hourglass-bottom-line.svg) | .hourglass-bottom-line | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/hourglass-middle-line.svg) | .hourglass-middle-line | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/hourglass-top-line.svg)    | .hourglass-top-line    |
 | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/image-line.svg)           | .image-line           | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/image-fill.svg)            | .image-fill            | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/image-alt-line.svg)        | .image-alt-line        | ![](https://github.com/wui-js/wuijs-main-lib/blob/main/imgs/icons/images-line.svg)           | .images-line           |
@@ -295,7 +296,7 @@ python ./svg-icon-maker.py --css <css-path> -o <output-directory> -c <color> -s 
 
 | Opción             | Valor predeterminado                       | Descripción |
 | ------------------ | ------------------------------------------ | ----------- |
-| `--css`            | `../src/wui-js/main/icon/wui-icon-0.14.css` | Ruta al archivo CSS fuente. |
+| `--css`            | `../src/wui-js/main/icon/wui-icon-0.15.css` | Ruta al archivo CSS fuente. |
 | `-o`,<br>`--out`   | `../imgs/icons/`                           | Directorio de salida para los archivos generados. |
 | `-c`,<br>`--color` | `#a2a9b6`                                  | Color en formato CSS compatible que reemplazará a la sentencia 'currentColor' en el código SVG. |
 | `-s`,<br>`--size`  | `24`                                       | Tamaño en píxeles (ancho y alto) de las imágenes del set. |
@@ -347,9 +348,9 @@ nav button {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.14.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.14.css">
-<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.14.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.15.js"></script>
 ```
 
 Código HTML:

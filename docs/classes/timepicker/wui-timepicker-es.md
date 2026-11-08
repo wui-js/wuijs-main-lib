@@ -4,7 +4,7 @@
 
 # WUITimepicker
 
-Versión: `0.13`
+Versión: `0.14`
 
 Componente para la implementación de entradas de datos de tipo hora basada en el elemento HTML `<input type="time">`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de entradas de datos de tipo hora basada en e
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/timepicker/wui-timepicker-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/timepicker/wui-timepicker-0.13.js) |
-| CSS  | [src/wui-js/main/timepicker/wui-timepicker-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/timepicker/wui-timepicker-0.13.css) |
-| CSS  | [src/wui-js/main/timepicker/wui-timepicker-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/timepicker/wui-timepicker-0.13.root.css) |
+| JS   | [src/wui-js/main/timepicker/wui-timepicker-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/timepicker/wui-timepicker-0.14.js) |
+| CSS  | [src/wui-js/main/timepicker/wui-timepicker-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/timepicker/wui-timepicker-0.14.css) |
+| CSS  | [src/wui-js/main/timepicker/wui-timepicker-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/timepicker/wui-timepicker-0.14.root.css) |
 
 ## Constructor
 
@@ -33,7 +33,7 @@ Componente para la implementación de entradas de datos de tipo hora basada en e
 | min           | `string`   | `"00:00"`            | (get/set)<br><br>Hora mínima permitida en formato `hh:mm`. |
 | max           | `string`   | `"23:59"`            | (get/set)<br><br>Hora máxima permitida en formato `hh:mm`. |
 | texts         | `object`   | `{}`                 | (get/set)<br><br>Textos personalizados para los botones y mensajes del componente. |
-| openDirection | `string`   | `"down"`             | (get/set)<br><br>Dirección de apertura del selector de hora.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo. |
+| openDirection | `string`   | `"auto"`             | (get/set)<br><br>Dirección de apertura del selector de hora.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo.<br>• `"auto"`, hacia abajo si cabe completo; si no, hacia el lado con más espacio. Se evalúa al abrir, considerando los contenedores con desplazamiento. En móvil se abre como modal. |
 | boxAlign      | `string`   | `"left"`             | (get/set)<br><br>Alineación horizontal del calendario respecto a la entrada de datos.<br><br>Valores:<br>• `"left"`, izquierda.<br>• `"center"`, centro.<br>• `"right"`, derecha. |
 | hidden        | `boolean`  | `false`              | (get/set)<br><br>Define si el componente está en modo oculto. Cuando el componente está en modo oculto no se despliega la previsualización del valor y sólo se puede acceder al selector de hora vía el método `open()`. |
 | enabled       | `boolean`  | `true`               | (get/set)<br><br>Define si la entrada de datos está habilitada. |
@@ -80,22 +80,29 @@ Componente para la implementación de entradas de datos de tipo hora basada en e
 | `--wui-timepicker-viewinput-textcolor-out`       | Color del texto de los campos de entrada de visualización en estado normal. |
 | `--wui-timepicker-viewinput-textcolor-over`      | Color del texto de los campos de entrada de visualización en estado hover. |
 | `--wui-timepicker-viewinput-textcolor-disabled`  | Color del texto de los campos de entrada de visualización en estado deshabilitado. |
+| `--wui-timepicker-viewinput-textsize`            | Tamaño del texto de los campos de visualización. |
 | `--wui-timepicker-box-shadowcolor`               | Color de la sombra del selector de hora desplegable. |
 | `--wui-timepicker-box-shadowopacity`             | Opacidad de la sombra del selector de hora desplegable. |
 | `--wui-timepicker-box-borderradius`              | Radio de borde del selector de hora desplegable. |
 | `--wui-timepicker-box-bordercolor`               | Color del borde del selector de hora desplegable. |
 | `--wui-timepicker-box-bgcolor`                   | Color de fondo del selector de hora desplegable. |
+| `--wui-timepicker-box-filter`                    | Filtro de fondo (`backdrop-filter`) de la caja de horas. |
 | `--wui-timepicker-box-scroll-bgcolor-out`        | Color de la barra de desplazamiento del selector de hora en estado normal. |
 | `--wui-timepicker-box-scroll-bgcolor-over`       | Color de la barra de desplazamiento del selector de hora en estado hover. |
-| `--wui-timepicker-box-option-textcolor-out`      | Color del texto de las opciones del selector de hora en estado normal. |
-| `--wui-timepicker-box-option-bgcolor-over`       | Color de fondo de las opciones del selector de hora en estado hover. |
-| `--wui-timepicker-box-option-textcolor-over`     | Color del texto de las opciones del selector de hora en estado hover. |
 | `--wui-timepicker-box-option-bgcolor-now`        | Color de fondo de la opción de hora actual del selector. |
+| `--wui-timepicker-box-option-bgcolor-over`       | Color de fondo de las opciones del selector de hora en estado hover. |
 | `--wui-timepicker-box-option-bgcolor-selected`   | Color de fondo de la opción de hora seleccionada del selector. |
+| `--wui-timepicker-box-option-textcolor-out`      | Color del texto de las opciones del selector de hora en estado normal. |
+| `--wui-timepicker-box-option-textcolor-over`     | Color del texto de las opciones del selector de hora en estado hover. |
 | `--wui-timepicker-box-option-textcolor-selected` | Color del texto de la opción de hora seleccionada del selector. |
+| `--wui-timepicker-box-option-textsize`           | Tamaño del texto de las opciones. |
 | `--wui-timepicker-box-button-textcolor-out`      | Color del texto de los botones del selector de hora en estado normal. |
 | `--wui-timepicker-box-button-textcolor-over`     | Color del texto de los botones del selector de hora en estado hover. |
+| `--wui-timepicker-box-button-textsize`           | Tamaño del texto de los botones de la caja. |
 | `--wui-timepicker-mobile-overlay-bgcolor`        | Color de fondo del overlay en modo móvil (ancho de pantalla menor a 768px). |
+| `--wui-timepicker-mobile-viewinput-textsize`     | Tamaño del texto de los campos de visualización en modo móvil. |
+| `--wui-timepicker-mobile-box-option-textsize`    | Tamaño del texto de las opciones en modo móvil y en modo `hidden`. |
+| `--wui-timepicker-mobile-box-button-textsize`    | Tamaño del texto de los botones de la caja en modo móvil y en modo `hidden`. |
 
 ## Implementación
 
@@ -133,9 +140,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/timepicker/wui-timepicker-0.13.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/timepicker/wui-timepicker-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/timepicker/wui-timepicker-0.13.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/timepicker/wui-timepicker-0.14.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/timepicker/wui-timepicker-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/timepicker/wui-timepicker-0.14.js"></script>
 ```
 
 Código HTML:
@@ -161,7 +168,7 @@ const init = () => {
 		//min: "00:00",
 		//max: "23:59",
 		//texts: {},
-		//openDirection: "down",
+		//openDirection: "auto",
 		//boxAlign: "left",
 		//hidden: false,
 		//enabled: true,

@@ -4,7 +4,7 @@
 
 # WUIFormat
 
-Version: `0.7`
+Version: `0.8`
 
 Utilities for management and validation `string`, `number` and `Date` data formats.
 
@@ -12,7 +12,7 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/format/wui-format-0.7.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/format/wui-format-0.7.js) |
+| JS   | [src/wui-js/main/format/wui-format-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/format/wui-format-0.8.js) |
 
 ## Static Methods
 
@@ -33,7 +33,7 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 | validateIpv4       | `boolean`    | `validateIpv4(ipv4)`<br><br>Arguments:<br>**• ipv4:** `string`, IPv4 address.<br><br>Validates an IPv4 address. |
 | validateModule11   | `boolean`    | `validateModule11(value, codeTen)`<br><br>Arguments:<br>**• value:** `string`, string to validate (including check digit).<br>**• codeTen:** `string`, character to replace the check digit if it is 10.<br><br>Validate a string including the modulo 11 check digit. |
 | validateModule23   | `boolean`    | `validateModule23(value, map)`<br><br>Arguments:<br>**• value:** `string`, string to validate (including check digit).<br>**• map:** `string`, mapping character string.<br><br>Validate a string including the modulo 23 check digit. |
-| validateNid        | `boolean`    | `validateNid(nid, countryCode)`<br><br>Arguments:<br>**• nid:** `string`, value to validate.<br>**• countryCode:** `string`, country code in ISO 3166-1 alpha-2 format with support for CL, PY and ES.<br><br>Validates a national identity document. |
+| validateTin        | `boolean`    | `validateTin(tin, countryCode)`<br><br>Arguments:<br>**• tin:** `string`, value to validate.<br>**• countryCode:** `string`, country code in ISO 3166-1 alpha-2 format with support for CL, PY and ES.<br><br>Validates a tax identification number (TIN): RUN/RUT in CL, RUC in PY and DNI/NIE in ES. |
 | loadDate           | `Date`       | `loadDate(date[, format[, options]])`<br><br>Arguments:<br>**• date:** `string`, date to load.<br>**• format:** `string` *optional*, date format.<br>**• options:** `object` *optional*, date options, according to the definition of **Default values** `<Date.prototype.wuiDefaults>`.<br><br>Load a date from a string. |
 
 ## Number Prototype Extensions `Number.prototype`
@@ -84,7 +84,7 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 | wuiValidateIpv4      | `boolean`    | `wuiValidateIpv4()`<br><br>Validates an IPv4 address. |
 | wuiValidateModule11  | `boolean`    | `wuiValidateModule11(codeTen)`<br><br>Arguments:<br>**• codeTen:** `string`, character to replace the check digit if it is 10.<br><br>Validate a string including the modulo 11 check digit. |
 | wuiValidateModule23  | `boolean`    | `wuiValidateModule23(map)`<br><br>Arguments:<br>**• map:** `string`, mapping character string.<br><br>Validate a string including the modulo 23 check digit. |
-| wuiValidateNid       | `boolean`    | `wuiValidateNid(countryCode)`<br><br>Arguments:<br>**• countryCode:** `string`, country code in ISO 3166-1 alpha-2 format with support for CL, PY and ES.<br><br>Validates a national identity document. |
+| wuiValidateTin       | `boolean`    | `wuiValidateTin(countryCode)`<br><br>Arguments:<br>**• countryCode:** `string`, country code in ISO 3166-1 alpha-2 format with support for CL, PY and ES.<br><br>Validates a tax identification number (TIN): RUN/RUT in CL, RUC in PY and DNI/NIE in ES. |
 
 ## Date Prototype Extensions `Date.prototype`
 
@@ -161,6 +161,15 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 | wuiDayName     | `string`    | `wuiDayName([day])`<br><br>Arguments:<br>**• day:** `number` *optional*, day of the week (default value `this.getDay()`).<br><br>Returns the name of the day of the week. |
 | wuiMonthName   | `string`    | `wuiMonthName([month])`<br><br>Arguments:<br>**• month:** `number` *optional*, month (default value `this.getMonth()`).<br><br>Returns the name of the month. |
 
+## v0.7 Compatibility
+
+The version `0.7` names are kept as aliases that delegate to the current names. They are deprecated and may be removed in a future version.
+
+| `0.7` name                      | Current name                    |
+| ------------------------------- | ------------------------------- |
+| validateNid                     | validateTin                     |
+| String.prototype.wuiValidateNid | String.prototype.wuiValidateTin |
+
 ## Implementation
 
 CSS Code:
@@ -176,7 +185,7 @@ CSS Code:
 HTML head:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.7.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.8.js"></script>
 ```
 
 HTML code:
@@ -195,7 +204,7 @@ HTML code:
 <div class="output stringIPv4Validation"></div>
 <div class="output stringModule11Validation"></div>
 <div class="output stringModule23Validation"></div>
-<div class="output stringNIDValidation"></div>
+<div class="output stringTINValidation"></div>
 
 <h2>Date methods</h2>
 <div class="output dateLocalFormatting"></div>
@@ -337,13 +346,13 @@ const stringModule23Validation = () => {
 		+ "</pre>";
 }
 
-const stringNIDValidation = () => {
+const stringTINValidation = () => {
 	const inputValue = "1.234.567-4";
 	const inputCountryCode = "CL";
-	const output = document.body.querySelector(".output.stringNIDValidation");
-	const outputValid = inputValue.wuiValidateNid(inputCountryCode);
+	const output = document.body.querySelector(".output.stringTINValidation");
+	const outputValid = inputValue.wuiValidateTin(inputCountryCode);
 	output.innerHTML = "<pre>"
-		+ `<b>NID validation</b>\n`
+		+ `<b>TIN validation</b>\n`
 		+ `input value        : ${inputValue}\n`
 		+ `input country code : ${inputCountryCode}\n`
 		+ `output valid       : ${outputValid}\n`
@@ -410,7 +419,7 @@ window.addEventListener("DOMContentLoaded", () => {
 	stringIPv4Validation();
 	stringModule11Validation();
 	stringModule23Validation();
-	stringNIDValidation();
+	stringTINValidation();
 
 	dateInitDefaults();
 	dateLocalFormatting();

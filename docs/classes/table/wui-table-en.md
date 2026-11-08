@@ -4,7 +4,7 @@
 
 # WUITable
 
-Version: `0.13`
+Version: `0.14`
 
 Component for the implementation of data tables. Unlike the `WUIList` object, the `WUITable` object includes a column header.
 
@@ -12,9 +12,9 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/table/wui-table-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.13.js) |
-| CSS  | [src/wui-js/main/table/wui-table-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.13.css) |
-| CSS  | [src/wui-js/main/table/wui-table-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.13.root.css) |
+| JS   | [src/wui-js/main/table/wui-table-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.js) |
+| CSS  | [src/wui-js/main/table/wui-table-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.css) |
+| CSS  | [src/wui-js/main/table/wui-table-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.root.css) |
 
 ## Constructor
 
@@ -101,11 +101,12 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 
 | Variable                                       | Description |
 | ---------------------------------------------- | ----------- |
-| `--wui-table-shadowcolor`                      | Shadow color for the table. |
 | `--wui-table-width`                            | Table width. |
+| `--wui-table-shadow`                           | Shadow of the table (`box-shadow`). |
 | `--wui-table-borderradius`                     | Border radius for the table. |
 | `--wui-table-scroll-bgcolor-out`               | Background color of the horizontal scrollbar in normal state. |
 | `--wui-table-scroll-bgcolor-over`              | Background color of the horizontal scrollbar in hover/active state. |
+| `--wui-table-textsize`                         | Text size of the table. |
 | `--wui-table-column-borderwidth`               | Border width for columns. |
 | `--wui-table-column-bordercolor-out`           | Border color of columns in normal state. |
 | `--wui-table-column-bordercolor-over`          | Border color of columns in hover/focus state. |
@@ -142,6 +143,7 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | `--wui-table-row-textcolor-over`               | Text color of rows in hover/focus state. |
 | `--wui-table-row-textcolor-selected`           | Text color of rows in selected state. |
 | `--wui-table-row-textcolor-disabled`           | Text color of rows in disabled state. |
+| `--wui-table-mobile-textsize`                  | Text size of the table in mobile mode. |
 
 ## Implementation
 
@@ -206,9 +208,9 @@ footer {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.13.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.13.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.14.js"></script>
 ```
 
 HTML code:

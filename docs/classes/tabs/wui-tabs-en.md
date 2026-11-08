@@ -4,7 +4,7 @@
 
 # WUITabs
 
-Version: `0.7`
+Version: `0.8`
 
 Component for the implementation of views accessible by tab selection.
 
@@ -12,9 +12,9 @@ Component for the implementation of views accessible by tab selection.
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/tabs/wui-tabs-0.7.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.7.js) |
-| CSS  | [src/wui-js/main/tabs/wui-tabs-0.7.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.7.css) |
-| CSS  | [src/wui-js/main/tabs/wui-tabs-0.7.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.7.root.css) |
+| JS   | [src/wui-js/main/tabs/wui-tabs-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.8.js) |
+| CSS  | [src/wui-js/main/tabs/wui-tabs-0.8.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.8.css) |
+| CSS  | [src/wui-js/main/tabs/wui-tabs-0.8.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.8.root.css) |
 
 ## Constructor
 
@@ -53,7 +53,7 @@ Component for the implementation of views accessible by tab selection.
 | `--wui-tabs-borderradius`             | Border radius for the controller. |
 | `--wui-tabs-borderwidth`              | Border width for the controller. |
 | `--wui-tabs-bordercolor`              | Border color for the controller. |
-| `--wui-tabs-bgcolor`                  | Background color of the controller and pages.
+| `--wui-tabs-bgcolor`                  | Background color of the controller and pages. |
 | `--wui-tabs-scroll-bgcolor-out`       | Background color of the scrollbar in normal state. |
 | `--wui-tabs-scroll-bgcolor-over`      | Background color of the scrollbar in hover/active state. |
 | `--wui-tabs-tab-bordercolor-out`      | Border color of tabs in normal state. |
@@ -69,6 +69,7 @@ Component for the implementation of views accessible by tab selection.
 | `--wui-tabs-tab-textcolor-out`        | Text color of tabs in normal state. |
 | `--wui-tabs-tab-textcolor-over`       | Text color of tabs in hover state. |
 | `--wui-tabs-tab-textcolor-selected`   | Text color of tabs in selected state. |
+| `--wui-tabs-tab-textsize`             | Text size of the tabs. |
 
 ## Implementation
 
@@ -112,11 +113,11 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.7.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.7.css">
-<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.7.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.css">
+<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.8.js"></script>
 ```
 
 HTML code:

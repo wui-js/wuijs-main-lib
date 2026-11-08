@@ -4,7 +4,7 @@
 
 # WUITabs
 
-Versión: `0.7`
+Versión: `0.8`
 
 Componente para la implementación de vistas accesibles por selección de pestañas.
 
@@ -12,9 +12,9 @@ Componente para la implementación de vistas accesibles por selección de pesta�
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/tabs/wui-tabs-0.7.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.7.js) |
-| CSS  | [src/wui-js/main/tabs/wui-tabs-0.7.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.7.css) |
-| CSS  | [src/wui-js/main/tabs/wui-tabs-0.7.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.7.root.css) |
+| JS   | [src/wui-js/main/tabs/wui-tabs-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.8.js) |
+| CSS  | [src/wui-js/main/tabs/wui-tabs-0.8.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.8.css) |
+| CSS  | [src/wui-js/main/tabs/wui-tabs-0.8.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/tabs/wui-tabs-0.8.root.css) |
 
 ## Constructor
 
@@ -69,6 +69,7 @@ Componente para la implementación de vistas accesibles por selección de pesta�
 | `--wui-tabs-tab-textcolor-out`        | Color de texto de las pestañas en estado normal. |
 | `--wui-tabs-tab-textcolor-over`       | Color de texto de las pestañas en estado hover. |
 | `--wui-tabs-tab-textcolor-selected`   | Color de texto de las pestañas en estado seleccionado. |
+| `--wui-tabs-tab-textsize`             | Tamaño del texto de las pestañas. |
 
 ## Implementación
 
@@ -112,11 +113,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.7.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.7.css">
-<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.7.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.css">
+<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.8.js"></script>
 ```
 
 Código HTML:

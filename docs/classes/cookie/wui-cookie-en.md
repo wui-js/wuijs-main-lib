@@ -4,7 +4,7 @@
 
 # WUICookie
 
-Version: `0.5`
+Version: `0.6`
 
 Utilities for cookies management.
 
@@ -12,19 +12,13 @@ Utilities for cookies management.
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/cookie/wui-cookie-0.5.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/cookie/wui-cookie-0.5.js) |
+| JS   | [src/wui-js/main/cookie/wui-cookie-0.6.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/cookie/wui-cookie-0.6.js) |
 
 ## Constructor
 
 | Type      | Description |
 | --------- | ----------- |
 | WUICookie | `WUICookie([properties])`<br><br>Arguments:<br>**• properties:** `object` |
-
-## Propiedades Públicas
-
-| Nombre  | Tipo     | Descripción |
-| ------- | -------- | ----------- |
-| version | `string` | Version del plugin. |
 
 ## Properties
 
@@ -40,7 +34,7 @@ Utilities for cookies management.
 | Method | Return type | Description |
 | ------ | ----------- | ----------- |
 | encode | `string`    | `encode(name, value[, options])`<br><br>Arguments:<br>**• name:** `string` <br>**• value:** `string` <br>**• options:** `object` *optional*<br><br>Returns the encoded string of a cookie. |
-| set    | `string`    | `set(name, value[, options])`<br><br>Arguments:<br>**• name:** `string` <br>**• value:** `string` <br>**• options:** `object` *optional*<br><br>Add or modify a cookie and returns its encoded string. |
+| set    | `string`    | `set(name, value[, options])`<br><br>Arguments:<br>**• name:** `string` <br>**• value:** `string` <br>**• options:** `object` *optional*<br><br>Add or modify a cookie and returns its encoded string. If the cookie cannot be written, returns `error=` followed by the error detail. |
 | get    | `string`    | `get(name)`<br><br>Arguments:<br>**• name:** `string`<br><br>Reads the contents of a cookie by its name. |
 | remove | `void`      | `remove(name)`<br><br>Arguments:<br>**• name:** `string`<br><br>Removes a cookie by its name. |
 
@@ -69,7 +63,7 @@ body {
 HTML head:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/cookie/wui-cookie-0.5.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/cookie/wui-cookie-0.6.js"></script>
 ```
 
 HTML code:

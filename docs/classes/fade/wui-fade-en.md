@@ -4,7 +4,7 @@
 
 # WUIFade
 
-Version: `0.7`
+Version: `0.8`
 
 Utilities for fading out and fading control in HTML elements with opacity.
 
@@ -14,7 +14,7 @@ It is a static class that does not have a constructor or properties.
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/fade/wui-fade-0.7.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/fade/wui-fade-0.7.js) |
+| JS   | [src/wui-js/main/fade/wui-fade-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/fade/wui-fade-0.8.js) |
 
 ## Methods
 
@@ -101,7 +101,7 @@ nav button {
 HTML head:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/fade/wui-fade-0.7.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/fade/wui-fade-0.8.js"></script>
 ```
 
 HTML code:

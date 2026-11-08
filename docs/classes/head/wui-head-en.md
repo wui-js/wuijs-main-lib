@@ -4,7 +4,7 @@
 
 # WUIHead
 
-Version: `0.5`
+Version: `0.6`
 
 Utilities for HTML head management.
 
@@ -12,7 +12,7 @@ Utilities for HTML head management.
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/head/wui-head-0.5.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/head/wui-head-0.5.js) |
+| JS   | [src/wui-js/main/head/wui-head-0.6.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/head/wui-head-0.6.js) |
 
 ## Constructor
 
@@ -47,7 +47,7 @@ HTML head:
 <title></title>
 <meta name="application-name" content="">
 <meta name="theme-color" content="">
-<script type="text/javascript" src="/libraries/wui-js/main/head/wui-head-0.5.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/head/wui-head-0.6.js"></script>
 ```
 
 JS code:

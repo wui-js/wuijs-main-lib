@@ -4,7 +4,7 @@
 
 # WUIButton
 
-Version: `0.16`
+Version: `0.17`
 
 Component for the implementation of based on HTML element `<button>`.
 
@@ -12,9 +12,9 @@ Component for the implementation of based on HTML element `<button>`.
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/button/wui-button-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.16.js) |
-| CSS  | [src/wui-js/main/button/wui-button-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.16.css) |
-| CSS  | [src/wui-js/main/button/wui-button-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.16.root.css) |
+| JS   | [src/wui-js/main/button/wui-button-0.17.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.js) |
+| CSS  | [src/wui-js/main/button/wui-button-0.17.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.css) |
+| CSS  | [src/wui-js/main/button/wui-button-0.17.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.root.css) |
 
 ## Constructor
 
@@ -33,8 +33,11 @@ Component for the implementation of based on HTML element `<button>`.
 | textClass    | `string`   | `null`          | (get/set)<br><br>CSS class applied to the `<span>` element rendered inside the button. When not `null`, a `<span class="{textClass}">` is rendered instead of the raw text. |
 | textData     | `array`    | `null`          | (get/set)<br><br>Array of `[key, value]` pairs added as `data-*` attributes to the `<span>` element. Requires `textClass` to be set. Example: `[["id", "42"], ["lang", "en"]]` renders `data-id="42" data-lang="en"`. |
 | submit       | `boolean`  | `false`         | (get/set)<br><br>When `true`, adds the CSS class `submit` to the `<button>` element, applying submit button styles. |
-| warning      | `boolean`  | `false`         | (get/set)<br><br>When `true`, adds the CSS class `warning` to the `<button>` element, applying warning button styles. |
+| danger       | `boolean`  | `false`         | (get/set)<br><br>When `true`, adds the CSS class `danger` to the `<button>` element, applying danger button styles. |
+| warning      | `boolean`  | `false`         | (get/set)<br><br>Deprecated: alias of `danger`, kept for compatibility. |
+| outlined     | `boolean`  | `false`              | (get/set)<br><br>When `true`, adds the `outlined` CSS class to the `<button>` element, applying the outline style: transparent background, and border, text and icon in the variant accent color (`--wui-button-{default,submit,danger}-bordercolor-selected`). When selected, the button is filled; when disabled, it keeps the disabled colors over a transparent background. |
 | flat         | `boolean`  | `false`         | (get/set)<br><br>When `true`, adds the CSS class `flat` to the `<button>` element, applying flat button styles. |
+| join         | `boolean`  | `false`         | (get/set)<br><br>When `true`, adds the CSS class `join` to the `<button>` element and joins it to the contiguous visible `join` buttons in the same container, forming a group: the gap between them, and the radius and border of the shared sides, are removed, and a separator (`::after`) divides each pair. The first and last buttons of the group keep their outer border and radius. Buttons with the `hidden` class are left out of the group. The container must hold only the group's buttons: the group does not wrap and, on mobile, the buttons shrink to fit. It can be changed after `init()`. |
 | selectable   | `boolean`  | `false`         | (get/set)<br><br>Defines whether the button is selectable. |
 | locked       | `boolean`  | `false`         | (get/set)<br><br>Defines whether the button is locked. |
 | enabled      | `boolean`  | `true`          | (get/set)<br><br>Defines whether the button is enabled. |
@@ -60,9 +63,11 @@ Component for the implementation of based on HTML element `<button>`.
 
 | Variable                                    | Description |
 | ------------------------------------------- | ----------- |
+| `--wui-button-default-shadow`               | Shadow (`box-shadow`) of the button. |
 | `--wui-button-default-minwidth`             | Minimum width of the default button. |
 | `--wui-button-default-height`               | Height of the default button. |
 | `--wui-button-default-borderwidth`          | Border width of the default button. |
+| `--wui-button-default-borderradius`         | Corner radius of the button (`9999px` draws a capsule at any height). |
 | `--wui-button-default-bordercolor-out`      | Border color of the default button in normal state. |
 | `--wui-button-default-bordercolor-over`     | Border color of the default button in hover state. |
 | `--wui-button-default-bordercolor-selected` | Border color of the default button in selected state. |
@@ -71,8 +76,8 @@ Component for the implementation of based on HTML element `<button>`.
 | `--wui-button-default-bgcolor-over`         | Background color of the default button in hover state. |
 | `--wui-button-default-bgcolor-selected`     | Background color of the default button in selected state. |
 | `--wui-button-default-bgcolor-disabled`     | Background color of the default button in disabled state. |
-| `--wui-button-default-horizpadding`         | Maximum horizontal padding of the default button. The applied value is computed with `clamp(min(5px, maximum), 5%, maximum)`, where the percentage is relative to the width of the button's containing element: it shrinks in narrow containers down to a minimum of `5px`, or down to the maximum if it is less than `5px`. |
-| `--wui-button-default-vertpadding`          | Vertical padding of the default button. |
+| `--wui-button-default-horizontalpadding`         | Maximum horizontal padding of the default button. The applied value is computed with `clamp(min(7px, maximum), 2.5vw, maximum)`: it is 2.5% of the screen width, shrinks on narrow screens down to a minimum of `7px` (or down to the maximum if it is less than `7px`) and does not exceed the maximum. With the default value (`20px`), the padding is `7px` up to 280px wide and reaches `20px` from 800px. |
+| `--wui-button-default-verticalpadding`          | Vertical padding of the default button. |
 | `--wui-button-default-textcolor-out`        | Text color of the default button in normal state. |
 | `--wui-button-default-textcolor-over`       | Text color of the default button in hover state. |
 | `--wui-button-default-textcolor-selected`   | Text color of the default button in selected state. |
@@ -93,24 +98,40 @@ Component for the implementation of based on HTML element `<button>`.
 | `--wui-button-submit-textcolor-selected`    | Text color of the submit button in selected state. |
 | `--wui-button-submit-textcolor-disabled`    | Text color of the submit button in disabled state. |
 | `--wui-button-submit-textsize`              | Text size of the submit button. |
-| `--wui-button-warning-bordercolor-out`      | Border color of the warning button in normal state. |
-| `--wui-button-warning-bordercolor-over`     | Border color of the warning button in hover state. |
-| `--wui-button-warning-bordercolor-selected` | Border color of the warning button in selected state. |
-| `--wui-button-warning-bordercolor-disabled` | Border color of the warning button in disabled state. |
-| `--wui-button-warning-bgcolor-out`          | Background color of the warning button in normal state. |
-| `--wui-button-warning-bgcolor-over`         | Background color of the warning button in hover state. |
-| `--wui-button-warning-bgcolor-selected`     | Background color of the warning button in selected state. |
-| `--wui-button-warning-bgcolor-disabled`     | Background color of the warning button in disabled state. |
-| `--wui-button-warning-textcolor-out`        | Text color of the warning button in normal state. |
-| `--wui-button-warning-textcolor-over`       | Text color of the warning button in hover state. |
-| `--wui-button-warning-textcolor-selected`   | Text color of the warning button in selected state. |
-| `--wui-button-warning-textcolor-disabled`   | Text color of the warning button in disabled state. |
-| `--wui-button-icon-float-padding`           | Padding of the floating icons in the button. |
+| `--wui-button-danger-bordercolor-out`       | Border color of the danger button in normal state. |
+| `--wui-button-danger-bordercolor-over`      | Border color of the danger button in hover state. |
+| `--wui-button-danger-bordercolor-selected`  | Border color of the danger button in selected state. |
+| `--wui-button-danger-bordercolor-disabled`  | Border color of the danger button in disabled state. |
+| `--wui-button-danger-bgcolor-out`           | Background color of the danger button in normal state. |
+| `--wui-button-danger-bgcolor-over`          | Background color of the danger button in hover state. |
+| `--wui-button-danger-bgcolor-selected`      | Background color of the danger button in selected state. |
+| `--wui-button-danger-bgcolor-disabled`      | Background color of the danger button in disabled state. |
+| `--wui-button-danger-textcolor-out`         | Text color of the danger button in normal state. |
+| `--wui-button-danger-textcolor-over`        | Text color of the danger button in hover state. |
+| `--wui-button-danger-textcolor-selected`    | Text color of the danger button in selected state. |
+| `--wui-button-danger-textcolor-disabled`    | Text color of the danger button in disabled state. |
+| `--wui-button-join-bordercolor-out` | Border color of joined buttons without `submit` or `danger` style, in normal state. |
+| `--wui-button-join-bordercolor-disabled` | Border color of disabled joined buttons. |
+| `--wui-button-join-bordercolor-submit-out` | Border color of joined `submit` buttons, in normal state. |
+| `--wui-button-join-bordercolor-danger-out` | Border color of joined `danger` buttons, in normal state. |
+| `--wui-button-join-bordercolor-danger-over` | Border color of joined `danger` buttons, in hover/focus state. |
+| `--wui-button-join-bgcolor-out` | Background color of joined buttons without `submit` or `danger` style (and of `submit`/`danger` buttons with `outlined`), in normal state. |
+| `--wui-button-join-bgcolor-over` | Background color of joined buttons without `submit` or `danger` style, in hover/focus state. |
+| `--wui-button-join-bgcolor-selected` | Background color of joined buttons without `submit` or `danger` style, in selected state. |
+| `--wui-button-join-bgcolor-disabled` | Background color of joined buttons without `submit` or `danger` style, in disabled state. |
+| `--wui-button-join-separatorcolor-out` | Color of the separator between joined buttons. |
+| `--wui-button-join-separatorcolor-over` | Color of the separator next to a joined button in hover/focus state; the separator spans the full height. |
+| `--wui-button-join-separatorcolor-selected` | Color of the separators of a selected joined button (on both sides); the separator spans the full height. |
+| `--wui-button-join-separatorcolor-disabled` | Color of the separator to the right of a disabled joined button. |
+| `--wui-button-join-separator-verticalmargin` | Top and bottom margin of the separator between joined buttons. |
+| `--wui-button-icon-float-horizontalpadding`           | Padding of the floating icons in the button. |
 | `--wui-button-mobile-default-minwidth`      | Minimum width of the default button in mobile mode (screen width less than 768px). |
 | `--wui-button-mobile-default-height`        | Height of the default button in mobile mode (screen width less than 768px). |
+| `--wui-button-mobile-default-textsize`      | Text size of the default button in mobile mode. |
 | `--wui-button-mobile-submit-minwidth`       | Minimum width of the submit button in mobile mode (screen width less than 768px). |
 | `--wui-button-mobile-submit-height`         | Height of the submit button in mobile mode (screen width less than 768px). |
-| `--wui-button-mobile-icon-float-padding`    | Padding of the floating icons in the button in mobile mode (screen width less than 768px). |
+| `--wui-button-mobile-submit-textsize`       | Text size of the submit button in mobile mode. |
+| `--wui-button-mobile-icon-float-horizontalpadding`    | Padding of the floating icons in the button in mobile mode (screen width less than 768px). |
 
 ## Implementation
 
@@ -143,11 +164,11 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.8.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.16.css">
-<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.16.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.css">
+<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.17.js"></script>
 ```
 
 HTML code:
@@ -173,8 +194,10 @@ const init = () => {
 		//textClass: null,
 		//textData: null,
 		//submit: false,
-		//warning: false,
+		//danger: false,
+		//outlined: false,
 		//flat: false,
+		//join: false,
 		//selectable: false,
 		//locked: false,
 		//enabled: true,

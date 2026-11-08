@@ -4,7 +4,7 @@
 
 # WUIHead
 
-Versión: `0.5`
+Versión: `0.6`
 
 Utilidades para el manejo de la cabecera HTML.
 
@@ -12,7 +12,7 @@ Utilidades para el manejo de la cabecera HTML.
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/head/wui-head-0.5.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/head/wui-head-0.5.js) |
+| JS   | [src/wui-js/main/head/wui-head-0.6.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/head/wui-head-0.6.js) |
 
 ## Constructor
 
@@ -47,7 +47,7 @@ Cabecera HTML:
 <title></title>
 <meta name="application-name" content="">
 <meta name="theme-color" content="">
-<script type="text/javascript" src="/libraries/wui-js/main/head/wui-head-0.5.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/head/wui-head-0.6.js"></script>
 ```
 
 Código JS:

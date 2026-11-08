@@ -4,7 +4,7 @@
 
 # WUIAvatarpicker
 
-Version: `0.2`
+Version: `0.3`
 
 Component for the implementation of avatar image type data inputs, with file loading, drag framing and scaling, based on HTML elements `<input type="file">` and `<input type="range">`.
 
@@ -12,9 +12,9 @@ Component for the implementation of avatar image type data inputs, with file loa
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/avatarpicker/wui-avatarpicker-0.2.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/avatarpicker/wui-avatarpicker-0.2.js) |
-| CSS  | [src/wui-js/main/avatarpicker/wui-avatarpicker-0.2.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/avatarpicker/wui-avatarpicker-0.2.css) |
-| CSS  | [src/wui-js/main/avatarpicker/wui-avatarpicker-0.2.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/avatarpicker/wui-avatarpicker-0.2.root.css) |
+| JS   | [src/wui-js/main/avatarpicker/wui-avatarpicker-0.3.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/avatarpicker/wui-avatarpicker-0.3.js) |
+| CSS  | [src/wui-js/main/avatarpicker/wui-avatarpicker-0.3.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/avatarpicker/wui-avatarpicker-0.3.css) |
+| CSS  | [src/wui-js/main/avatarpicker/wui-avatarpicker-0.3.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/avatarpicker/wui-avatarpicker-0.3.root.css) |
 
 ## Constructor
 
@@ -103,9 +103,9 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.2.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.2.css">
-<script type="text/javascript" src="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.2.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.css">
+<script type="text/javascript" src="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.js"></script>
 ```
 
 HTML code:

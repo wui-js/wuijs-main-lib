@@ -7,6 +7,224 @@
 
 # Registro de Cambios
 
+## [v0.17.0] - 2026-11-07
+
+Características:
+
+1. Se actualizó cargador de recursos `wui.js`.
+	- Se normalizó el código JS: aplicación de `warn()` y `error()`.
+	- Se agregó la carga automática de las hojas de estilo complementarias `wui-codebox-0.3.styles.css` y `wui-markdown-0.3.texts.css`, mediante la propiedad `sheets` de cada entrada de `libraries`.
+2. Se actualizó versión clase WUICookie a `0.6`.
+	- Se normalizó el código JS: aplicación de `warn()` y `error()`.
+	- Se normalizó el código JS: líneas en blanco entre campos estáticos.
+	- `set()` retorna `error=` seguido del detalle del error cuando la cookie no se puede escribir (antes retornaba el literal `"error=detail"`).
+3. Se actualizó versión clase WUIHead a `0.6`.
+	- Se normalizó el código JS: `typeof` con paréntesis.
+4. Se actualizó versión clase WUIBody a `0.11`.
+	- Se normalizó el código JS: aplicación de `warn()` y `error()`.
+	- Se normalizó el código JS: líneas en blanco entre campos estáticos.
+	- Se corrigió error: en `import()`, cuando el módulo no tenía archivo JS no se ejecutaba `done` ni se verificaba la carga completa, por lo que `onCompleted` no se disparaba si ese módulo terminaba de cargar al final.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+5. Se actualizó versión clase WUILanguage a `0.10`.
+	- Se normalizó el código JS: aplicación de `warn()` y `error()`.
+	- Se normalizó el código JS: líneas en blanco entre campos estáticos.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+6. Se actualizó versión clase WUIScrolly a `0.9`.
+	- Se normalizó el código JS: aplicación de `warn()` y `error()`.
+	- Se normalizó el código JS: líneas en blanco entre campos estáticos.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+7. Se actualizó versión clase WUIIcon a `0.15`.
+	- Se normalizó el código JS: aplicación de `warn()` y `error()`.
+	- Se agregó el ícono `building-line`.
+	- Se agregó el ícono `building-fill`.
+	- Se agregó el ícono `gear-wide-alt-fill`.
+	- Se agregó el ícono `gear-wide-fill`.
+8. Se actualizó versión clase WUIFade a `0.8`.
+	- Se normalizó el código JS: líneas en blanco entre campos estáticos.
+	- La propiedad estática `defaults` pasa a ser privada (`#defaults`) y se copia con `structuredClone()`. Para cambiar `delay` o `display` se usan las opciones de `in()`/`out()` y de `wuiFadein()`/`wuiFadeout()`.
+9. Se actualizó versión clase WUITooltip a `0.7`.
+	- Se agregó la variable CSS de tamaño de texto `--wui-tooltip-textsize`, que reemplaza el tamaño fijo.
+10. Se actualizó versión clase WUIModal a `0.14`.
+	- Se corrigió error: la barra de desplazamiento del cuerpo usaba la variable inexistente `--wui-modal-scroll-bgcolor-out` en lugar de `--wui-modal-body-scroll-bgcolor-out`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-modal-back-textsize`, `--wui-modal-title-textsize`, `--wui-modal-body-textsize`, `--wui-modal-body-text-textsize`, `--wui-modal-message-text-textsize`, `--wui-modal-message-link-textsize`, `--wui-modal-mobile-back-textsize`, `--wui-modal-mobile-body-textsize`, `--wui-modal-mobile-body-text-textsize` y `--wui-modal-mobile-footer-button-textsize`.
+	- Se agregaron las variables CSS `--wui-modal-box-filter` y `--wui-modal-mobile-box-filter`, que reemplazan la variable local `--box-filter`.
+	- Se renombró la variable CSS `--wui-modal-button-warning-textcolor-mobile` a `--wui-modal-mobile-button-danger-textcolor`, y su valor por defecto cambió de `#f44343` a `#ef4444`.
+	- El estilo móvil del botón de peligro del pie aplica a la clase `danger` (antes `warning`).
+	- Se agregó la variable CSS `--wui-modal-footer-justify` (`center` por defecto), que define la alineación horizontal de los botones del pie en escritorio.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- Se agregó la variable CSS `--wui-modal-footer-horizontalmargin` (`5px` por defecto), margen exterior horizontal del primer y del último botón visible del pie en escritorio. Se eliminó el `padding-left`/`padding-right` redundante del pie en móvil.
+	- Se agregó la variable CSS `--wui-modal-box-shadow`, que reemplaza la variable local `--modal-shadow`, en la caja y en las páginas deslizantes.
+	- Se renombraron las variables CSS `--wui-modal-button-submit-bgcolor-mobile` y `--wui-modal-button-submit-textcolor-mobile` a `--wui-modal-mobile-button-submit-bgcolor` y `--wui-modal-mobile-button-submit-textcolor`: el indicador `-mobile` va después del componente.
+11. Se actualizó versión clase WUIPaging a `0.13`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+12. Se actualizó versión clase WUISlider a `0.11`.
+	- Se normalizó el código JS: `typeof` con paréntesis.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+	- Se normalizó el código JS: `#loadHtml()` lee `selector` mediante su getter.
+13. Se actualizó versión clase WUITabs a `0.8`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se agregó la variable CSS de tamaño de texto `--wui-tabs-tab-textsize`, que reemplaza el tamaño fijo.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- Se normalizó el código JS: `#loadHtml()` lee `selector` mediante su getter.
+14. Se actualizó versión clase WUIMenubar a `0.11`.
+	- Se renombraron las propiedades `topButtons`, `mainButtons` y `bottomButtons` a `topOptions`, `mainOptions` y `bottomOptions`.
+	- Se renombraron los métodos `getButtonOptions`, `selectButton` y `enableButton` a `getOption`, `selectOption` y `enableOption`.
+	- Se agregaron alias de compatibilidad con la versión `0.10` para los nombres anteriores, incluidos los del constructor.
+	- Se corrigió error: una opción sin `iconClass` provocaba una excepción al agregar una clase vacía al ícono.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-menubar-button-textsize`, `--wui-menubar-tooltip-textsize` y `--wui-menubar-bubble-textsize`.
+	- Los valores por defecto de `--wui-menubar-bar-button-iconcolor-selected`, `--wui-menubar-bar-button-textcolor-selected`, `--wui-menubar-submenu-button-iconcolor-selected` y `--wui-menubar-submenu-button-textcolor-selected` cambiaron de `#f6f6fa` a `#fff`.
+	- El valor por defecto de `--wui-menubar-bubble-bgcolor` cambió de `#f44343` a `#ef4444`.
+	- Se agregaron las variables CSS `--wui-menubar-mobile-bar-borderradius`, `--wui-menubar-mobile-bar-button-borderradius` y `--wui-menubar-mobile-bar-filter` (filtro de fondo), que en móvil reemplazan el radio de la barra de escritorio y el radio fijo `50%` de los botones. La barra móvil usa además `--wui-menubar-mobile-bar-bgcolor-top` como color de fondo.
+	- En móvil, el submenú cerrado queda oculto (`visibility: hidden`), para que no asome detrás de la barra cuando esta tiene un radio mayor.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- Se agregó la variable CSS `--wui-menubar-shadow`, que reemplaza a `--wui-menubar-shadowcolor`, `--wui-menubar-shadowopacity` y la variable local `--bar-shadow`, en la barra y en el submenú abierto.
+	- Se agregaron las variables CSS `--wui-menubar-mobile-bar-height` (`50px`), `--wui-menubar-mobile-bar-button-width` y `--wui-menubar-mobile-bar-button-height` (`36px`), que reemplazan la altura y el tamaño fijos de la barra y los botones en móvil. Se eliminaron `--wui-menubar-mobile-bar-horizpadding` y `--wui-menubar-mobile-bar-vertpadding`: el margen horizontal de la barra es la diferencia entre la altura de la barra y la de los botones. En móvil, la barra mide 50px de alto (antes 51px), su margen horizontal es de 7px por lado (antes 10px) y se eliminó el margen superior de 5px de la fila principal de botones (`.main`).
+	- El valor por defecto de `--wui-menubar-mobile-bar-button-borderradius` cambió de `50%` a `9999px`, que dibuja el mismo círculo en botones cuadrados.
+	- Los botones de la barra animan el cambio de color de fondo (`background-color .2s`).
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+15. Se agregó clase WUITree versión `0.3`.
+	- Graduada desde `wuijs-lab-lib`.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+16. Se actualizó versión clase WUIList a `0.13`.
+	- Se corrigió error: la variable `--wui-list-row-bordercolor-over` no se aplicaba al borde de las filas en estado hover/focus.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-list-textsize` y `--wui-list-mobile-textsize`.
+	- Se agregó la variable CSS `--wui-list-shadow`, que reemplaza a `--wui-list-shadowcolor` y a la variable local `--row-shadow`.
+	- Se agregó la variable CSS `--wui-list-button-bgcolor-danger` (`#ef4444`) y la opción de botón de fila `danger` que la aplica; el color de la acción destructiva de fila queda independiente del estilo `danger` de WUIButton.
+	- Se corrigió error: con `buttonsStyle: "stretch"`, los botones de fila sin `bgcolor` quedaban transparentes; ahora usan `--wui-list-button-bgcolor-enabled`, igual que con `"round"`. Con `"round"`, los botones deshabilitados usan `--wui-list-button-bgcolor-disabled` (antes mostraban el color de habilitado).
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- Se agregó la opción de fila `over` (`true` por defecto). En `false` agrega la clase `non-over` a la fila, que no muestra el estado hover/focus ni el cursor de puntero.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+17. Se actualizó versión clase WUITable a `0.14`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-table-textsize` y `--wui-table-mobile-textsize`.
+	- El valor por defecto de `--wui-table-row-textcolor-selected` cambió de `#f6f6f6` a `#fff`.
+	- Se agregó la variable CSS `--wui-table-shadow`, que reemplaza a `--wui-table-shadowcolor` y a la variable local `--table-shadow`.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+	- Se renombró el método privado `#darkModeListener()` a `#addColorSchemeObserver()` y su campo de limpieza a `#colorSchemeCleanup`.
+	- Se corrigió error: `destroy()` no desconectaba el observador de esquema de color ni quitaba el listener de `prefers-color-scheme`.
+18. Se actualizó versión clase WUIForm a `0.16`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se agregó la propiedad `fieldMode` (`"stack"` por defecto, `"inline"` o `"auto"`), que ordena la etiqueta y la entrada de datos de los campos en columna o en fila; en `"auto"`, en fila y, en móvil, en columna. En `init()` agrega o quita la clase `inline-fields` del elemento principal del formulario, y cada campo invierte el modo con la clase `inline` o `stack`.
+	- Se agregó la llave `mode` (`"inline"` o `"stack"`) a los ítems de `bodyItems`, que agrega esa clase al campo.
+	- Se agregó la regla CSS `.right` para los elementos `.field`.
+	- Se unificó el diseño de los campos en fila: el ícono izquierdo y la etiqueta ocupan una columna izquierda de ancho `--wui-form-label-inline-width` (variable CSS nueva) y la entrada de datos se alinea a la derecha. Se eliminó la variable CSS `--wui-form-label-inline-right`.
+	- Se agregó la llave `labelWidth` (`"auto"` por defecto) a los ítems de `bodyItems`, que redefine el ancho de la columna de la etiqueta en el campo.
+	- Se agregó la llave `align` (`"left"`, `"center"` o `"right"`) a los ítems de `bodyItems`, que agrega la clase `center` o `right` al campo para alinear su contenido.
+	- Se agregaron las llaves `hidden`, `resize`, `enabled` e `iconRight` a los ítems de `bodyItems`, y la llave `align` (`"center"`) a los conjuntos de `bodyItems`, que agrega la clase `center` al `<fieldset>`.
+	- Se eliminaron las reglas de la clase opcional `mobile` (`.wui-form.mobile`) y las variables CSS `--wui-form-mobile-field-bordercolor`, `--wui-form-mobile-label-textcolor` y `--wui-form-mobile-input-bgcolor`, que solo usaban esas reglas.
+	- Se corrigió error: una etiqueta más ancha que el campo se salía de él. En columna, la etiqueta se acorta con puntos suspensivos dentro del ancho útil del campo; la etiqueta de un campo de datos sin borde (clase `noborder` o estilo `line`) salta de línea y el campo crece en alto. En fila, la etiqueta salta de línea dentro de su columna y la fila crece en alto.
+	- Se corrigió error: en columna, un campo con etiqueta y un control compacto (`wui-switch`, `wui-colorpicker`, `wui-intensity`, botón, casilla de verificación) dibujaba el control sobre la etiqueta. Ahora la etiqueta ocupa el ancho disponible a la izquierda, sin flotar, y salta de línea; el control se alinea a la derecha.
+	- Se corrigió error: en Firefox se descartaba completa la regla que alinea los campos de fecha y hora, por compartir selector con el pseudoelemento `::-webkit-date-and-time-value`; se separó en dos reglas.
+	- Se reorganizaron las reglas CSS por bloques (base, estilos de campo, modos de columna y fila, íconos, componentes), se ordenaron las declaraciones según la especificación y se eliminaron reglas sin efecto: selectores `.request` y `.response`, pseudoelementos `::-ms-*`, el prefijo `:-webkit-autofill` y declaraciones repetidas.
+	- Se corrigió error: en el estilo `line`, la animación de la línea inferior al enfocar un campo nunca se ejecutaba, porque la regla `:focus-within::after` estaba antes de la regla `::after` con la misma especificidad.
+	- Se corrigió error: en móvil, la altura mínima de los campos excluía la clase inexistente `textarea`; ahora excluye `autosize`, igual que en escritorio.
+	- Se corrigió error: en fila, con los estilos `fill` y `roundfill`, un `wui-button` conservaba el ancho mínimo de WUIButton (180px) y tapaba su etiqueta. Ahora se alinea a la derecha con `--wui-form-button-minwidth` y la altura del campo, igual que con `border` y `line`.
+	- Se corrigió error: en columna, la etiqueta flotante del primer campo de un formulario sin `legend` quedaba cortada por el borde superior del contenedor con desplazamiento. El primer campo en columna de cada `fieldset` suma un margen superior de 20px para la etiqueta flotante, aunque lo precedan textos o mensajes.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-form-textsize`, `--wui-form-button-textsize`, `--wui-form-small-textsize`, `--wui-form-mobile-textsize`, `--wui-form-mobile-button-textsize` y `--wui-form-mobile-small-textsize`.
+	- Se agregó la variable CSS `--wui-form-button-smallwidth`: ancho mínimo de los `wui-button` de los campos que solo contienen un ícono.
+	- Se agregaron las variables CSS `--wui-form-message-textsize` y `--wui-form-mobile-message-textsize`: tamaño del texto de los mensajes (`.message`), separado del texto del formulario. El texto de los mensajes cambia de 14px a 15px, y en móvil de 15px a 17px.
+	- El valor por defecto de `--wui-form-input-bordercolor-invalid` cambió de `#f44343` a `#ef4444`.
+	- El valor por defecto de `--wui-form-mobile-textsize` cambió de `15px` a `16px`: Safari en iOS amplía la página al enfocar campos con texto menor a 16px.
+	- Se eliminaron las propiedades `headerButtonStyle`, `bodyButtonStyle` y `footerButtonStyle`, la clase CSS `join-buttons` y sus reglas (incluida la clase `ungrouped`): la unión de botones pasó a la propiedad `join` de WUIButton, que asigna quien crea los botones.
+	- Se agregaron las variables CSS `--wui-form-button-bordercolor-out`, `--wui-form-button-bordercolor-disabled`, `--wui-form-button-bordercolor-submit-out`, `--wui-form-button-bordercolor-danger-out`, `--wui-form-button-bordercolor-danger-over`, `--wui-form-button-bgcolor-out` y `--wui-form-button-bgcolor-over`: colores de todos los botones de la cabecera y el cuerpo, unidos o no. El formulario redefine con ellas, en esas zonas, las variables de color de WUIButton (`--wui-button-{default,submit,danger}-*` y `--wui-button-join-*`); los botones del pie conservan los colores de WUIButton. Los valores por defecto reproducen el aspecto de WUIButton.
+	- Se corrigió error: los campos de texto, `select` y `textarea` tenían un alto fijo de 30px y medían 32px con el borde del campo, mientras que los campos de color, rango, casilla, `data`, los selectores WUI de una línea y los botones dentro de campos medían `--wui-form-input-height` (30px). Ahora ese alto se calcula como `--wui-form-input-height` (en móvil, `--wui-form-mobile-input-height`) menos el borde (`--wui-form-input-borderwidth`), y todos los campos miden la variable. El valor por defecto de `--wui-form-input-height` cambió de `30px` a `32px`, para conservar el alto de los campos de texto.
+	- Se corrigió error: el borde de `wui-switch` y `wui-colorpicker` inválidos en campos en fila usaba las variables inexistentes `--wui-switch-bordercolor-invalid` y `--wui-colorpicker-bordercolor-invalid` (se mostraba con el color del texto); ahora usa `--wui-form-input-bordercolor-invalid`, como los demás campos.
+	- Se corrigió error: las redefiniciones de `wui-selectpicker`, `wui-datepicker` y `wui-timepicker` dentro de los campos usaban nombres antiguos (`--wui-*-bordercolor` y `--wui-*-viewinput-paddingleft`) y no tenían efecto. Ahora usan `--wui-*-bordercolor-(out|over|disabled)` y `--wui-*-viewinput-leftpadding`: el texto de los tres selectores queda a 10px del borde del campo y, con `icon-left`, alineado con los demás campos (antes, fecha y hora quedaban 10px más a la derecha).
+	- Los conjuntos de campos (`fieldset`) se muestran como bloques con fondo `--wui-form-fieldset-bgcolor`, radio `--wui-form-fieldset-borderradius` (variable CSS nueva, `10px`) y relleno de 15px 20px. El `legend` se ubica sobre el bloque, fuera de su fondo. Los conjuntos se separan 10px, o 40px cuando el siguiente tiene `legend`. `--wui-form-fieldset-bgcolor`, que antes solo usaba la clase `mobile`, cambió su valor por defecto de `#fff` a `transparent`.
+	- Se agregó la propiedad `fieldsetBackground` (`true` por defecto). En `false`, `init()` agrega la clase `transparent-fieldsets` al elemento principal, que muestra los conjuntos sin fondo. Se agregó la llave `background` a los conjuntos de `bodyItems`: `false` agrega la clase `transparent` al `<fieldset>`.
+	- Se agregó la variable CSS `--wui-form-message-shadow`, que reemplaza a `--wui-form-message-shadowcolor` y a la variable local `--message-shadow`; la opacidad por defecto de la sombra cambió de 40% a 20%. Los mensajes se separan 20px (antes 10px) y el último mensaje visible de un conjunto no tiene margen inferior.
+	- El valor por defecto de `--wui-form-legend-texttransform` cambió de `uppercase` a `capitalize`, y el de `--wui-form-mobile-input-height` de `34px` a `32px`.
+	- Las leyendas, los conjuntos de campos, las entradas de datos y los textos heredan el grosor de fuente (`font-weight: inherit`).
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- Se corrigió error: dentro de un campo con `icon-left`, el ícono de opción de `wui-selectpicker` (`viewicon`) se superponía al ícono del campo; ahora se ubica después del ícono del campo, con el texto a continuación.
+	- Se renombró el método privado `#darkModeListener()` a `#addColorSchemeObserver()` y su campo de limpieza a `#colorSchemeCleanup`.
+19. Se actualizó versión clase WUIFormat a `0.8`.
+	- Se renombró el método de prototipo `String.wuiValidateNid()` a `String.wuiValidateTin()` (TIN: número de identificación tributaria).
+	- Se renombró el método `validateNid()` a `validateTin()`.
+	- Se agregaron alias de compatibilidad con la versión `0.7` para los nombres anteriores.
+	- Se normalizó el código JS: comparaciones estrictas (`typeof (codeTen) === "string"` y `tld !== undefined` en lugar de `!= null`).
+20. Se actualizó versión clase WUISelectpicker a `0.16`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se corrigió error: la entrada visible no reflejaba los cambios de texto de las opciones del `<select>` (por ejemplo, traducciones de WUILanguage), quedando vacía o en el idioma anterior y haciendo fallar `isValid()`. Un `MutationObserver` sobre el `<select>` actualiza la entrada y se desconecta en `destroy()`.
+	- Se corrigió error: las opciones deshabilitadas se podían seleccionar con clic, con las flechas y Enter, y recibían el foco al pasar el cursor. Ahora no responden al clic ni al cursor, y la navegación con flechas las salta.
+	- Se corrigió error: `hiddenOption()` se revertía al cerrar el selector, porque `close()` leía el estado oculto de `options` en vez del `<select>`.
+	- Se corrigió error: una opción declarada con `hidden: true` volvía a mostrarse al cerrar el selector, porque el `<option>` del `<select>` se creaba sin la propiedad `hidden` que `close()` lee.
+	- Se agregó la propiedad `maxOptions` (`11` por defecto), que define el número máximo de opciones visibles en la lista del selector.
+	- Se agregó el valor `"auto"` a la propiedad `openDirection`, que ahora es el valor por defecto: al abrir, despliega hacia abajo si cabe completo y, si no, hacia el lado con más espacio, considerando los contenedores con desplazamiento.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-selectpicker-viewinput-textsize`, `--wui-selectpicker-box-button-textsize`, `--wui-selectpicker-mobile-viewinput-textsize` y `--wui-selectpicker-mobile-box-button-textsize`.
+	- Se agregó la variable CSS `--wui-selectpicker-box-filter`, que reemplaza la variable local `--box-filter`.
+	- En modo `hidden`, los botones de la caja usan `--wui-selectpicker-mobile-box-button-textsize` (17px), igual que en móvil y que los demás selectores; antes usaban 15px.
+	- El valor por defecto de `--wui-selectpicker-mobile-viewinput-textsize` cambió de `15px` a `16px`, para evitar la ampliación de Safari en iOS al enfocar la entrada.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- Se renombraron las variables CSS `--wui-selectpicker-box-button-horizpadding` y `--wui-selectpicker-box-button-vertpadding` a `--wui-selectpicker-box-button-horizontalpadding` y `--wui-selectpicker-box-button-verticalpadding`.
+	- Se agregaron las variables CSS `--wui-selectpicker-box-option-textsize` (`14px`) y `--wui-selectpicker-mobile-box-option-textsize` (`16px`), tamaño del texto de las opciones de la caja.
+	- La entrada de visualización hereda el grosor de fuente (`font-weight: inherit`).
+	- Se renombró el método privado `#darkModeListener()` a `#addColorSchemeObserver()` y su campo de limpieza a `#colorSchemeCleanup`.
+21. Se actualizó versión clase WUIDatepicker a `0.15`.
+	- Se aplicaron las especificaciones de código: `typeof` con paréntesis, lectura de `selector` mediante su getter y desestructuración de `#htmlElements` en los getters `value`, `min` y `max`.
+	- Se agregó el valor `"auto"` a la propiedad `openDirection`, que ahora es el valor por defecto: al abrir, despliega hacia abajo si cabe completo y, si no, hacia el lado con más espacio, considerando los contenedores con desplazamiento.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-datepicker-viewinput-textsize`, `--wui-datepicker-box-textsize`, `--wui-datepicker-box-month-textsize`, `--wui-datepicker-box-week-textsize`, `--wui-datepicker-box-day-textsize`, `--wui-datepicker-mobile-viewinput-textsize`, `--wui-datepicker-mobile-box-textsize`, `--wui-datepicker-mobile-box-month-textsize`, `--wui-datepicker-mobile-box-week-textsize` y `--wui-datepicker-mobile-box-day-textsize`.
+	- Se agregó la variable CSS `--wui-datepicker-box-filter`, que reemplaza la variable local `--box-filter`.
+	- El valor por defecto de `--wui-datepicker-mobile-viewinput-textsize` cambió de `15px` a `16px`, para evitar la ampliación de Safari en iOS al enfocar la entrada.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- La entrada de visualización hereda el grosor de fuente (`font-weight: inherit`).
+	- Se renombró el método privado `#darkModeListener()` a `#addColorSchemeObserver()` y su campo de limpieza a `#colorSchemeCleanup`.
+22. Se actualizó versión clase WUITimepicker a `0.14`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se agregó el valor `"auto"` a la propiedad `openDirection`, que ahora es el valor por defecto: al abrir, despliega hacia abajo si cabe completo y, si no, hacia el lado con más espacio, considerando los contenedores con desplazamiento.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-timepicker-viewinput-textsize`, `--wui-timepicker-box-option-textsize`, `--wui-timepicker-box-button-textsize`, `--wui-timepicker-mobile-viewinput-textsize`, `--wui-timepicker-mobile-box-option-textsize` y `--wui-timepicker-mobile-box-button-textsize`.
+	- Se agregó la variable CSS `--wui-timepicker-box-filter`, que reemplaza la variable local `--box-filter`.
+	- El valor por defecto de `--wui-timepicker-mobile-viewinput-textsize` cambió de `15px` a `16px`, para evitar la ampliación de Safari en iOS al enfocar la entrada.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, sin cambio de comportamiento.
+	- La entrada de visualización hereda el grosor de fuente (`font-weight: inherit`).
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+	- Se normalizó el código JS: las clases condicionales se asignan con `classList.toggle()`.
+	- Se normalizó el código JS: `#loadHtml()` lee `selector` mediante su getter.
+	- Se renombró el método privado `#darkModeListener()` a `#addColorSchemeObserver()` y su campo de limpieza a `#colorSchemeCleanup`.
+23. Se actualizó versión clase WUIColorpicker a `0.15`.
+	- Se corrigió error: la condición `@supports (scrollbar-color: auto auto)` era inválida y nunca se cumplía, por lo que `scrollbar-color` no se aplicaba; se reemplazó por `@supports (scrollbar-color: auto)`.
+	- Se agregó el valor `"auto"` a la propiedad `openDirection`, que ahora es el valor por defecto: al abrir, despliega hacia abajo si cabe completo y, si no, hacia el lado con más espacio, considerando los contenedores con desplazamiento.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-colorpicker-box-textsize` y `--wui-colorpicker-mobile-box-textsize`.
+	- Se agregó la variable CSS `--wui-colorpicker-box-filter`, que reemplaza la variable local `--box-filter`.
+	- Se reemplazaron los bloques if/else con `classList.add()`/`classList.remove()` de una misma clase por `classList.toggle(clase, condición)`, incluidos los bloques del estado `empty` (botón, vista previa y texto) y del cambio de pestaña (`selected`/`hidden`), sin cambio de comportamiento.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+	- Se normalizó el código JS: las clases condicionales se asignan con `classList.toggle()`.
+	- Se renombró el método privado `#darkModeListener()` a `#addColorSchemeObserver()` y su campo de limpieza a `#colorSchemeCleanup`.
+24. Se actualizó versión clase WUIAvatarpicker a `0.3`.
+	- Se normalizó el código JS: las clases condicionales se asignan con `classList.toggle()`.
+25. Se actualizó versión clase WUISwitch a `0.11`.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+	- Se normalizó el código JS: las clases condicionales se asignan con `classList.toggle()`.
+	- Se normalizó el código JS: `#loadHtml()` lee `selector` mediante su getter.
+26. Se actualizó versión clase WUIIntensity a `0.8`.
+	- Se normalizó el código JS: `typeof` con paréntesis.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+	- Se normalizó el código JS: las clases condicionales se asignan con `classList.toggle()`.
+	- Se normalizó el código JS: `#loadHtml()` lee `selector` mediante su getter.
+27. Se actualizó versión clase WUIButton a `0.17`.
+	- Se corrigió error: el padding horizontal era fijo (`5px`), porque el valor central de `clamp()` estaba en píxeles y quedaba bajo el mínimo. Ahora escala con el ancho de la pantalla (`2.5vw`) entre un mínimo de `7px` y `--wui-button-default-horizontalpadding`.
+	- Se agregaron variables CSS de tamaño de texto, que reemplazan los tamaños fijos: `--wui-button-mobile-default-textsize` y `--wui-button-mobile-submit-textsize`.
+	- Se agregó la variable CSS `--wui-button-default-shadow`, que reemplaza la variable local `--button-shadow`.
+	- Se renombró la propiedad `warning` a `danger`, y la clase CSS `warning` a `danger`. Se agregó un alias de compatibilidad con la versión `0.16` para la propiedad `warning` (también en el constructor); la clase CSS `warning` ya no se aplica.
+	- Se renombraron las variables CSS `--wui-button-warning-*` a `--wui-button-danger-*`, y su valor por defecto cambió de `#f44343` a `#ef4444`.
+	- Se agregó la variable CSS `--wui-button-default-borderradius` (`9999px`), que reemplaza la variable local `--button-radius` y dibuja la misma cápsula.
+	- Se agregó la propiedad `outlined` (`false` por defecto) y la clase CSS `outlined`: botón de contorno con fondo transparente, y borde, texto e ícono con el color de acento de la variante (`default`, `submit` o `danger`); seleccionado se rellena y deshabilitado conserva los colores de deshabilitado.
+	- Se agregó la propiedad `join` (`false` por defecto) y la clase CSS `join`, que reemplazan la clase `join-buttons` de WUIForm: une el botón a los botones `join` visibles contiguos del mismo contenedor. Se elimina la separación entre ellos, el radio y el borde de los lados compartidos, y un separador (`::after` de cada botón `join`, transparente en el último del grupo o si queda solo) divide cada par; en móvil el grupo no salta de línea y los botones se encogen para caber. Los botones `submit` y `danger` con estilo `outlined` toman en reposo el fondo del grupo. Puede cambiarse después de `init()`.
+	- Se agregaron las variables CSS `--wui-button-join-bordercolor-out`, `--wui-button-join-bordercolor-disabled`, `--wui-button-join-bordercolor-submit-out`, `--wui-button-join-bordercolor-danger-out`, `--wui-button-join-bordercolor-danger-over`, `--wui-button-join-bgcolor-out`, `--wui-button-join-bgcolor-over`, `--wui-button-join-bgcolor-selected`, `--wui-button-join-bgcolor-disabled`, `--wui-button-join-separatorcolor-out`, `--wui-button-join-separatorcolor-over`, `--wui-button-join-separatorcolor-selected`, `--wui-button-join-separatorcolor-disabled` y `--wui-button-join-separator-verticalmargin` (`5px`), para los botones unidos.
+	- Se renombraron las variables CSS `--wui-button-default-horizpadding`, `--wui-button-default-vertpadding`, `--wui-button-icon-float-padding` y `--wui-button-mobile-icon-float-padding` a `--wui-button-default-horizontalpadding`, `--wui-button-default-verticalpadding`, `--wui-button-icon-float-horizontalpadding` y `--wui-button-mobile-icon-float-horizontalpadding`. AgroMapp redefine los nombres anteriores en `settings/wui.css` y `styles/buttons.css` (y `--wui-menubar-mobile-bar-horizpadding`/`vertpadding`): debe actualizarlos al migrar a esta versión.
+	- Se normalizó el código JS: comparaciones estrictas (`value === null` en los setters de funciones).
+28. Se agregó clase WUICodebox versión `0.3`.
+	- Graduada desde `wuijs-lab-lib`.
+	- Se corrigió error: crear la instancia sin parámetros (`new WUICodebox()`) lanzaba una excepción.
+	- Se renombraron las variables CSS `--wui-codebox-token-*` a `--wui-codebox-code-*`.
+29. Se agregó clase WUIMarkdown versión `0.3`.
+	- Graduada desde `wuijs-lab-lib`.
+	- La variable CSS `--wui-markdown-iframe-textcolor` se aplica como color de texto del `body` de cada `<iframe>` del mismo origen dentro de `.wui-markdown`, al cargarse y al cambiar el esquema de color claro/oscuro. Los `<iframe>` de otro origen se omiten.
+
 ## [v0.16.1] - 2026-10-16
 
 Características:
@@ -16,6 +234,7 @@ Características:
 2. Se agregó clase WUIHttp versión `0.2`.
 	- Graduada desde `wuijs-lab-lib`.
 	- La propiedad `token` acepta `null` para eliminar el token.
+	- `getUrlContent()` y `response()` aceptan la opción `signal` (`AbortSignal`) para cancelar la petición. En `getUrlContent()` la promesa se rechaza con `"abort"`; en `response()`, con el `AbortError` de `fetch`.
 	- Se corrigió error: el valor predeterminado `null` de la propiedad `token` no se asignaba.
 	- Se corrigió error: el tipo de contenido de la respuesta `base64` no se deducía cuando la URL incluía parámetros o fragmento.
 	- Se corrigió error: `getUrlContent()` enviaba el cuerpo en las peticiones `GET` y `HEAD`.
@@ -832,6 +1051,7 @@ Características:
 10. Se actualizó versión clase WUIPaging a `0.4`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se agregó el método `destroy()`.
+	- Se corrigió error en el estilo personalizado de la barra de desplazamiento webkit (conflicto con `scrollbar-color` e incompatibilidad del pseudo-selector `:is()`).
 11. Se actualizó versión clase WUISlider a `0.5`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se agregó el método `destroy()`.
@@ -845,19 +1065,23 @@ Características:
 	- Se corrigió el método `destroy()`: el elemento raíz no se eliminaba del DOM.
 14. Se actualizó versión clase WUIList a `0.4`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
+	- Se corrigió error en el estilo personalizado de la barra de desplazamiento webkit (conflicto con `scrollbar-color` e incompatibilidad del pseudo-selector `:is()`).
 15. Se actualizó versión clase WUITable a `0.5`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se agregó la variable CSS `--wui-table-column-bordercolor-disabled`.
 	- Se agregó la variable CSS `--wui-table-row-bordercolor-disabled`.
+	- Se corrigió error en el estilo personalizado de la barra de desplazamiento webkit (conflicto con `scrollbar-color` e incompatibilidad del pseudo-selector `:is()`).
 16. Se actualizó versión clase WUIForm a `0.5`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se agregó el método `destroy()`.
 	- Se actualizó `#darkModeListener()` para almacenar referencias al observer y al handler del media query para una correcta limpieza.
+	- Se corrigió error en el estilo personalizado de la barra de desplazamiento webkit (conflicto con `scrollbar-color` e incompatibilidad del pseudo-selector `:is()`).
 17. Se actualizó versión clase WUISelectpicker a `0.5`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se actualizó `#darkModeListener()` para almacenar referencias al observer y al handler del media query para una correcta limpieza.
 	- Se actualizó el método `destroy()` para desconectar el observer de dark mode y el listener del media query.
 	- Se corrigió error en la carga del estilo de los bordes de las opciones (`--wui-selectpicker-box-option-bordercolor-out`).
+	- Se corrigió error en el estilo personalizado de la barra de desplazamiento webkit (conflicto con `scrollbar-color` e incompatibilidad del pseudo-selector `:is()`).
 18. Se actualizó versión clase WUIDatepicker a `0.5`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se actualizó `#darkModeListener()` para almacenar referencias al observer y al handler del media query para una correcta limpieza.
@@ -866,10 +1090,12 @@ Características:
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se actualizó `#darkModeListener()` para almacenar referencias al observer y al handler del media query para una correcta limpieza.
 	- Se actualizó el método `destroy()` para desconectar el observer de dark mode y el listener del media query.
+	- Se corrigió error en el estilo personalizado de la barra de desplazamiento webkit (conflicto con `scrollbar-color` e incompatibilidad del pseudo-selector `:is()`).
 20. Se actualizó versión clase WUIColorpicker a `0.5`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 	- Se actualizó `#darkModeListener()` para almacenar referencias al observer y al handler del media query para una correcta limpieza.
 	- Se actualizó el método `destroy()` para desconectar el observer de dark mode y el listener del media query.
+	- Se corrigió error en el estilo personalizado de la barra de desplazamiento webkit (conflicto con `scrollbar-color` e incompatibilidad del pseudo-selector `:is()`).
 21. Se actualizó versión clase WUISwitch a `0.6`.
 	- Se agregó archivo `.root.css` con los valores por defecto de las variables CSS.
 22. Se actualizó versión clase WUIIntensity a `0.4`.
