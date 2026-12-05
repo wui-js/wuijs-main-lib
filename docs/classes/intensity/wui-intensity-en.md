@@ -4,7 +4,7 @@
 
 # WUIIntensity
 
-Version: `0.8`
+Version: `0.9`
 
 Component for the implementation of 4-level intensity selector type data inputs: none, low, half, and high based on HTML element `<input type="range">`.
 
@@ -12,9 +12,9 @@ Component for the implementation of 4-level intensity selector type data inputs:
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/intensity/wui-intensity-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.8.js) |
-| CSS  | [src/wui-js/main/intensity/wui-intensity-0.8.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.8.css) |
-| CSS  | [src/wui-js/main/intensity/wui-intensity-0.8.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.8.root.css) |
+| JS   | [src/wui-js/main/intensity/wui-intensity-0.9.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.9.js) |
+| CSS  | [src/wui-js/main/intensity/wui-intensity-0.9.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.9.css) |
+| CSS  | [src/wui-js/main/intensity/wui-intensity-0.9.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/intensity/wui-intensity-0.9.root.css) |
 
 ## Constructor
 
@@ -24,13 +24,13 @@ Component for the implementation of 4-level intensity selector type data inputs:
 
 ## Properties
 
-| Property | Type       | Default value      | Description |
-| -------- | ---------- | ------------------ | ----------- |
-| selector | `string`   | `".wui-intensity"` | (get/set)<br><br>CSS selector defining the `HTMLDivElement` HTML element wrapping the `range` type `HTMLInputElement` element that will be converted into the object. If more than one element matches the selector, only the first match will be included. |
-| name     | `string`   | `""`                | (get/set)<br><br>Defines the name of the `<input type="range">` data input. |
-| value    | `number`   | `0`                | (get/set)<br><br>Intensity value (0: none, 1: low, 2: half, 3: high). Also accepts strings `"none"`, `"low"`, `"half"`, `"high"`. |
-| enabled  | `boolean`  | `true`             | (get/set)<br><br>Defines if the selector is enabled. |
-| onChange | `function` | `null`             | (get/set)<br><br>Function run when the value changes. The function receives the integer value (0-3) and the associated string as parameters. |
+| Property | Type                 | Default value      | Description |
+| -------- | -------------------- | ------------------ | ----------- |
+| selector | `string`             | `".wui-intensity"` | (get/set)<br><br>CSS selector defining the `HTMLDivElement` HTML element wrapping the `range` type `HTMLInputElement` element that will be converted into the object. If more than one element matches the selector, only the first match will be included. |
+| name     | `string`             | `""`                | (get/set)<br><br>Defines the name of the `<input type="range">` data input. |
+| value    | `number` \| `string` | `0`                | (get/set)<br><br>Intensity value (0: none, 1: low, 2: half, 3: high). Also accepts strings `"none"`, `"low"`, `"half"`, `"high"`.<br><br>Before `init()`, the getter returns the property `number`; after `init()`, it returns a `string`. |
+| enabled  | `boolean`            | `true`             | (get/set)<br><br>Defines if the selector is enabled. |
+| onChange | `function`           | `null`             | (get/set)<br><br>Function run when the value changes. The function receives the integer value (0-3) and the associated string as parameters. |
 
 ## Methods
 
@@ -84,9 +84,9 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.css">
-<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.8.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.9.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.9.css">
+<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.9.js"></script>
 ```
 
 HTML code:

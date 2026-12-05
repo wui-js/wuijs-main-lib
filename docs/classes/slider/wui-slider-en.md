@@ -4,7 +4,7 @@
 
 # WUISlider
 
-Version: `0.11`
+Version: `0.12`
 
 Component for the implementation of slide presentations controlled by mouse/touch dragging and/or by event.
 
@@ -12,9 +12,9 @@ Component for the implementation of slide presentations controlled by mouse/touc
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/slider/wui-slider-0.11.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.11.js) |
-| CSS  | [src/wui-js/main/slider/wui-slider-0.11.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.11.css) |
-| CSS  | [src/wui-js/main/slider/wui-slider-0.11.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.11.root.css) |
+| JS   | [src/wui-js/main/slider/wui-slider-0.12.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.12.js) |
+| CSS  | [src/wui-js/main/slider/wui-slider-0.12.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.12.css) |
+| CSS  | [src/wui-js/main/slider/wui-slider-0.12.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/slider/wui-slider-0.12.root.css) |
 
 ## Constructor
 
@@ -111,9 +111,9 @@ nav {
 HTML Header:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.css">
-<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.11.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.12.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.12.css">
+<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.12.js"></script>
 ```
 
 HTML Code:

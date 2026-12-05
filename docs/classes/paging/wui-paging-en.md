@@ -4,7 +4,7 @@
 
 # WUIPaging
 
-Version: `0.13`
+Version: `0.14`
 
 Component for the implementation of paginated views with animated transitions.
 
@@ -12,9 +12,9 @@ Component for the implementation of paginated views with animated transitions.
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/paging/wui-paging-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.js) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.css) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.root.css) |
+| JS   | [src/wui-js/main/paging/wui-paging-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.14.js) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.14.css) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.14.root.css) |
 
 ## Constructor
 
@@ -28,6 +28,7 @@ Component for the implementation of paginated views with animated transitions.
 | ----------- | ---------- | ------------- | ----------- |
 | selector    | `string`   | `""`          | (get/set)<br><br>CSS selector that defines the HTML container element of the object. If more than one element matches the selector, only the first match will be included. The element is located when the object is constructed. |
 | index       | `number`   | `null`        | (get/set)<br><br>Index of the currently selected page. |
+| target      | `string`   | `null`        | (get)<br><br>Identifier of the currently selected page.|
 | dataTarget  | `string`   | `"target"`    | (get/set)<br><br>Name of the `data-*` attribute that contains the identifier of each page. |
 | onSelect    | `function` | `null`        | (get/set)<br><br>Function executed when page selection starts. Receives the following arguments:<br><br>**• inputIndex:** `number`, index of the page to be selected.<br>**• inputTarget:** `string`, identifier of the page to be selected.<br>**• outputIndex:** `number`, index of the currently selected page.<br>**• outputTarget:** `string`, identifier of the currently selected page. |
 | onChange    | `function` | `null`        | (get/set)<br><br>Function executed when the page change is completed, once the transition ends. Receives the following arguments:<br><br>**• index:** `number`, index of the newly selected page.<br>**• target:** `string`, identifier of the newly selected page. |
@@ -44,7 +45,9 @@ Component for the implementation of paginated views with animated transitions.
 | getPages   | `NodeList`     | `getPages()`<br><br>Returns a list with all page-type HTML elements (with class `.page`). |
 | getPage    | `HTMLElement`  | `getPage(target)`<br><br>Arguments:<br>**• target:** `string` or `number`, page identifier or index.<br><br>Returns the HTML element of a specific page. |
 | init       | `void`         | `init()`<br><br>Initializes the object, setting the initial page and configuring scroll events. |
-| select     | `void`         | `select(target[, onChange[, ]])`<br><br>Arguments:<br>**• target:** `string` or `number`, identifier or index of the page to select.<br>**• onChange:** `function` *optional*, function executed when the change is completed. The default value corresponds to the `onChange` property.<br>**• instant:** `boolean` *optional*, executes the page change instantly. The default value is `false`.<br><br>Selects and displays a page with transition animation. If a transition is in progress, it is completed immediately before starting the new one. With `instant` set to `true` the change is made without animation and `onChange` is executed immediately. |
+| addPage    | `number`       | `addPage(options)`<br><br>Arguments:<br>**• options:** `object`, page options: `target` (`string`, identifier), `content` (`string` *optional*, page HTML) and `scroll` (`boolean` *optional*, adds the `scroll` class).<br><br>Appends a page and returns its index. If a page with the same `target` already exists, it does nothing and returns `undefined`. |
+| removePage | `void`         | `removePage(target)`<br><br>Arguments:<br>**• target:** `string` or `number`, page identifier or index.<br><br>Removes the page. If it is the selected page, it first instantly selects the previous one, or the next one if it is the first. It adjusts the current index and the history; an identifier that matches no page has no effect. |
+| select     | `void`         | `select([target][, onChange[, instant]])`<br><br>Arguments:<br>**• target:** `string` or `number` *optional*, identifier or index of the page to select. The default value is `0`.<br>**• onChange:** `function` *optional*, function executed when the change is completed. The default value corresponds to the `onChange` property.<br>**• instant:** `boolean` *optional*, executes the page change instantly. The default value is `false`.<br><br>Selects and displays a page with transition animation. If a transition is in progress, it is completed immediately before starting the new one. With `instant` set to `true` the change is made without animation and `onChange` is executed immediately. |
 | setHistory | `void`         | `setHistory([history])`<br><br>Arguments:<br>**• history:** `array` *optional*, list of page identifiers or indexes that make up the history.<br><br>Manually sets the navigation history. |
 | back       | `void`         | `back([onBack])`<br><br>Arguments:<br>**• onBack:** `function` *optional*, function executed when going back is completed. The default value corresponds to the `onBack` property.<br><br>Goes back to the previous page in the history. When the transition ends, the `onChange` property function is executed, followed by `onBack`. |
 | reset      | `void`         | `reset()`<br><br>Resets the component, selecting the first page instantly. |
@@ -113,9 +116,9 @@ body {
 HTML header:
 
 ```html
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.root.css">
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.13.js"></script>
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.14.root.css">
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.14.js"></script>
 ```
 
 HTML code:

@@ -4,7 +4,7 @@
 
 # WUIFormat
 
-Version: `0.8`
+Version: `0.9`
 
 Utilities for management and validation `string`, `number` and `Date` data formats.
 
@@ -12,17 +12,17 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/format/wui-format-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/format/wui-format-0.8.js) |
+| JS   | [src/wui-js/main/format/wui-format-0.9.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/format/wui-format-0.9.js) |
 
 ## Static Methods
 
 | Method             | Return type  | Description |
 | ------------------ | ------------ | ----------- |
 | numberToString     | `string`     | `numberToString(number[, options])`<br><br>Arguments:<br>**• number:** `number`, number to format.<br>**• options:** `Object` *optional*, formatting options.<br><br>Formats a number to string. |
-| numberToSizeString | `string`     | `numberToSizeString(number)`<br><br>Arguments:<br>**• number:** `number`, number to format.<br><br>Formats a number to file size (B, KB, MB, TB). |
-| numberToModule11   | `string`     | `numberToModule11(number, codeTen)`<br><br>Arguments:<br>**• number:** `string`, number to validate (including check digit).<br>**• codeTen:** `string`, character to replace the check digit if it is 10.<br><br>Calculates the module 11 check digit. |
-| numberToModule23   | `string`     | `numberToModule23(number, map)`<br><br>Arguments:<br>**• number:** `string`, number to validate.<br>**• map:** `string`, mapping string.<br><br>Calculates the module 23 check digit. |
-| dateToString       | `string`     | `dateToString(date[, format[, options]])`<br><br>Arguments:<br>**• date:** `Date`, date to format.<br>**• format:** `string` *optional*, expected date format (default value `"yyyy-mm-dd"`).<br>**• options:** `Object` *optional*, options of formatting.<br><br>Formats a date to string using `Date.prototype.wuiDefaults`. |
+| numberToSizeString | `string`     | `numberToSizeString(number)`<br><br>Arguments:<br>**• number:** `number`, number to format.<br><br>Formats a number to file size (B, KB, MB, GB, TB). |
+| numberToModule11   | `string`     | `numberToModule11(number, codeTen)`<br><br>Arguments:<br>**• number:** `number`, number whose check digit is calculated.<br>**• codeTen:** `string`, character to replace the check digit if it is 10.<br><br>Calculates the module 11 check digit. |
+| numberToModule23   | `string`     | `numberToModule23(number, map)`<br><br>Arguments:<br>**• number:** `number`, number whose check digit is calculated.<br>**• map:** `string`, mapping string.<br><br>Calculates the module 23 check digit. |
+| dateToString       | `string`     | `dateToString(date[, format[, options]])`<br><br>Arguments:<br>**• date:** `Date`, date to format.<br>**• format:** `string` *optional*, date format (default value `"default"`, which resolves to `datetimeFormat`, by default `"yyyy-mm-dd hh:MM:ss"`).<br>**• options:** `Object` *optional*, options of formatting.<br><br>Formats a date to string using `Date.prototype.wuiDefaults`. |
 | validateDate       | `boolean`    | `validateDate(date[, format])`<br><br>Arguments:<br>**• date:** `string`, date to validate.<br>**• format:** `string` *optional*, expected date format (default value `"yyyy-mm-dd"`).<br><br>Validates a date in string format. |
 | validateEmail      | `boolean`    | `validateEmail(email)`<br><br>Arguments:<br>**• email:** `string`, email address.<br><br>Validates an email address. |
 | validateEmailList  | `boolean`    | `validateEmailList(list[, separator])`<br><br>Arguments:<br>**• list:** `string`, list of email addresses.<br>**• separator:** `string` *optional*, list separator character(s).<br><br>Validates a list of email addresses. |
@@ -54,7 +54,7 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 | --------------- | ------------ | ----------- |
 | wuiSetDefaults  | `number`     | `wuiSetDefaults(options)`<br><br>Arguments:<br>**• options:** `object` *optional*, date options, according to the definition of **Default values** `<Date.prototype.wuiDefaults>`.<br><br>Updates the default values. |
 | wuiToString     | `string`     | `wuiToString([options])`<br><br>Arguments:<br>**• options:** `Object` *optional*, formatting options.<br><br>Formats a number to string. |
-| wuiToSizeString | `string`     | `wuiToSizeString()`<br><br>Formats a number to file size (B, KB, MB, TB). |
+| wuiToSizeString | `string`     | `wuiToSizeString()`<br><br>Formats a number to file size (B, KB, MB, GB, TB). |
 | wuiToModule11   | `string`     | `wuiToModule11(codeTen)`<br><br>Arguments:<br>**• codeTen:** `string`, character to replace the check digit if it is 10.<br><br>Calculates the module 11 check digit. |
 | wuiToModule23   | `string`     | `wuiToModule23(map)`<br><br>Arguments:<br>**• map:** `string`, mapping string.<br><br>Calculates the module 23 check digit. |
 
@@ -115,7 +115,7 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 | DDDD | Day of the week in full name format. |
 | DDD  | Day of the week in 3 initials format. |
 | DD   | Day of the week in 2 initials format. |
-| D    | Day of the week in integer number format. |
+| D    | Day of the week in first initial of the name format. |
 | hh   | Hour in 2 digits format. |
 | h    | Hour in integer number format. |
 | MM   | Minute in 2 digits format. |
@@ -147,8 +147,8 @@ Utilities for management and validation `string`, `number` and `Date` data forma
 | `"numeric"`                  | `"yyyymmddhhMMss"` |
 | `"standard"`                 | `"yyyy-mm-dd hh:MM:ss"` |
 | `"longtime"`                 | `"yyyy-mm-dd[T]hh:MM:ss"` |
-| `"rfc3339\|atom"`            | `"yyyy-mm-dd[T]hh:MM:ss.SSS[Z]"` |
-| `"rfc1123\|rfc2616\|cookie"` | `"DDD, dd-mmm-yyyy hh:MM:ss GMT"` |
+| `"rfc3339\|atom"`            | Result of `toISOString()` (UTC, e.g. `"2026-12-04T10:00:00.000Z"`). Ignores `options` and `utc`. |
+| `"rfc1123\|rfc2616\|cookie"` | Result of `toUTCString()` (e.g. `"Fri, 04 Dec 2026 10:00:00 GMT"`). |
 | `"rfc3501"`                  | `"dd-mmm-yyyy hh:MM:ss tz"` |
 
 ### Methods
@@ -185,7 +185,7 @@ CSS Code:
 HTML head:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.8.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.9.js"></script>
 ```
 
 HTML code:

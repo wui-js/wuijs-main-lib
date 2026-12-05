@@ -1,0 +1,44 @@
+/*
+@file wui-tabs-0.9.root.css
+@class WUITabs
+@version 0.9
+@author Sergio E. Belmar V. (wuijs.project@gmail.com)
+@copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
+*/
+
+:root {
+	--wui-tabs-shadowcolor: #959da5;
+	--wui-tabs-borderradius: 10px;
+	--wui-tabs-borderwidth: 1px;
+	--wui-tabs-bordercolor: #f0f0f3;
+	--wui-tabs-bgcolor: #fdfdfe;
+	--wui-tabs-scroll-bgcolor-out: rgb(from #353a40 r g b / 40%);
+	--wui-tabs-scroll-bgcolor-over: rgb(from #353a40 r g b / 70%);
+	--wui-tabs-tab-height: 37px;
+	--wui-tabs-tab-margin: 5px;
+	--wui-tabs-tab-borderradius: 10px;
+	--wui-tabs-tab-bordercolor-out: #d5dce3;
+	--wui-tabs-tab-bordercolor-over: #1e90ff;
+	--wui-tabs-tab-bordercolor-selected: #f0f0f3;
+	--wui-tabs-tab-bordercolor-disabled: rgb(from #2d3a47 r g b / 20%);
+	--wui-tabs-tab-bgcolor-out: transparent;
+	--wui-tabs-tab-bgcolor-over: #f6f6f6;
+	--wui-tabs-tab-bgcolor-selected: #fdfdfe;
+	--wui-tabs-tab-bgcolor-disabled: transparent;
+	--wui-tabs-tab-iconcolor-out: #1e90ff;
+	--wui-tabs-tab-iconcolor-over: #1e90ff;
+	--wui-tabs-tab-iconcolor-selected: #1e90ff;
+	--wui-tabs-tab-iconcolor-disabled: rgb(from #2d3a47 r g b / 20%);
+	--wui-tabs-tab-textcolor-out: #2d3a47;
+	--wui-tabs-tab-textcolor-over: #1e90ff;
+	--wui-tabs-tab-textcolor-selected: #1e90ff;
+	--wui-tabs-tab-textcolor-disabled: rgb(from #2d3a47 r g b / 20%);
+	--wui-tabs-tab-textsize: 15px;
+	--wui-tabs-tab-strip-bgcolor: #f6f6f6;
+	--wui-tabs-tab-strip-horizontalmargin: 10px;
+	--wui-tabs-tab-strip-horizontalgap: 5px;
+	--wui-tabs-tab-strip-separatorcolor-out: rgb(from #1e90ff r g b / 20%);
+	--wui-tabs-tab-strip-separatorcolor-over: #1e90ff;
+	--wui-tabs-tab-strip-separatorcolor-disabled: rgb(from #2d3a47 r g b / 20%);
+	--wui-tabs-tab-strip-separator-verticalmargin: 5px;
+}

@@ -23,6 +23,7 @@
 	--wui-selectpicker-viewicon-icongap: 6px;
 	--wui-selectpicker-viewicon-iconcolor: #2d3a47;
 	--wui-selectpicker-viewinput-leftpadding: 10px;
+	--wui-selectpicker-viewinput-textalign: left;
 	--wui-selectpicker-viewinput-textsize: 14px;
 	--wui-selectpicker-viewinput-textcolor-out: #2d3a47;
 	--wui-selectpicker-viewinput-textcolor-over: #1f2937;
@@ -51,6 +52,7 @@
 	--wui-selectpicker-box-option-iconcolor-selected: #1e90ff;
 	--wui-selectpicker-box-option-iconcolor-disabled: rgb(from #d5dce3 r g b / 40%);
 	--wui-selectpicker-box-option-checkicon-src: none;
+	--wui-selectpicker-box-option-textalign: left;
 	--wui-selectpicker-box-option-textsize: 14px;
 	--wui-selectpicker-box-option-textcolor-empty: rgb(from #2d3a47 r g b / 60%);
 	--wui-selectpicker-box-option-textcolor-out: #2d3a47;

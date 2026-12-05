@@ -4,7 +4,7 @@
 
 # WUIColorpicker
 
-Versión: `0.15`
+Versión: `0.16`
 
 Componente para la implementación de entradas de datos de tipo selector de color basada en el elemento HTML `<input type="color">`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de entradas de datos de tipo selector de colo
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.js) |
-| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.css) |
-| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css) |
+| JS   | [src/wui-js/main/colorpicker/wui-colorpicker-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.16.js) |
+| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.16.css) |
+| CSS  | [src/wui-js/main/colorpicker/wui-colorpicker-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/colorpicker/wui-colorpicker-0.16.root.css) |
 
 ## Constructor
 
@@ -29,11 +29,11 @@ Componente para la implementación de entradas de datos de tipo selector de colo
 | selector      | `string`   | `".wui-colorpicker"` | (get/set)<br><br>Selector CSS que define el elemento HTML contenedor del objeto. En caso de existir más de un elemento coincidente con el selector se incluirá únicamente la primera coincidencia. |
 | lang          | `string`   | `"en"`               | (get/set)<br><br>Idioma del componente.<br><br>Valores:<br>• `"de"`, Alemán.<br>• `"en"`, Inglés.<br>• `"es"`, Español. |
 | name          | `string`   | `""`                 | (get/set)<br><br>Define el nombre de la entrada de datos `<input type="color">`. |
-| value         | `string`   | `""`                 | (get/set)<br><br>Color seleccionado en formato hexadecimal o nombre de color CSS. Retorna el valor en hexadecimal. |
+| value         | `string`   | `""`                 | (get/set)<br><br>Color seleccionado en formato hexadecimal o nombre de color CSS. Retorna el valor en hexadecimal, o `""` cuando el valor es `emptyValue`. |
 | emptyValue    | `string`   | `"#000001"`          | (get/set)<br><br>Valor hexadecimal que representa un color vacío o no seleccionado. |
 | texts         | `object`   | `{}`                 | (get/set)<br><br>Textos personalizados para los botones y mensajes del componente. |
 | openDirection | `string`   | `"auto"`             | (get/set)<br><br>Dirección de apertura del selector de color.<br><br>Valores:<br>• `"up"`, hacia arriba.<br>• `"down"`, hacia abajo.<br>• `"auto"`, hacia abajo si cabe completo; si no, hacia el lado con más espacio. Se evalúa al abrir, considerando los contenedores con desplazamiento. En móvil se abre como modal. |
-| boxAlign      | `string`   | `"left"`             | (get/set)<br><br>Alineación horizontal del calendario respecto a la entrada de datos.<br><br>Valores:<br>• `"left"`, izquierda.<br>• `"center"`, centro.<br>• `"right"`, derecha. |
+| boxAlign      | `string`   | `"left"`             | (get/set)<br><br>Alineación horizontal del selector de color respecto a la entrada de datos.<br><br>Valores:<br>• `"left"`, izquierda.<br>• `"center"`, centro.<br>• `"right"`, derecha. |
 | hidden        | `boolean`  | `false`              | (get/set)<br><br>Define si el componente está en modo oculto. Cuando el componente está en modo oculto no se despliega la previsualización del valor y sólo se puede acceder al selector de color vía el método `open()`. |
 | enabled       | `boolean`  | `true`               | (get/set)<br><br>Define si la entrada de datos está habilitada. |
 | onOpen        | `function` | `null`               | (get/set)<br><br>Función que se ejecuta cuando se abre el selector de color. La función recibe por parámetro el valor actual seleccionado. |
@@ -123,7 +123,6 @@ Código CSS:
 	--wui-colorpicker-viewbutton-size: 30px;
 	--wui-colorpicker-viewbutton-bordercolor-out: rgb(from #1e90ff r g b / 20%);
 	--wui-colorpicker-viewbutton-bordercolor-over: #1e90ff;
-	--wui-colorpicker-viewbutton-bordercolor-invalid: #ef4444;
 	--wui-colorpicker-viewbutton-bordercolor-disabled: #d5dce3;
 	--wui-colorpicker-viewbutton-bgcolor-out: transparent;
 	--wui-colorpicker-viewbutton-bgcolor-over: transparent;
@@ -187,9 +186,9 @@ nav {
 Código HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.js"></script>
 ```
 
 Código HTML:

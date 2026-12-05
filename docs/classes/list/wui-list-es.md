@@ -4,7 +4,7 @@
 
 # WUIList
 
-Versión: `0.13`
+Versión: `0.14`
 
 Componente para la implementación de listas de datos y botoneras para cada fila de manera opcional.
 
@@ -12,9 +12,9 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/list/wui-list-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.js) |
-| CSS  | [src/wui-js/main/list/wui-list-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.css) |
-| CSS  | [src/wui-js/main/list/wui-list-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.root.css) |
+| JS   | [src/wui-js/main/list/wui-list-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.14.js) |
+| CSS  | [src/wui-js/main/list/wui-list-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.14.css) |
+| CSS  | [src/wui-js/main/list/wui-list-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.14.root.css) |
 
 ## Constructor
 
@@ -56,6 +56,7 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 | buttons      | `array`   | `[]`                 | Arreglo de opciones de botón para la fila, en el mismo orden que la propiedad `buttons`. Cada elemento acepta las opciones `iconClass` (`string`), `bgcolor` (`string`), `danger` (`boolean`) y `enabled` (`boolean`), las que tienen prioridad sobre las mismas opciones definidas en **Opciones de Botón de Fila**. |
 | over         | `boolean` | `true`               | Define si la fila muestra el estado hover/focus (`--wui-list-row-bgcolor-over`, `--wui-list-row-textcolor-over`) y el cursor de puntero. En `false` agrega la clase `non-over` a la fila. |
 | enabled      | `boolean` | `true`               | Define si la fila está habilitada. |
+| hidden       | `boolean` | `false`              | Define si la fila está oculta. Una fila oculta no se muestra y los bordes redondeados pasan a la primera y la última fila visibles. |
 
 ## Opciones de Botón de Fila
 
@@ -84,6 +85,7 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 | addButton    | `void`        | `addButton(options)`<br><br>Agrega la configuración de un nuevo botón de fila a la lista de botones de fila del objeto, según la definición de **Opciones de Botón de Fila**. |
 | print        | `void`        | `print([page])`<br><br>Parámetros:<br>**• page:** `number`, número de página. El valor predeterminado corresponde a la propiedad `page`. Si se pasa como parámetro un valor distinto al de la propiedad `page` y si es válido, la propiedad tomará dicho valor.<br><br>Imprime la vista de una lista, esta vista puede ser una página o la lista completa según la propiedad `paging` y el parámetro `page`. |
 | enableRow    | `void`        | `enableRow(index[, enabled])`<br><br>Parámetros:<br>**• index:** `number`, número de fila.<br>**• enabled:** `boolean`, estado de habilitación de la fila. El valor predeterminado `true`.<br><br>Habilita o deshabilita una fila. |
+| hiddenRow    | `void`        | `hiddenRow(index[, hidden])`<br><br>Parámetros:<br>**• index:** `number`, número de fila.<br>**• hidden:** `boolean`, estado de ocultación de la fila. El valor predeterminado `true`.<br><br>Oculta o muestra una fila y su fila interna. La paginación sigue contando las filas ocultas. |
 | openInnerRow | `void`        | `openInnerRow(index[, open])`<br><br>Parámetros:<br>**• index:** `number`, número de fila.<br>**• open:** `boolean`, estado de apertura del contenido opcional de la fila interna. El valor predeterminado `true`.<br><br>Abre o cierra el contenido opcional de la fila interna. |
 | firstPage    | `void`        | `firstPage()`<br><br>Despliega la vista de la primera página. |
 | lastPage     | `void`        | `lastPage()`<br><br>Despliega la vista de la última página. |
@@ -105,7 +107,11 @@ Componente para la implementación de listas de datos y botoneras para cada fila
 | `--wui-list-scroll-bgcolor-over`     | Color de fondo de la barra de desplazamiento en estado hover/activo. |
 | `--wui-list-textsize`                | Tamaño del texto de la lista. |
 | `--wui-list-row-height`              | Altura de las filas de la lista. |
+| `--wui-list-row-leftpadding`         | Padding izquierdo de la fila, antes de la primera columna. |
+| `--wui-list-row-rightpadding`        | Padding derecho de la fila, después de la última columna. |
 | `--wui-list-row-borderwidth`         | Ancho del borde de las filas. |
+| `--wui-list-row-borderleftinset`     | Sangría izquierda del borde inferior de las filas, medida desde el borde de la lista. |
+| `--wui-list-row-borderrightinset`    | Sangría derecha del borde inferior de las filas, medida desde el borde de la lista. |
 | `--wui-list-row-bordercolor-out`     | Color del borde de las filas en estado normal. |
 | `--wui-list-row-bordercolor-over`    | Color del borde de las filas en estado hover/focus. |
 | `--wui-list-row-bgcolor-out`         | Color de fondo de las filas en estado normal. |
@@ -192,11 +198,11 @@ footer {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.13.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.14.js"></script>
 ```
 
 Código HTML:

@@ -4,7 +4,7 @@
 
 # WUIPaging
 
-Versión: `0.13`
+Versión: `0.14`
 
 Componente para la implementación de vistas accesibles paginadamente con transiciones animadas.
 
@@ -12,9 +12,9 @@ Componente para la implementación de vistas accesibles paginadamente con transi
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/paging/wui-paging-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.js) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.css) |
-| CSS  | [src/wui-js/main/paging/wui-paging-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.13.root.css) |
+| JS   | [src/wui-js/main/paging/wui-paging-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.14.js) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.14.css) |
+| CSS  | [src/wui-js/main/paging/wui-paging-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/paging/wui-paging-0.14.root.css) |
 
 ## Constructor
 
@@ -28,6 +28,7 @@ Componente para la implementación de vistas accesibles paginadamente con transi
 | ----------- | ---------- | -------------------- | ----------- |
 | selector    | `string`   | `""`                 | (get/set)<br><br>Selector CSS que define el elemento HTML contenedor del objeto. En caso de existir más de un elemento coincidente con el selector se incluirá únicamente la primera coincidencia. El elemento se localiza al construir el objeto. |
 | index       | `number`   | `null`               | (get/set)<br><br>Índice de la página actualmente seleccionada. |
+| target      | `string`   | `null`               | (get)<br><br>Identificador de la página actualmente seleccionada.|
 | dataTarget  | `string`   | `"target"`           | (get/set)<br><br>Nombre del atributo `data-*` que contiene el identificador de cada página. |
 | onSelect    | `function` | `null`               | (get/set)<br><br>Función que se ejecuta cuando se inicia la selección de una página. Recibe los parámetros:<br><br>**• inputIndex:** `number`, índice de la página que se va a seleccionar.<br>**• inputTarget:** `string`, identificador de la página que se va a seleccionar.<br>**• outputIndex:** `number`, índice de la página actualmente seleccionada.<br>**• outputTarget:** `string`, identificador de la página actualmente seleccionada. |
 | onChange    | `function` | `null`               | (get/set)<br><br>Función que se ejecuta cuando se completa el cambio de página, al finalizar la transición. Recibe los parámetros:<br><br>**• index:** `number`, índice de la nueva página seleccionada.<br>**• target:** `string`, identificador de la nueva página seleccionada. |
@@ -44,6 +45,8 @@ Componente para la implementación de vistas accesibles paginadamente con transi
 | getPages   | `NodeList`     | `getPages()`<br><br>Retorna una lista con todos los elementos HTML de tipo página (con clase `.page`). |
 | getPage    | `HTMLElement`  | `getPage(target)`<br><br>Parámetros:<br>**• target:** `string` o `number`, identificador o índice de la página.<br><br>Retorna el elemento HTML de una página específica. |
 | init       | `void`         | `init()`<br><br>Inicializa el objeto, estableciendo la página inicial y configurando los eventos de scroll. |
+| addPage    | `number`       | `addPage(options)`<br><br>Parámetros:<br>**• options:** `object`, opciones de la página: `target` (`string`, identificador), `content` (`string` *opcional*, HTML de la página) y `scroll` (`boolean` *opcional*, agrega la clase `scroll`).<br><br>Agrega una página al final y retorna su índice. Si ya existe una página con el mismo `target`, no hace nada y retorna `undefined`. |
+| removePage | `void`         | `removePage(target)`<br><br>Parámetros:<br>**• target:** `string` o `number`, identificador o índice de la página.<br><br>Retira la página. Si es la página seleccionada, antes selecciona de forma instantánea la anterior, o la siguiente si es la primera. Ajusta el índice actual y el historial; un identificador que no corresponde a ninguna página no tiene efecto. |
 | select     | `void`         | `select([target][, onChange[, instant]])`<br><br>Parámetros:<br>**• target:** `string` o `number` *opcional*, identificador o índice de la página a seleccionar. El valor por defecto es `0`.<br>**• onChange:** `function` *opcional*, función que se ejecuta al completar el cambio. El valor predeterminado corresponde al de la propiedad `onChange`.<br>**• instant:** `boolean` *opcional*, ejecuta el cambio de página de manera instantanea. El valor predeterminado es `false`.<br><br>Selecciona y muestra una página con animación de transición. Si hay una transición en curso, esta se completa de inmediato antes de iniciar la nueva. Con `instant` en `true` el cambio se realiza sin animación y `onChange` se ejecuta de forma inmediata. |
 | setHistory | `void`         | `setHistory([history])`<br><br>Parámetros:<br>**• history:** `array` *opcional*, lista de identificadores o índices de páginas que conforman el historial.<br><br>Establece manualmente el historial de navegación. |
 | back       | `void`         | `back([onBack])`<br><br>Parámetros:<br>**• onBack:** `function` *opcional*, función que se ejecuta al completar el retroceso. El valor predeterminado corresponde al de la propiedad `onBack`.<br><br>Retrocede a la página anterior del historial. Al finalizar la transición se ejecuta la función de la propiedad `onChange` y luego `onBack`. |
@@ -113,9 +116,9 @@ body {
 Cabecera HTML:
 
 ```html
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.root.css">
-<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.13.js"></script>
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.14.root.css">
+<link rel="stylesheet" type="text/css" href="/libraries/wui-js/main/paging/wui-paging-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.14.js"></script>
 ```
 
 Código HTML:

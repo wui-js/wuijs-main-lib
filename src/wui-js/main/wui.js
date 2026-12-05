@@ -1,7 +1,7 @@
 /*
  * @file wui.js
  * @class WUI
- * @version 0.17.0
+ * @version 0.18.0
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
@@ -15,7 +15,7 @@
 		const getParams = get.split("&");
 		const jsParams = {};
 		const cacheBuster = Date.now();
-		const version = "0.17.0";
+		const version = "0.18.0";
 		const libraries = {};
 		const createResource = (tag, attributes) => {
 			return new Promise((resolve, reject) => {
@@ -303,6 +303,26 @@
 			"button": { v: "0.17" },
 			"codebox": { v: "0.3", sheets: ["styles"] },
 			"markdown": { v: "0.3", sheets: ["texts"] }
+		});
+		libraries["0.18.0"] = Object.assign({}, libraries["0.17.0"], {
+			"body": { v: "0.12", css: false },
+			"scrolly": { v: "0.10" },
+			"icon": { v: "0.16" },
+			"modal": { v: "0.15" },
+			"slider": { v: "0.12" },
+			"paging": { v: "0.14" },
+			"tabs": { v: "0.9" },
+			"menubar": { v: "0.12" },
+			"list": { v: "0.14" },
+			"table": { v: "0.15" },
+			"form": { v: "0.17" },
+			"format": { v: "0.9", css: false },
+			"datepicker": { v: "0.16" },
+			"colorpicker": { v: "0.16" },
+			"avatarpicker": { v: "0.4" },
+			"intensity": { v: "0.9" },
+			"button": { v: "0.18" },
+			"buttonbar": { v: "0.1" }
 		});
 		const tasks = [];
 		let ver = version;

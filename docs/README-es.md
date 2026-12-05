@@ -14,9 +14,9 @@
 |                       | |
 | --------------------- | --- |
 | **Nombre librería**   | `wuijs-main-lib` |
-| **Versión librería**  | `0.17.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/CHANGELOG-es.md)) |
+| **Versión librería**  | `0.18.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/CHANGELOG-es.md)) |
 | **Paquete npm**       | `@wui-js/main` ([npm](https://www.npmjs.com/package/@wui-js/main)) |
-| **Versión documento** | `0.17.0.20261107.0` |
+| **Versión documento** | `0.18.0.20261121.0` |
 | **Licencia**          | `Licencia Apache 2.0` |
 | **Autor**             | `Sergio E. Belmar V. <wuijs.project@gmail.com>` |
 | **Repositorio**       | [https://github.com/wui-js/wuijs-main-lib](https://github.com/wui-js/wuijs-main-lib) |
@@ -45,8 +45,8 @@
 	*   [WUILoader](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/loader/wui-loader-es.md)
 	*   [WUITooltip](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tooltip/wui-tooltip-es.md)
 	*   [WUIModal](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/modal/wui-modal-es.md)
-	*   [WUIPaging](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/paging/wui-paging-es.md)
 	*   [WUISlider](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/slider/wui-slider-es.md)
+	*   [WUIPaging](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/paging/wui-paging-es.md)
 	*   [WUITabs](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tabs/wui-tabs-es.md)
 	*   [WUIMenubar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/menubar/wui-menubar-es.md)
 	*   [WUITree](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tree/wui-tree-es.md)
@@ -62,6 +62,7 @@
 	*   [WUISwitch](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/switch/wui-switch-es.md)
 	*   [WUIIntensity](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/intensity/wui-intensity-es.md)
 	*   [WUIButton](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/button/wui-button-es.md)
+	*   [WUIButtonbar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/buttonbar/wui-buttonbar-es.md)
 	*   [WUICodebox](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/codebox/wui-codebox-es.md)
 	*   [WUIMarkdown](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/markdown/wui-markdown-es.md)
 *	[Buenas Prácticas de Codificación](#goodpractices)
@@ -71,7 +72,7 @@
 
 ## Descripción General
 
-WUI/JS Main Lib, acrónimo del inglés *Web User Interface JavaScript library*, es una librería vainilla JavaScript/CSS de código abierto orientada a la implementación rápida de interfaces de usuario Web compuesta por 30 clases, las que pueden ser utilizadas de manera independiente o conjunta.
+WUI/JS Main Lib, acrónimo del inglés *Web User Interface JavaScript library*, es una librería vainilla JavaScript/CSS de código abierto orientada a la implementación rápida de interfaces de usuario Web compuesta por 31 clases, las que pueden ser utilizadas de manera independiente o conjunta.
 
 <a name="project"></a>
 
@@ -101,35 +102,36 @@ WUI/JS Main Lib es parte del proyecto WUI/JS, que consta actualmente de 8 reposi
 ### Tabla de Clases
 
 | Nombre Clase                                                                                                           | Version | Descripción |
-| ---------------------------------------------------------------------------------------------------------------------- | :------:| ----------- |
+| ---------------------------------------------------------------------------------------------------------------------- | :-----: | ----------- |
 | [WUIHttp](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/http/wui-http-es.md)                         | `0.2`   | Utilidades para la realización de peticiones HTTP mediante `XMLHttpRequest` y `fetch()`, con autenticación por token, cancelación, progreso de descarga y conversión del contenido de la respuesta. |
 | [WUICookie](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/cookie/wui-cookie-es.md)                   | `0.6`   | Utilidades para el manejo de cookies. |
 | [WUIHead](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/head/wui-head-es.md)                         | `0.6`   | Utilidades para el manejo de la cabecera HTML. |
-| [WUIBody](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/body/wui-body-es.md)                         | `0.11`  | Utilidades para el manejo del cuerpo HTML. Permite la importación de contenido CSS/JS/HTML y facilita la implementación en entornos nativos móviles. |
+| [WUIBody](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/body/wui-body-es.md)                         | `0.12`  | Utilidades para el manejo del cuerpo HTML. Permite la importación de contenido CSS/JS/HTML y facilita la implementación en entornos nativos móviles. |
 | [WUILanguage](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/language/wui-language-es.md)             | `0.10`  | Utilidades para el manejo de interfaces con distintos lenguajes. Permite cargar archivos de idioma en formato JS o JSON y actualizar dinámicamente el contenido de los elementos HTML según el idioma. |
-| [WUIScrolly](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/scrolly/wui-scrolly-es.md)                | `0.9`   | Utilidades para el manejo de animación de elementos HTML mediante el evento "onscroll" del cuerpo de la página HTML. |
-| [WUIIcon](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/icon/wui-icon-es.md)                         | `0.15`  | Conjunto de íconos prediseñados y carga mediante CSS, para uso en interfaces. |
+| [WUIScrolly](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/scrolly/wui-scrolly-es.md)                | `0.10`  | Utilidades para el manejo de animación de elementos HTML mediante el evento "onscroll" del cuerpo de la página HTML. |
+| [WUIIcon](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/icon/wui-icon-es.md)                         | `0.16`  | Conjunto de íconos prediseñados y carga mediante CSS, para uso en interfaces. |
 | [WUIFade](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/fade/wui-fade-es.md)                         | `0.8`   | Utilidades para control de salida y entrada con opacidad (fade-out y fade-in respectivamente) de elementos HTML. |
 | [WUILoader](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/loader/wui-loader-es.md)                   | `0.7`   | Componente para la implementación de animaciones de carga. |
 | [WUITooltip](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tooltip/wui-tooltip-es.md)                | `0.7`   | Componente para la implementación de textos emergentes. |
-| [WUIModal](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/modal/wui-modal-es.md)                      | `0.14`  | Componente para la implementación de cuadros de diálogo (tipo `message`) y ventanas emergentes (tipo `page`). |
-| [WUIPaging](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/paging/wui-paging-es.md)                   | `0.13`  | Componente para la implementación de vistas accesibles paginadamente con transiciones animadas. |
-| [WUISlider](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/slider/wui-slider-es.md)                   | `0.11`  | Componente para la implementación de presentaciones de diapositivas controladas por arrastre de ratón/táctil y/o por evento. |
-| [WUITabs](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tabs/wui-tabs-es.md)                         | `0.8`   | Componente para la implementación de vistas accesibles mediante selección por pestaña. |
-| [WUIMenubar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/menubar/wui-menubar-es.md)                | `0.11`  | Componente para la implementación de barras de menú. |
+| [WUIModal](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/modal/wui-modal-es.md)                      | `0.15`  | Componente para la implementación de cuadros de diálogo (tipo `message`) y ventanas emergentes (tipo `page`). |
+| [WUISlider](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/slider/wui-slider-es.md)                   | `0.12`  | Componente para la implementación de presentaciones de diapositivas controladas por arrastre de ratón/táctil y/o por evento. |
+| [WUIPaging](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/paging/wui-paging-es.md)                   | `0.14`  | Componente para la implementación de vistas accesibles paginadamente con transiciones animadas. |
+| [WUITabs](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tabs/wui-tabs-es.md)                         | `0.9`   | Componente para la implementación de vistas accesibles mediante selección por pestaña. |
+| [WUIMenubar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/menubar/wui-menubar-es.md)                | `0.12`  | Componente para la implementación de barras de menú. |
 | [WUITree](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tree/wui-tree-es.md)                         | `0.3`   | Componente para la implementación de árboles de nodos colapsables. |
-| [WUIList](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/list/wui-list-es.md)                         | `0.13`  | Componente para la implementación de listas de datos y botoneras para cada fila de manera opcional. |
-| [WUITable](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/table/wui-table-es.md)                      | `0.14`  | Componente para la implementación de tablas de datos. A diferencia del componente `WUIList`, el componente `WUITable` incluye una cabecera de columnas. |
-| [WUIForm](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/form/wui-form-es.md)                         | `0.16`  | Componente para la implementación de formularios de datos. Este componente permite la implementación de elementos HTML de entrada de datos tales como `<input>`, `<select>` y `<textarea>` y objetos de la librería WUI como `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity` y `WUIButton`. |
-| [WUIFormat](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/format/wui-format-es.md)                   | `0.8`   | Utilidades para manejo y validación de formatos de datos de tipo `string`, `number` y `Date`. |
+| [WUIList](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/list/wui-list-es.md)                         | `0.14`  | Componente para la implementación de listas de datos y botoneras para cada fila de manera opcional. |
+| [WUITable](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/table/wui-table-es.md)                      | `0.15`  | Componente para la implementación de tablas de datos. A diferencia del componente `WUIList`, el componente `WUITable` incluye una cabecera de columnas. |
+| [WUIForm](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/form/wui-form-es.md)                         | `0.17`  | Componente para la implementación de formularios de datos. Este componente permite la implementación de elementos HTML de entrada de datos tales como `<input>`, `<select>` y `<textarea>` y objetos de la librería WUI como `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity` y `WUIButton`. |
+| [WUIFormat](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/format/wui-format-es.md)                   | `0.9`   | Utilidades para manejo y validación de formatos de datos de tipo `string`, `number` y `Date`. |
 | [WUISelectpicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/selectpicker/wui-selectpicker-es.md) | `0.16`  | Componente para la implementación de entradas de datos de tipo lista de selección múltiple o excluyente basada en el elemento HTML `<select>`. |
-| [WUIDatepicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/datepicker/wui-datepicker-es.md)       | `0.15`  | Componente para la implementación de entradas de datos de tipo fecha basada en el elemento HTML `<input type="date">`. |
+| [WUIDatepicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/datepicker/wui-datepicker-es.md)       | `0.16`  | Componente para la implementación de entradas de datos de tipo fecha basada en el elemento HTML `<input type="date">`. |
 | [WUITimepicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/timepicker/wui-timepicker-es.md)       | `0.14`  | Componente para la implementación de entradas de datos de tipo hora basada en el elemento HTML `<input type="time">`. |
-| [WUIColorpicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/colorpicker/wui-colorpicker-es.md)    | `0.15`  | Componente para la implementación de entradas de datos de tipo selector de color basada en el elemento HTML `<input type="color">`. |
-| [WUIAvatarpicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/avatarpicker/wui-avatarpicker-es.md) | `0.3`   | Componente para la implementación de entradas de datos de tipo imagen de avatar, con carga de archivo, encuadre por arrastre y escalado, basada en los elementos HTML `<input type="file">` y `<input type="range">`. |
+| [WUIColorpicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/colorpicker/wui-colorpicker-es.md)    | `0.16`  | Componente para la implementación de entradas de datos de tipo selector de color basada en el elemento HTML `<input type="color">`. |
+| [WUIAvatarpicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/avatarpicker/wui-avatarpicker-es.md) | `0.4`   | Componente para la implementación de entradas de datos de tipo imagen de avatar, con carga de archivo, encuadre por arrastre y escalado, basada en los elementos HTML `<input type="file">` y `<input type="range">`. |
 | [WUISwitch](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/switch/wui-switch-es.md)                   | `0.11`  | Componente para la implementación de entradas de datos de tipo casilla de verificación basada en el elemento HTML `<input type="checkbox">`. |
-| [WUIIntensity](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/intensity/wui-intensity-es.md)          | `0.8`   | Componente para la implementación de entradas de datos de tipo selector de intensidad de 4 niveles: nada, bajo, medio y alto basada en el elemento HTML `<input type="range">`. |
-| [WUIButton](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/button/wui-button-es.md)                   | `0.17`  | Componente para la implementación de botones basada en el elemento HTML `<button>`. |
+| [WUIIntensity](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/intensity/wui-intensity-es.md)          | `0.9`   | Componente para la implementación de entradas de datos de tipo selector de intensidad de 4 niveles: nada, bajo, medio y alto basada en el elemento HTML `<input type="range">`. |
+| [WUIButton](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/button/wui-button-es.md)                   | `0.18`  | Componente para la implementación de botones basada en el elemento HTML `<button>`. |
+| [WUIButtonbar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/buttonbar/wui-buttonbar-es.md)          | `0.1`   | Componente para la implementación de barras de botones unidos o separados, con selección simple o múltiple, basada en el elemento HTML `<button>`. |
 | [WUICodebox](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/codebox/wui-codebox-es.md)                | `0.3`   | Componente para la implementación de bloques de código con resaltado de sintaxis y botón de copiado. |
 | [WUIMarkdown](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/markdown/wui-markdown-es.md)             | `0.3`   | Utilidades para la conversión de Markdown a HTML, con índice de títulos compatible con WUITree. |
 
@@ -178,7 +180,7 @@ Para instalar la librería WUI/JS desde GitHub, se debe clonar el repositorio of
 Suponiendo que el proyecto donde se implementará tenga un directorio de código fuente `./src` y, dentro de este, un directorio de librerías `./src/libraries`, debe escribir lo siguiente en la terminal:
 
 ```bash
-git clone --branch v0.17.0 https://git@github.com/wui-js/wuijs-main-lib.git
+git clone --branch v0.18.0 https://git@github.com/wui-js/wuijs-main-lib.git
 cp -r ./wuijs-main-lib/src/wui-js/ ../src/libraries/
 ```
 
@@ -228,48 +230,50 @@ Código HTML:
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 		<meta name="application-name" content="">
 		<meta name="theme-color" content="">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/loader/wui-loader-0.7.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/loader/wui-loader-0.7.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/paging/wui-paging-0.13.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/paging/wui-paging-0.13.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.11.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.8.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.11.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.15.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.15.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.12.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/slider/wui-slider-0.12.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/paging/wui-paging-0.14.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/paging/wui-paging-0.14.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.9.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tabs/wui-tabs-0.9.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/menubar/wui-menubar-0.12.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tree/wui-tree-0.3.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tree/wui-tree-0.3.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/timepicker/wui-timepicker-0.14.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/timepicker/wui-timepicker-0.14.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.4.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.4.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/switch/wui-switch-0.11.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/switch/wui-switch-0.11.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.8.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.9.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/intensity/wui-intensity-0.9.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.18.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.18.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/buttonbar/wui-buttonbar-0.1.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/buttonbar/wui-buttonbar-0.1.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/codebox/wui-codebox-0.3.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/codebox/wui-codebox-0.3.styles.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/codebox/wui-codebox-0.3.css">
@@ -279,31 +283,32 @@ Código HTML:
 		<script type="text/javascript" src="/libraries/wui-js/main/http/wui-http-0.2.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/cookie/wui-cookie-0.6.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/head/wui-head-0.6.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/body/wui-body-0.11.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/body/wui-body-0.12.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/language/wui-language-0.10.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.15.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.16.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/fade/wui-fade-0.8.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/loader/wui-loader-0.7.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.14.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.13.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.11.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.8.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.11.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.15.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/slider/wui-slider-0.12.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/paging/wui-paging-0.14.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/tabs/wui-tabs-0.9.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.12.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/tree/wui-tree-0.3.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.13.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.14.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.16.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.8.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.14.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.15.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.17.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.9.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/timepicker/wui-timepicker-0.14.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.15.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.3.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/colorpicker/wui-colorpicker-0.16.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/avatarpicker/wui-avatarpicker-0.4.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/switch/wui-switch-0.11.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.8.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.17.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/intensity/wui-intensity-0.9.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.18.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/buttonbar/wui-buttonbar-0.1.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/codebox/wui-codebox-0.3.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/markdown/wui-markdown-0.3.js"></script>
 	</head>
@@ -316,7 +321,7 @@ Código HTML:
 > Esta implementación supone la instalación vía GitHub.
 > Si se instaló vía NPM el llamado a los recursos es mediante la ruta `/node_modules/wui/`.
 > ```html
-> <script src="node_modules/@wui-js/main/button/wui-button-0.17.js"></script>
+> <script src="node_modules/@wui-js/main/button/wui-button-0.18.js"></script>
 > ```
 
 > [!TIP]
@@ -340,7 +345,7 @@ Este cargador permite integrar todas las librerías WUI en una página web, ya s
 		<meta name="application-name" content="">
 		<meta name="theme-color" content="">
 		<link type="text/css" rel="stylesheet" href="./settings/wui.root.css">
-		<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.17.0"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.0"></script>
 	</head>
 	<body>
 	</body>
@@ -363,7 +368,7 @@ Opcionalmente se pueden incluir las librerías de manera individual, para ello s
 Los nombres de las librerías pasadas en el parámetro `class` no deben contener el sufijo de versión (`-x.x`) ya que la versión será definida automáticamente por el script de carga simple.
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.17.0&c=selectpicker,switch"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.0&c=selectpicker,switch"></script>
 ```
 
 > [!NOTE]
@@ -372,7 +377,7 @@ Los nombres de las librerías pasadas en el parámetro `class` no deben contener
 Adicionalmente se puede omitir la carga de los archivos `root.css` de cada librería agregando el parámetro `root` con el valor `0` (cero) en la URL del archivo `wui.js`.
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.17.0&c=selectpicker,switch&r=0"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.0&c=selectpicker,switch&r=0"></script>
 ```
 
 > [!TIP]
@@ -395,8 +400,8 @@ La documentación de cada clase está en un documento propio, en el directorio [
 *   <a name="wui-loader"></a>[WUILoader](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/loader/wui-loader-es.md)
 *   <a name="wui-tooltip"></a>[WUITooltip](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tooltip/wui-tooltip-es.md)
 *   <a name="wui-modal"></a>[WUIModal](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/modal/wui-modal-es.md)
-*   <a name="wui-paging"></a>[WUIPaging](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/paging/wui-paging-es.md)
 *   <a name="wui-slider"></a>[WUISlider](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/slider/wui-slider-es.md)
+*   <a name="wui-paging"></a>[WUIPaging](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/paging/wui-paging-es.md)
 *   <a name="wui-tabs"></a>[WUITabs](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tabs/wui-tabs-es.md)
 *   <a name="wui-menubar"></a>[WUIMenubar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/menubar/wui-menubar-es.md)
 *   <a name="wui-tree"></a>[WUITree](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tree/wui-tree-es.md)
@@ -413,6 +418,7 @@ La documentación de cada clase está en un documento propio, en el directorio [
 *   <a name="wui-switch"></a>[WUISwitch](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/switch/wui-switch-es.md)
 *   <a name="wui-intensity"></a>[WUIIntensity](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/intensity/wui-intensity-es.md)
 *   <a name="wui-button"></a>[WUIButton](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/button/wui-button-es.md)
+*   <a name="wui-buttonbar"></a>[WUIButtonbar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/buttonbar/wui-buttonbar-es.md)
 *   <a name="wui-codebox"></a>[WUICodebox](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/codebox/wui-codebox-es.md)
 *   <a name="wui-markdown"></a>[WUIMarkdown](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/markdown/wui-markdown-es.md)
 
@@ -536,10 +542,10 @@ Esta sección recoge los ejemplos de las implementaciones de la documentación y
 	Esta demostración muestra el uso de la funcionalidad básica de WUITooltip.<br><br>
 11.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-modal-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-modal-basic&lang=es)<br>
 	Esta demostración muestra el uso de la funcionalidad básica de WUIModal.<br><br>
-12.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=es)<br>
+12.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=es)<br>
+	Esta demostración muestra el uso de la funcionalidad básica de WUISlider.<br><br>
+13.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-paging-basic&lang=es)<br>
 	Esta demostración muestra el uso de la funcionalidad de submenú de WUIPaging.<br><br>
-13.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-slider-basic&lang=es)<br>
-	Esta demostración muestra el uso de la funcionalidad de submenú de WUISlider.<br><br>
 14.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-tabs-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-tabs-basic&lang=es)<br>
 	Esta demostración muestra el uso de la funcionalidad básica de WUITabs.<br><br>
 15.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-menubar-submenu&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-menubar-submenu&lang=es)<br>
@@ -553,12 +559,12 @@ Esta sección recoge los ejemplos de las implementaciones de la documentación y
 18.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-table-paging&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-table-paging&lang=es)<br>
 	Esta demostración muestra el uso de la función de paginación de WUITable mediante botones HTML.<br>
 	Los datos de la tabla se cargan directamente durante la creación del componente.<br><br>
-19.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-fillstyle&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-fillstyle&lang=es)<br>
-	Esta demostración muestra el uso de WUIForm con estilo de relleno y entradas HTML nativas.<br><br>
+19.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-boxstyle&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-boxstyle&lang=es)<br>
+	Esta demostración muestra el uso de WUIForm con estilo caja y entradas HTML nativas.<br><br>
 20.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-linestyle&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-linestyle&lang=es)<br>
 	Esta demostración muestra el uso de WUIForm con estilo de línea y entradas HTML nativas.<br><br>
 21.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-wuiinputs&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-form-wuiinputs&lang=es)<br>
-	Esta demostración muestra el uso de WUIForm con estilo de relleno y componentes de entrada WUI.<br><br>
+	Esta demostración muestra el uso de WUIForm con estilo caja y componentes de entrada WUI.<br><br>
 22.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-format-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-format-basic&lang=es)<br>
 	Esta demostración muestra el uso de WUIFormat para el formato de números, cadenas y fechas.<br><br>
 23.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-selectpicker-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-selectpicker-basic&lang=es)<br>
@@ -577,9 +583,11 @@ Esta sección recoge los ejemplos de las implementaciones de la documentación y
 	Esta demostración muestra el uso de las funciones básicas de WUIIntensity.<br><br>
 30.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-button-basic&lang=es)<br>
 	Esta demostración muestra el uso de las funciones básicas de WUIButton.<br><br>
-31.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es)<br>
+31.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-buttonbar-basic&lang=es)<br>
+	Esta demostración muestra el uso de las funciones básicas de WUIButtonbar.<br><br>
+32.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-codebox-basic&lang=es)<br>
 	Esta demostración muestra el uso de las funciones básicas de WUICodebox.<br><br>
-32.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es)<br>
+33.	[http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es](http://docs.wuijs.dev/pages/docs/home/?id=wuijs-demos-main-markdown-basic&lang=es)<br>
 	Esta demostración muestra el uso de las funciones básicas de WUIMarkdown.<br><br>
 
 > [!NOTE]

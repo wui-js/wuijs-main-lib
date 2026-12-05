@@ -4,7 +4,7 @@
 
 # WUITable
 
-Versión: `0.14`
+Versión: `0.15`
 
 Componente para la implementación de tablas de datos. A diferencia del objeto `WUIList`, el objeto `WUITable` incluye una cabecera de columnas.
 
@@ -12,9 +12,9 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/table/wui-table-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.js) |
-| CSS  | [src/wui-js/main/table/wui-table-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.css) |
-| CSS  | [src/wui-js/main/table/wui-table-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.root.css) |
+| JS   | [src/wui-js/main/table/wui-table-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.js) |
+| CSS  | [src/wui-js/main/table/wui-table-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.css) |
+| CSS  | [src/wui-js/main/table/wui-table-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.root.css) |
 
 ## Constructor
 
@@ -84,7 +84,7 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 | addColumn      | `void`        | `addColumn(options)`<br><br>Agrega la configuración de una nueva columna a la lista de columnas del objeto, según la definición de **Opciones de Columna**. |
 | addRow         | `void`        | `addRow(options)`<br><br>Agrega la configuración de una nueva fila a la lista filas del objeto, según la definición de **Opciones de Fila**. |
 | print          | `void`        | `print([page])`<br><br>Parámetros:<br>**• page:** `number`, número de página. El valor predeterminado corresponde a la propiedad `page`. Si se pasa como parámetro un valor distinto al de la propiedad `page` y si es válido, la propiedad tomará dicho valor.<br><br>Imprime la vista de una tabla, esta vista puede ser una página o la tabla completa según la propiedad `paging` y el parámetro `page`. |
-| sort           | `void`        | `first(index[, direction])`<br><br>Parámetros:<br>**• index:** `number`, número de columns.<br>**• direction:** `string`, dirección de orden, esta puede ser: `"asc"` o `"desc"`. El valor predeterminado `asc`. |
+| sort           | `void`        | `sort(index[, direction])`<br><br>Parámetros:<br>**• index:** `number`, número de columna.<br>**• direction:** `string` *opcional*, dirección de orden: `"asc"` o `"desc"`. Si se omite, alterna entre ambas según el orden actual de la columna. |
 | selectRow      | `void`        | `selectRow(index[, selected])`<br><br>Parámetros:<br>**• index:** `number`, número de fila.<br>**• selected:** `boolean`, estado de selección de la fila. El valor predeterminado `true`.<br><br>Selecciona o deselecciona una fila. |
 | selectPageRows | `void`        | `selectPageRows(page[, selected])`<br><br>Parámetros:<br>**• page:** `number`, número de página, comenzando en `0`.<br>**• selected:** `boolean`, estado de selección de las filas. El valor predeterminado `true`.<br><br>Selecciona o deselecciona todas las filas de una página. |
 | selectAllRows  | `void`        | `selectAllRows([selected])`<br><br>Parámetros:<br>**• selected:** `boolean`, estado de selección de las filas. El valor predeterminado `true`.<br><br>Selecciona o deselecciona todas las filas del data, incluidas las de páginas no desplegadas. |
@@ -106,7 +106,7 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 | `--wui-table-borderradius`                     | Radio de borde de la tabla. |
 | `--wui-table-scroll-bgcolor-out`               | Color de fondo de la barra de desplazamiento horizontal en estado normal. |
 | `--wui-table-scroll-bgcolor-over`              | Color de fondo de la barra de desplazamiento horizontal en estado hover/activo. |
-| `--wui-table-textsize`                         | Tamaño del texto de la tabla. |
+| `--wui-table-column-textsize`                  | Tamaño del texto de las cabeceras de columna. |
 | `--wui-table-column-borderwidth`               | Ancho del borde de las columnas. |
 | `--wui-table-column-bordercolor-out`           | Color del borde de las columnas en estado normal. |
 | `--wui-table-column-bordercolor-over`          | Color del borde de las columnas en estado hover/focus. |
@@ -130,7 +130,8 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 | `--wui-table-column-resizer-bordercolor-over`  | Color del borde del redimensionador de columna en estado hover. |
 | `--wui-table-column-dragger-bordercolor-over`  | Color del borde de la columna durante el arrastre en estado hover. |
 | `--wui-table-column-dragger-bgcolor-drop`      | Color de fondo de la columna al soltar durante el arrastre. |
-| `--wui-table-row-borderwidth`                  | Ancho de borde de las filas. | Ancho del borde de las filas. |
+| `--wui-table-row-textsize`                     | Tamaño del texto de las celdas de fila. |
+| `--wui-table-row-borderwidth`                  | Ancho del borde de las filas. |
 | `--wui-table-row-bordercolor-out`              | Color del borde de las filas en estado normal. |
 | `--wui-table-row-bordercolor-over`             | Color del borde de las filas en estado hover/focus. |
 | `--wui-table-row-bordercolor-selected`         | Color del borde de las filas en estado seleccionado. |
@@ -143,7 +144,8 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 | `--wui-table-row-textcolor-over`               | Color del texto de las filas en estado hover/focus. |
 | `--wui-table-row-textcolor-selected`           | Color del texto de las filas en estado seleccionado. |
 | `--wui-table-row-textcolor-disabled`           | Color del texto de las filas en estado deshabilitado. |
-| `--wui-table-mobile-textsize`                  | Tamaño del texto de la tabla en modo móvil. |
+| `--wui-table-mobile-column-textsize`           | Tamaño del texto de las cabeceras de columna en modo móvil. |
+| `--wui-table-mobile-row-textsize`              | Tamaño del texto de las celdas de fila en modo móvil. |
 
 ## Implementación
 
@@ -208,9 +210,9 @@ footer {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.css">
-<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.14.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.css">
+<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.15.js"></script>
 ```
 
 Código HTML:

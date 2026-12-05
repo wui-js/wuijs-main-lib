@@ -1,0 +1,39 @@
+/*
+@file wui-buttonbar-0.1.root.css
+@class WUIButtonbar
+@version 0.1
+@author Sergio E. Belmar V. (wuijs.project@gmail.com)
+@copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
+*/
+
+:root {
+	--wui-buttonbar-shadow: rgba(50, 50, 93, .25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+	--wui-buttonbar-borderradius: 9999px;
+	--wui-buttonbar-bordercolor: rgb(from #1e90ff r g b / 20%);
+	--wui-buttonbar-borderwidth: 1px;
+	--wui-buttonbar-bgcolor: transparent;
+	--wui-buttonbar-padding: 0px;
+	--wui-buttonbar-button-margin: 5px;
+	--wui-buttonbar-button-minwidth: 60px;
+	--wui-buttonbar-button-height: 30px;
+	--wui-buttonbar-button-borderradius: 9999px;
+	--wui-buttonbar-button-horizontalpadding: 10px;
+	--wui-buttonbar-button-shadow-selected: none;
+	--wui-buttonbar-button-bgcolor-out: transparent;
+	--wui-buttonbar-button-bgcolor-over: rgb(from #d5dce3 r g b / 40%);
+	--wui-buttonbar-button-bgcolor-selected: #1e90ff;
+	--wui-buttonbar-button-bgcolor-disabled: transparent;
+	--wui-buttonbar-button-iconsize: 24px;
+	--wui-buttonbar-button-textcolor-out: #1e90ff;
+	--wui-buttonbar-button-textcolor-over: #1e90ff;
+	--wui-buttonbar-button-textcolor-selected: #fff;
+	--wui-buttonbar-button-textcolor-disabled: rgb(from #2d3a47 r g b / 20%);
+	--wui-buttonbar-button-textsize: 15px;
+	--wui-buttonbar-button-separatorcolor-out: rgb(from #1e90ff r g b / 20%);
+	--wui-buttonbar-button-separatorcolor-selected: transparent;
+	--wui-buttonbar-button-separatorcolor-disabled: rgb(from #2d3a47 r g b / 20%);
+	--wui-buttonbar-button-separator-verticalmargin: 5px;
+	--wui-buttonbar-mobile-button-minwidth: 60px;
+	--wui-buttonbar-mobile-button-height: 40px;
+	--wui-buttonbar-mobile-button-textsize: 17px;
+}

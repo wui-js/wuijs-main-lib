@@ -4,7 +4,7 @@
 
 # WUIScrolly
 
-Versión: `0.9`
+Versión: `0.10`
 
 Utilidades para el manejo de animación de elementos HTML mediante el evento "onscroll" del cuerpo de la página HTML.
 
@@ -12,9 +12,9 @@ Utilidades para el manejo de animación de elementos HTML mediante el evento "on
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/scrolly/wui-scrolly-0.9.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.9.js) |
-| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.9.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.9.css) |
-| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.9.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.9.root.css) |
+| JS   | [src/wui-js/main/scrolly/wui-scrolly-0.10.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.10.js) |
+| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.10.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.10.css) |
+| CSS  | [src/wui-js/main/scrolly/wui-scrolly-0.10.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/scrolly/wui-scrolly-0.10.root.css) |
 
 ## Constructor
 
@@ -50,7 +50,7 @@ Utilidades para el manejo de animación de elementos HTML mediante el evento "on
 | selector  | `string`   | `undefined`          | Selector CSS que define el elemento HTML que serán incluido como sección. En caso de existir más de un elemento coincidente con el selector se incluirá únicamente la primera coincidencia. *obligatorio* |
 | target    | `string`   | `undefined`          | Nombre auxiliar para referenciar la sección. Utilizado en el método `goSection()`. |
 | type      | `string`   | `"auto"`             | Comportamiento CSS del alto de la sección.<br><br>Valores:<br>• `"auto"`<br>• `"static"` |
-| height    | `number`   | `undefined`          | Alto de la sección. Este puede estar expresado como número asociado a píxeles o en formato compatible CSS. |
+| height    | `number` o `string` | `undefined`          | Alto de la sección. Este puede estar expresado como número asociado a píxeles o en formato compatible CSS. |
 | steps     | `number`   | `undefined`          | Número total de pasos definidos en la función de animación `animation`. |
 | pages     | `number`   | `undefined`          | Número total de paginas definidos en la función de animación `animation`. |
 | animation | `function` | `undefined`          | `function(step, progress)`<br><br>Parámetros:<br>**• step:** `number`, valor entre `0` y `pages - 1` <br>**• progress:** `number`, valor entre `0` y `1` <br><br>Función que se ejecuta cuando se ejecuta el movimiento del scroll en una sección. |
@@ -162,9 +162,9 @@ body {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.css">
-<script type="text/javascript" src="/libraries/wui-js/main/scrolly/wui-scrolly-0.9.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.css">
+<script type="text/javascript" src="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.js"></script>
 ```
 
 Código HTML:

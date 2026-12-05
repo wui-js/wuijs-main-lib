@@ -75,9 +75,8 @@ Component for the implementation of multiple or exclusive selection list data in
 | addOption       | `void`               | `addOption(option)`<br><br>Arguments:<br>**• option:** `object`.<br><br>Add an option to the list, as defined by **Menu Options**. |
 | hiddenOption    | `void`               | `hiddenOption(index[, hidden])`<br><br>Arguments:<br>**• index:** `number`<br>**• hidden:** `boolean` (optional, default `true`)<br><br>Hides (`true`) or shows (`false`) the option at position `index` of the list, both in the base `<select>` element and in the selector's option list. |
 | enabledOption   | `void`               | `enabledOption(index[, enabled])`<br><br>Arguments:<br>**• index:** `number`<br>**• enabled:** `boolean` (optional, default `true`)<br><br>Enables (`true`) or disables (`false`) the option at position `index` of the list, both in the base `<select>` element and in the selector's option list. |
-| ~~loadOptions~~ | `void`               | `loadOptions(options)` **Deprecated**, use `refresh()` instead.<br><br>Arguments:<br>**• options:** `array`.<br><br>Loads an array of options, clearing previously existing ones. |
+| setOptions      | `void`               | `setOptions([options])`<br><br>Arguments:<br>**• options:** `array` *optional*, array of options. The default value corresponds to the `options` property.<br><br>Loads an array of options, clearing previously existing ones. |
 | clearOptions    | `void`               | `clearOptions()`<br><br>Removes all options from the list. |
-| refresh         | `void`               | `refresh(options)`<br><br>Arguments:<br>**• options:** `array`.<br><br>Loads an array of options, clearing previously existing ones. |
 | open            | `void`               | `open()`<br><br>Opens the selector. In desktop mode, automatically reduces the visible option count so the list fits within the nearest ancestor that clips content (`overflow: hidden`, `auto`, `scroll` or `clip`), in addition to the viewport boundary. |
 | close           | `void`               | `close()`<br><br>Closes the selector. |
 | toggle          | `void`               | `toggle()`<br><br>Toggles the open state of the selector. |
@@ -109,6 +108,7 @@ Component for the implementation of multiple or exclusive selection list data in
 | `--wui-selectpicker-viewicon-iconcolor`              | Color of the icon of the selected option. |
 | `~~--wui-selectpicker-viewinput-paddingleft~~`       | Left padding of the view input field. |
 | `--wui-selectpicker-viewinput-leftpadding`           | Left padding of the view input field. |
+| `--wui-selectpicker-viewinput-textalign`             | Horizontal alignment of the view input text. |
 | `--wui-selectpicker-viewinput-textsize`              | Text size of the view input. |
 | `--wui-selectpicker-viewinput-textcolor-out`         | Text color of the view input field in normal state. |
 | `--wui-selectpicker-viewinput-textcolor-over`        | Text color of the view input field in hover state. |
@@ -137,6 +137,7 @@ Component for the implementation of multiple or exclusive selection list data in
 | `--wui-selectpicker-box-option-iconcolor-selected`   | Icon color of the dropdown box options in selected state. |
 | `--wui-selectpicker-box-option-iconcolor-disabled`   | Icon color of the dropdown box options in disabled state. |
 | `--wui-selectpicker-box-option-checkicon-src`        | Image source of the option check icon<br>(format: `url()` or `none` for the default source). |
+| `--wui-selectpicker-box-option-textalign`            | Horizontal alignment of the dropdown box option text. |
 | `--wui-selectpicker-box-option-textsize`             | Text size of the dropdown box options. |
 | `--wui-selectpicker-box-option-textcolor-empty`      | Text color of empty dropdown box options. |
 | `--wui-selectpicker-box-option-textcolor-out`        | Text color of the dropdown box options in normal state. |

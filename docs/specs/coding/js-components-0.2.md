@@ -1,7 +1,7 @@
 # JavaScript — Components
 
 Rules for the component classes of a WUIJS library: each file `{prefix}-{component}-{version}.js` defines one class
-`{Prefix}{Component}` (e.g. `wui-button-0.1.js` defines `WUIButton`). They extend `js-0.1.md` and never repeat it.
+`{Prefix}{Component}` (e.g. `wui-button-0.1.js` defines `WUIButton`). They extend `js-0.2.md` and never repeat it.
 
 ## 1. Header
 
@@ -138,7 +138,8 @@ exception does not exempt `#buildHtml()` from §5.
 Canonical order of the members of a component class, in two spans: first what the class offers to be used (data,
 accessors, HTML construction, and the reading `get*` and writing `set*` methods), then its lifecycle from `init()`, in
 order of execution. It is the same criterion as `js-fragments` §3. Members that a component does not need are omitted;
-the relative order of the rest is kept.
+the relative order of the rest is kept. A private method with the same name as a public one goes immediately after it and
+takes its position (`js-0.2.md` §10).
 
 ```
 [header]
@@ -160,7 +161,9 @@ class {Prefix}{Component} {
 	[9]  #initHtml()
 
 	[10] public element access methods (getElement(), getBox(), ...)
-	[11] private computation methods (#getSelectedOptions(), #getValue(), ..., #setValue())
+	[11] private computation methods (#getSelectedOptions(), #getValue(), ..., #setValue()),
+	     helpers (#getClientX(), ...), then #rafThrottle(), #runTransition(), #cancelTransition(),
+	     #completeTransition()
 	[12] setOptions()
 	[13] #setStyle()
 	[14] init()
@@ -289,6 +292,9 @@ It neither reads the DOM to find elements nor registers events.
 When the number of elements depends on children already in the DOM (one indicator per existing `.slide`), it iterates
 those children instead of checking keys, and empties the container first with `innerHTML = ""` when needed.
 
+Any other private method that creates elements is named `#build{Noun}()` (`#buildButton()`, `#buildOption()`,
+`#buildNodes()`), never `#create{Noun}()`, `#make{Noun}()` or `#render{Noun}()`.
+
 ### [9] `#initHtml()`
 
 Calls `#loadHtml()` and then `#buildHtml()`, with no other logic. A component with nothing to create omits
@@ -298,10 +304,20 @@ Calls `#loadHtml()` and then `#buildHtml()`, with no other logic. A component wi
 
 Return references to the root or internal elements (`getElement()`, `getBox()`, `getInput()`). No side effects.
 
-### [11] Private computation methods
+### [11] Private computation methods and helpers
 
 Computations over the internal state, without DOM changes (`#getSelectedOptions()`, `#getValue()`, `#getText()`), plus
 low-level internal writes such as `#setValue()`.
+
+A helper is a private method that solves an auxiliary operation for other members of the class (reading a value from
+an event, resolving an option from several sources, controlling a frame or a transition) without knowing the structure
+the component builds. It exists only because it is used from more than one place or because it replaces duplicated
+code; a block used once stays inline in its method. It is a private method, never a function declared inside `init()` or
+another method.
+
+The computation methods go first, then the helpers, and the frame and transition helpers close the group, in this
+order: `#rafThrottle()` (limits a handler to one call per animation frame), `#runTransition()`, `#cancelTransition()`
+and `#completeTransition()`.
 
 ### [12] `setOptions()`
 
@@ -421,7 +437,10 @@ grep -rcE "this\.#htmlElement([^[:alnum:]_]|$)" {scope} --include="*.js" | awk -
 # §6 — direct access to #htmlElements keys (review: outside the #buildHtml() creation pattern)
 grep -rnE "this\.#htmlElements\.[[:alnum:]_]+" {scope} --include="*.js"
 
-# §7 — structure method names with uppercase acronyms (js-0.1.md §3.1)
+# §7 [8] — private methods that create elements not named #build{Noun}()
+grep -rnE "#(create|make|render)[A-Z][[:alnum:]_]*\(" {scope} --include="*.js"
+
+# §7 — structure method names with uppercase acronyms (js-0.2.md §3.1)
 grep -rnE "#(load|build|init)HTML\(|#add(HTML|SRC)[[:alnum:]_]*\(" {scope} --include="*.js"
 
 # §8 — console messages out of format

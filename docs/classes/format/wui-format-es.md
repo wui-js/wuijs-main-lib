@@ -4,7 +4,7 @@
 
 # WUIFormat
 
-Versión: `0.8`
+Versión: `0.9`
 
 Utilidades para manejo y validación de formatos de datos de tipo `string`, `number` y `Date`.
 
@@ -12,17 +12,17 @@ Utilidades para manejo y validación de formatos de datos de tipo `string`, `num
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/format/wui-format-0.8.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/format/wui-format-0.8.js) |
+| JS   | [src/wui-js/main/format/wui-format-0.9.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/format/wui-format-0.9.js) |
 
 ## Métodos Estáticos
 
 | Método             | Tipo retorno | Descripción |
 | ------------------ | ------------ | ----------- |
 | numberToString     | `string`     | `numberToString(number[, options])`<br><br>Parámetros:<br>**• number:** `number`, número a formatear.<br>**• options:** `Object` *opcional*, opciones de formateo.<br><br>Formatea un número a una cadena. |
-| numberToSizeString | `string`     | `numberToSizeString(number)`<br><br>Parámetros:<br>**• number:** `number`, número a formatear.<br><br>Formatea un número a una cadena que representa el tamaño de archivo (B, KB, MB, TB). |
-| numberToModule11   | `string`     | `numberToModule11(number, codeTen)`<br><br>Parámetros:<br>**• number:** `string`, número a validar (incluido dígito verificador).<br>**• codeTen:** `string`, carácter por el que se reemplazará el dígito verificador en caso que sea 10.<br><br>Calcula el dígito verificador módulo 11. |
-| numberToModule23   | `string`     | `numberToModule23(number, map)`<br><br>Parámetros:<br>**• number:** `string`, número a validar.<br>**• map:** `string`, cadena de caracteres de mapeo.<br><br>Calcula el dígito verificador módulo 23. |
-| dateToString       | `string`     | `dateToString(date[, format[, options]])`<br><br>Parámetros:<br>**• date:** `Date`, fecha a formatear.<br>**• format:** `string` *opcional*, formato de fecha esperado (valor predeterminado `"yyyy-mm-dd"`).<br>**• options:** `Object` *opcional*, opciones de formateo.<br><br>Formatea una fecha a cadena usando `Date.prototype.wuiDefaults`. |
+| numberToSizeString | `string`     | `numberToSizeString(number)`<br><br>Parámetros:<br>**• number:** `number`, número a formatear.<br><br>Formatea un número a una cadena que representa el tamaño de archivo (B, KB, MB, GB, TB). |
+| numberToModule11   | `string`     | `numberToModule11(number, codeTen)`<br><br>Parámetros:<br>**• number:** `number`, número del que se calcula el dígito verificador.<br>**• codeTen:** `string`, carácter por el que se reemplazará el dígito verificador en caso que sea 10.<br><br>Calcula el dígito verificador módulo 11. |
+| numberToModule23   | `string`     | `numberToModule23(number, map)`<br><br>Parámetros:<br>**• number:** `number`, número del que se calcula el dígito verificador.<br>**• map:** `string`, cadena de caracteres de mapeo.<br><br>Calcula el dígito verificador módulo 23. |
+| dateToString       | `string`     | `dateToString(date[, format[, options]])`<br><br>Parámetros:<br>**• date:** `Date`, fecha a formatear.<br>**• format:** `string` *opcional*, formato de fecha (valor predeterminado `"default"`, que resuelve a `datetimeFormat`, por defecto `"yyyy-mm-dd hh:MM:ss"`).<br>**• options:** `Object` *opcional*, opciones de formateo.<br><br>Formatea una fecha a cadena usando `Date.prototype.wuiDefaults`. |
 | validateDate       | `boolean`    | `validateDate(date[, format])`<br><br>Parámetros:<br>**• date:** `string`, fecha a validar.<br>**• format:** `string` *opcional*, formato de fecha esperado (valor predeterminado `"yyyy-mm-dd"`).<br><br>Valida una fecha en formato cadena. |
 | validateEmail      | `boolean`    | `validateEmail(email)`<br><br>Parámetros:<br>**• email:** `string`, dirección de correo.<br><br>Valida una dirección de correo electrónico. |
 | validateEmailList  | `boolean`    | `validateEmailList(list[, separator])`<br><br>Parámetros:<br>**• list:** `string`, lista de direcciones de correo.<br>**• separator:** `string` *opcional*, carácter(es) de separación de lista.<br><br>Valida una lista de correos electrónicos. |
@@ -54,7 +54,7 @@ Utilidades para manejo y validación de formatos de datos de tipo `string`, `num
 | --------------- | ------------ | ----------- |
 | wuiSetDefaults  | `number`     | `wuiSetDefaults(options)`<br><br>Parámetros:<br>**• options:** `object` *opcional*, opciones de fecha, según la definición de **Valores predeterminados** `<Date.prototype.wuiDefaults>`.<br><br>Actualiza el valor de los valores por defecto. |
 | wuiToString     | `string`     | `wuiToString([options])`<br><br>Parámetros:<br>**• options:** `Object` *opcional*, opciones de formateo.<br><br>Formatea un número a una cadena. |
-| wuiToSizeString | `string`     | `wuiToSizeString()`<br><br>Formatea un número a una cadena que representa el tamaño de archivo (B, KB, MB, TB). |
+| wuiToSizeString | `string`     | `wuiToSizeString()`<br><br>Formatea un número a una cadena que representa el tamaño de archivo (B, KB, MB, GB, TB). |
 | wuiToModule11   | `string`     | `wuiToModule11(codeTen)`<br><br>Parámetros:<br>**• codeTen:** `string`, carácter por el que se reemplazará el dígito verificador en caso que sea 10.<br><br>Calcula el dígito verificador módulo 11. |
 | wuiToModule23   | `string`     | `wuiToModule23(map)`<br><br>Parámetros:<br>**• map:** `string`, cadena de caracteres de mapeo.<br><br>Calcula el dígito verificador módulo 23. |
 
@@ -115,7 +115,7 @@ Utilidades para manejo y validación de formatos de datos de tipo `string`, `num
 | DDDD  | Nombre del día de la semana en formato nombre completo. |
 | DDD   | Nombre del día de la semana en formato de las primeras 3 iniciales del nombre. |
 | DD    | Nombre del día de la semana en formato de las primeras 2 iniciales del nombre. |
-| D     | Nombre del día de la semana en formato de número entero. |
+| D     | Nombre del día de la semana en formato de la primera inicial del nombre. |
 | hh    | Hora en formato de 2 dígitos. |
 | h     | Hora en formato de número entero. |
 | MM    | Minuto en formato de 2 dígitos. |
@@ -147,8 +147,8 @@ Utilidades para manejo y validación de formatos de datos de tipo `string`, `num
 | `"numeric"`                  | `"yyyymmddhhMMss"` |
 | `"standard"`                 | `"yyyy-mm-dd hh:MM:ss"` |
 | `"longtime"`                 | `"yyyy-mm-dd[T]hh:MM:ss"` |
-| `"rfc3339\|atom"`            | `"yyyy-mm-dd[T]hh:MM:ss.SSS[Z]"` |
-| `"rfc1123\|rfc2616\|cookie"` | `"DDD, dd-mmm-yyyy hh:MM:ss GMT"` |
+| `"rfc3339\|atom"`            | Resultado de `toISOString()` (UTC, p. ej. `"2026-12-04T10:00:00.000Z"`). Ignora `options` y `utc`. |
+| `"rfc1123\|rfc2616\|cookie"` | Resultado de `toUTCString()` (p. ej. `"Fri, 04 Dec 2026 10:00:00 GMT"`). |
 | `"rfc3501"`                  | `"dd-mmm-yyyy hh:MM:ss zz"` |
 
 ### Métodos
@@ -185,7 +185,7 @@ Código CSS:
 Cabecera HTML:
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.8.js"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.9.js"></script>
 ```
 
 HTML code:

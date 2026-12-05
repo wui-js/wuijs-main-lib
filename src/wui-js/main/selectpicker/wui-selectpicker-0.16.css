@@ -67,7 +67,7 @@ div.wui-selectpicker > input[type="text"] {
 	border: 0;
 	background-color: transparent;
 	padding: 0 0 0 var(--wui-selectpicker-viewinput-leftpadding);
-	text-align: left;
+	text-align: var(--wui-selectpicker-viewinput-textalign);
 	font-family: inherit;
 	font-weight: inherit;
 	font-size: var(--wui-selectpicker-viewinput-textsize);
@@ -178,7 +178,7 @@ div.wui-selectpicker > .box > .options > .option {
 
 div.wui-selectpicker > .box > .options {
 	min-height: calc(calc(1 * 30px) + 10px);
-	max-height: calc(calc(11 * 30px) + 10px);
+	max-height: calc(calc(11 * 30px) + calc(10 * 1px) + 10px);
 	border-radius: var(--wui-selectpicker-box-borderradius);
 	padding: 5px;
 	overflow-x: hidden;
@@ -186,6 +186,7 @@ div.wui-selectpicker > .box > .options {
 	flex-direction: column;
 	flex-wrap: nowrap;
 	align-items: flex-start;
+	gap: 1px;
 }
 
 div.wui-selectpicker > .box > .options::-webkit-scrollbar {
@@ -260,12 +261,14 @@ div.wui-selectpicker > .box > .options > .option.disabled > .icon {
 }
 
 div.wui-selectpicker > .box > .options > .option > .text {
+	display: block;
 	cursor: default;
 	-webkit-touch-callout: none;
 	user-select: none;
 	overflow: hidden;
 	flex-grow: 1;
 	white-space: nowrap;
+	text-align: var(--wui-selectpicker-box-option-textalign);
 	text-overflow: ellipsis;
 	color: var(--wui-selectpicker-box-option-textcolor-out);
 }
@@ -386,6 +389,7 @@ div.wui-selectpicker.hidden > .box > .options {
 	border-bottom-left-radius: 0;
 	border-bottom-right-radius: 0;
 	padding: 0;
+	gap: 0;
 }
 
 div.wui-selectpicker.hidden > .box > .options > .option {
@@ -489,6 +493,7 @@ div.wui-selectpicker.hidden > .box > .footer > button:is(:hover, :focus, :focus-
 		border-bottom-left-radius: 0;
 		border-bottom-right-radius: 0;
 		padding: 0;
+		gap: 0;
 	}
 
 	div.wui-selectpicker > .box > .options > .option {

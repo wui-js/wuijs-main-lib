@@ -1,0 +1,696 @@
+/*
+@file wui-menubar-0.12.css
+@class WUIMenubar
+@version 0.12
+@author Sergio E. Belmar V. (wuijs.project@gmail.com)
+@copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
+*/
+
+div.wui-menubar,
+div.wui-menubar * {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+}
+
+div.wui-menubar {
+	--transition: height 0.3s ease-in-out;
+	position: absolute;
+	display: flex;
+	padding: 0;
+	transition: var(--transition);
+}
+
+div.wui-menubar > :is(.bar, .submenu) {
+	gap: 5px;
+}
+
+div.wui-menubar > .bar {
+	--bar-gradient: to bottom, var(--wui-menubar-bar-bgcolor-top), var(--wui-menubar-bar-bgcolor-bottom);
+	position: relative;
+	z-index: 2;
+	display: flex;
+	width: 100%;
+	height: 100%;
+	box-shadow: var(--wui-menubar-shadow);
+	border: 1px solid var(--wui-menubar-bar-bordercolor);
+	border-radius: min(var(--wui-menubar-bar-borderradius), calc(var(--wui-menubar-margin) * 1000));
+	background-color: var(--wui-menubar-bar-bgcolor-top);
+	background-image: linear-gradient(var(--bar-gradient));
+	align-items: center;
+}
+
+div.wui-menubar > .bar > .main > .top {
+	order: 1;
+}
+
+div.wui-menubar > .bar > .main > .separation.top {
+	order: 2;
+}
+
+div.wui-menubar > .bar > .main > .center {
+	order: 3;
+}
+
+div.wui-menubar > .bar > .main > .separation.bottom {
+	order: 4;
+}
+
+div.wui-menubar > .bar > .main > .bottom {
+	order: 5;
+}
+
+div.wui-menubar > .bar > .main .button {
+	--button-transition: background-color 0.2s ease-in-out;
+	border-radius: var(--wui-menubar-bar-button-borderradius);
+	background-color: var(--wui-menubar-bar-button-bgcolor-out);
+	transition: var(--button-transition);
+}
+
+div.wui-menubar > .bar > .main .button > :is(img, .icon, .photo) {
+	width: var(--wui-menubar-bar-button-iconsize);
+	height: var(--wui-menubar-bar-button-iconsize);
+}
+
+div.wui-menubar > .bar > .main .button > .icon {
+	background-color: var(--wui-menubar-bar-button-iconcolor-out);
+}
+
+div.wui-menubar > .bar > .main .button > .text {
+	color: var(--wui-menubar-bar-button-textcolor-out);
+}
+
+div.wui-menubar > .bar > .main .button.hoverable:is(:hover, :focus):not(.selected, .disabled) {
+	background-color: var(--wui-menubar-bar-button-bgcolor-over);
+}
+
+div.wui-menubar > .bar > .main .button.hoverable:is(:hover, :focus):not(.selected, .disabled) > :is(.icon, .opener) {
+	background-color: var(--wui-menubar-bar-button-iconcolor-over);
+}
+
+div.wui-menubar > .bar > .main .button.hoverable:is(:hover, :focus):not(.selected, .disabled) > .text {
+	color: var(--wui-menubar-bar-button-textcolor-over);
+}
+
+div.wui-menubar > .bar > .main .button.selected {
+	background-color: var(--wui-menubar-bar-button-bgcolor-selected);
+}
+
+div.wui-menubar > .bar > .main .button.selected > :is(.icon, .opener) {
+	background-color: var(--wui-menubar-bar-button-iconcolor-selected);
+}
+
+div.wui-menubar > .bar > .main .button.selected > .text {
+	color: var(--wui-menubar-bar-button-textcolor-selected);
+}
+
+div.wui-menubar > .bar > .main .button.disabled {
+	background-color: var(--wui-menubar-bar-button-bgcolor-disabled);
+}
+
+div.wui-menubar > .bar > .main .button.disabled > :is(.icon, .opener) {
+	background-color: var(--wui-menubar-bar-button-iconcolor-disabled);
+}
+
+div.wui-menubar > .bar > .main .button.disabled > .text {
+	color: var(--wui-menubar-bar-button-textcolor-disabled);
+}
+
+div.wui-menubar > .submenu {
+	--submenu-transition: bottom 0.3s ease-in-out, height 0.3s ease-in-out;
+	position: absolute;
+	z-index: 1;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	display: flex;
+	border-color: var(--wui-menubar-submenu-bordercolor);
+	border-radius: var(--wui-menubar-submenu-borderradius);
+	background-color: var(--wui-menubar-submenu-bgcolor);
+	transition: var(--submenu-transition);
+	align-items: flex-end;
+}
+
+div.wui-menubar > .submenu.opened {
+	box-shadow: var(--wui-menubar-shadow);
+}
+
+div.wui-menubar > .submenu > .header > .close {
+	border-top-left-radius: var(--wui-menubar-submenu-borderradius);
+	border-top-right-radius: var(--wui-menubar-submenu-borderradius);
+	border-bottom-left-radius: var(--wui-menubar-submenu-borderradius);
+	border-bottom-right-radius: var(--wui-menubar-submenu-borderradius);
+}
+
+div.wui-menubar > .submenu > .main .button {
+	border-radius: var(--wui-menubar-submenu-button-borderradius);
+	background-color: var(--wui-menubar-submenu-button-bgcolor-out);
+}
+
+div.wui-menubar > .submenu > .main .button > :is(img, .icon, .photo) {
+	width: var(--wui-menubar-submenu-button-iconsize);
+	height: var(--wui-menubar-submenu-button-iconsize);
+}
+
+div.wui-menubar > .submenu > .main .button > .icon {
+	background-color: var(--wui-menubar-submenu-button-iconcolor-out);
+}
+
+div.wui-menubar > .submenu > .main .button > .text {
+	color: var(--wui-menubar-submenu-button-textcolor-out);
+}
+
+div.wui-menubar > .submenu > .main .button.hoverable:is(:hover, :focus):not(.selected, .disabled) {
+	background-color: var(--wui-menubar-submenu-button-bgcolor-over);
+}
+
+div.wui-menubar > .submenu > .main .button.hoverable:is(:hover, :focus):not(.selected, .disabled) > :is(.icon, .opener) {
+	background-color: var(--wui-menubar-submenu-button-iconcolor-over);
+}
+
+div.wui-menubar > .submenu > .main .button.hoverable:is(:hover, :focus):not(.selected, .disabled) > .text {
+	color: var(--wui-menubar-submenu-button-textcolor-over);
+}
+
+div.wui-menubar > .submenu > .main .button.selected {
+	background-color: var(--wui-menubar-submenu-button-bgcolor-selected);
+}
+
+div.wui-menubar > .submenu > .main .button.selected > :is(.icon, .opener) {
+	background-color: var(--wui-menubar-submenu-button-iconcolor-selected);
+}
+
+div.wui-menubar > .submenu > .main .button.selected > .text {
+	color: var(--wui-menubar-submenu-button-textcolor-selected);
+}
+
+div.wui-menubar > .submenu > .main .button.disabled {
+	background-color: var(--wui-menubar-submenu-button-bgcolor-disabled);
+}
+
+div.wui-menubar > .submenu > .main .button.disabled > :is(.icon, .opener) {
+	background-color: var(--wui-menubar-submenu-button-iconcolor-disabled);
+}
+
+div.wui-menubar > .submenu > .main .button.disabled > .text {
+	color: var(--wui-menubar-submenu-button-textcolor-disabled);
+}
+
+div.wui-menubar > .submenu > .header {
+	display: flex;
+	width: 100%;
+	height: calc(var(--wui-menubar-submenu-button-iconsize) + 2 * var(--wui-menubar-submenu-borderradius));
+	margin: 0;
+	padding: 0;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+div.wui-menubar > .submenu > .header > .close {
+	width: var(--wui-menubar-submenu-button-iconsize);
+	height: var(--wui-menubar-submenu-button-iconsize);
+	margin-right: var(--wui-menubar-submenu-borderradius);
+	background-color: var(--wui-menubar-close-bgcolor);
+	cursor: pointer;
+	background-color: var(--wui-menubar-close-iconcolor);
+	mask-image: url();
+	mask-position: center;
+	mask-repeat: no-repeat;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main {
+	display: flex;
+	justify-content: center;
+	gap: 5px;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button {
+	position: relative;
+	display: flex;
+	width: var(--wui-menubar-mobile-bar-button-width);
+	height: var(--wui-menubar-mobile-bar-button-height);
+	align-items: center;
+	justify-content: center;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button.separator {
+	margin-top: 6px;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button.separator::before {
+	content: "";
+	position: absolute;
+	top: -6px;
+	left: 0;
+	right: 0;
+	border-top: 1px solid var(--wui-menubar-separation-bordercolor);
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .photo {
+	position: absolute;
+	left: 6px;
+	display: block;
+	border-radius: 50%;
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-origin: border-box;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .text {
+	display: none;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .text,
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .text > * {
+	cursor: pointer;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .tooltip {
+	position: absolute;
+	top: 50%;
+	left: 40px;
+	display: none;
+	border-radius: 10px;
+	background-color: var(--wui-menubar-tooltip-bgcolor);
+	padding: 8px;
+	transform: translateY(-50%);
+	text-align: center;
+	color: var(--wui-menubar-tooltip-textcolor);
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .tooltip::before {
+	content: " ";
+	position: absolute;
+	z-index: -1;
+	top: 50%;
+	left: -5px;
+	width: 10px;
+	height: 10px;
+	background-color: var(--wui-menubar-tooltip-bgcolor);
+	transform: translate(0, -50%) rotate(45deg);
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .tooltip.nowrap {
+	white-space: nowrap;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .bubble {
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	min-width: 20px;
+	height: 20px;
+	border-radius: 10px;
+	background-color: var(--wui-menubar-bubble-bgcolor);
+	padding: 0 2px;
+	line-height: 20px;
+	text-align: center;
+	font-size: var(--wui-menubar-bubble-textsize);
+	color: var(--wui-menubar-bubble-textcolor);
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .button > .opener {
+	position: absolute;
+	right: 4px;
+	display: none;
+	width: var(--wui-menubar-opener-iconsize);
+	height: var(--wui-menubar-opener-iconsize);
+	background-color: var(--wui-menubar-bar-button-iconcolor-out);
+	mask-image: url();
+	mask-position: center;
+	mask-repeat: no-repeat;
+}
+
+div.wui-menubar > .submenu > .main .button > .opener {
+	display: block;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .group {
+	display: none;
+	padding-left: 10px;
+	flex-direction: column;
+	align-items: center;
+	align-self: stretch;
+	gap: 5px;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .main .group.opened {
+	display: flex;
+}
+
+div.wui-menubar > :is(.bar, .submenu) > .hidden,
+div.wui-menubar > :is(.bar, .submenu) > .main .button > :is(.tooltip, .bubble).hidden {
+	display: none !important;
+}
+
+@media screen and (max-width: 767px) {
+
+	div.wui-menubar {
+		--transition: height 0.3s ease-in-out;
+		top: auto;
+		left: var(--wui-menubar-margin);
+		right: var(--wui-menubar-margin);
+		bottom: var(--wui-menubar-margin);
+		width: auto;
+		height: var(--wui-menubar-mobile-bar-height);
+		transition: var(--transition);
+	}
+
+	div.wui-menubar > .bar {
+		--bar-gradient: to bottom, var(--wui-menubar-mobile-bar-bgcolor-top), var(--wui-menubar-mobile-bar-bgcolor-bottom);
+		border-radius: min(var(--wui-menubar-mobile-bar-borderradius), calc(var(--wui-menubar-margin) * 1000));
+		background-color: var(--wui-menubar-mobile-bar-bgcolor-top);
+		-webkit-backdrop-filter: var(--wui-menubar-mobile-bar-filter);
+		backdrop-filter: var(--wui-menubar-mobile-bar-filter);
+		flex-direction: row;
+		justify-content: center;
+	}
+
+	div.wui-menubar > .bar {
+		border-left-width: min(1px, calc(var(--wui-menubar-margin) * 1000));
+		border-right-width: min(1px, calc(var(--wui-menubar-margin) * 1000));
+		border-bottom-width: min(1px, calc(var(--wui-menubar-margin) * 1000));
+	}
+
+	div.wui-menubar > .submenu {
+		--submenu-transition: bottom 0.3s ease-in-out, height 0.3s ease-in-out;
+		top: auto;
+		bottom: calc(50px - 2 * var(--wui-menubar-submenu-borderradius));
+		width: 100%;
+		height: 0px;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+		overflow: hidden;
+		visibility: hidden;
+		interpolate-size: allow-keywords;
+		transition: var(--submenu-transition), visibility 0s 0.3s;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0;
+	}
+
+	div.wui-menubar > .submenu > .header {
+		flex-shrink: 0;
+	}
+
+	div.wui-menubar > .submenu.opened {
+		height: auto;
+		max-height: calc(100dvh - 2 * var(--wui-menubar-margin) - var(--wui-menubar-mobile-bar-height) + 2 * var(--wui-menubar-submenu-borderradius));
+		padding-bottom: calc(2 * var(--wui-menubar-submenu-borderradius));
+		visibility: visible;
+		transition: var(--submenu-transition), visibility 0s;
+	}
+
+	div.wui-menubar > .submenu > .header > .close {
+		box-shadow: none;
+	}
+
+	div.wui-menubar > :is(.bar, .submenu) > .main {
+		width: calc(100% - (var(--wui-menubar-mobile-bar-height) - var(--wui-menubar-mobile-bar-button-height)));
+		height: auto;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	div.wui-menubar > .submenu > .main {
+		min-height: 0;
+		overflow-y: auto;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+	}
+
+	div.wui-menubar > :is(.bar, .submenu) > .main .button {
+		border-radius: var(--wui-menubar-mobile-bar-button-borderradius);
+	}
+
+	div.wui-menubar > .submenu > .main .button {
+		width: 100%;
+		padding-left: 6px;
+		justify-content: flex-start;
+	}
+
+	div.wui-menubar > .submenu > .main .button > .text {
+		display: block;
+		min-width: 0;
+		padding-left: 12px;
+		flex-grow: 1;
+		font-size: var(--wui-menubar-mobile-submenu-button-textsize);
+	}
+
+	div.wui-menubar > .bar > .main > :is(.separation, .button.hidden-mobile) {
+		display: none;
+	}
+
+	div.wui-menubar > .bar > .main .button.separator {
+		margin-top: 0;
+	}
+
+	div.wui-menubar > .bar > .main .button.separator::before {
+		display: none;
+	}
+
+	div.wui-menubar > .bar > .main > .group.opened {
+		display: none;
+	}
+
+	div.wui-menubar > :is(.bar, .submenu) > .main > .tooltip {
+		display: none !important;
+	}
+}
+
+@media screen and (min-width: 768px) {
+
+	div.wui-menubar {
+		--transition: width 0.3s ease-in-out;
+		top: var(--wui-menubar-margin);
+		left: var(--wui-menubar-margin);
+		right: auto;
+		bottom: var(--wui-menubar-margin);
+		width: 60px;
+		height: auto;
+		transition: var(--transition);
+	}
+
+	div.wui-menubar > .bar {
+		padding: 0 0 5px 0;
+		flex-direction: column;
+	}
+
+	div.wui-menubar > .bar {
+		border-top-width: min(1px, calc(var(--wui-menubar-margin) * 1000));
+		border-left-width: min(1px, calc(var(--wui-menubar-margin) * 1000));
+		border-bottom-width: min(1px, calc(var(--wui-menubar-margin) * 1000));
+	}
+
+	div.wui-menubar > .submenu {
+		--submenu-transition: left 0.3s ease-in-out, width 0.3s ease-in-out;
+		left: calc(60px - 2 * var(--wui-menubar-submenu-borderradius) + 2px);
+		width: 0px;
+		height: 100%;
+		overflow: hidden;
+		padding: 0;
+		transition: var(--submenu-transition);
+		flex-direction: column;
+	}
+
+	div.wui-menubar > .submenu.opened {
+		width: calc(200px + 2 * var(--wui-menubar-submenu-borderradius));
+		overflow-y: visible;
+	}
+
+	div.wui-menubar > .submenu > .header > .close {
+		margin-left: calc(2 * var(--wui-menubar-submenu-borderradius) + 2px);
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu {
+		z-index: 3;
+		top: var(--submenu-top);
+		left: 100%;
+		bottom: auto;
+		height: auto;
+		interpolate-size: allow-keywords;
+		align-items: stretch;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu):is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .submenu {
+		left: 100%;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu.opened {
+		width: fit-content;
+		max-width: calc(200px + 2 * var(--wui-menubar-submenu-borderradius));
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .header {
+		display: none;
+	}
+
+	div.wui-menubar > .bar > .main {
+		flex-grow: 1;
+		align-items: center;
+		align-self: stretch;
+		justify-content: flex-start;
+	}
+
+	div.wui-menubar > .bar > .main > .separation {
+		margin: 5px -5px;
+		border-top: 1px solid var(--wui-menubar-separation-bordercolor);
+		align-self: stretch;
+	}
+
+	div.wui-menubar > .bar > .main > :nth-child(1 of .bottom) {
+		margin-top: auto;
+	}
+
+	div.wui-menubar > :is(.bar, .submenu) > .main {
+		padding: 5px;
+		flex-direction: column;
+	}
+
+	div.wui-menubar > :is(.bar, .submenu) > .main .button {
+		--button-transition: width 0.3s ease-in-out, padding 0.3s ease-in-out;
+		width: 36px;
+		transition: var(--button-transition);
+	}
+
+	div.wui-menubar > :is(.bar, .submenu) > .main .button > .photo {
+		--photo-transition: left 0.3s ease-in-out;
+		transition: var(--photo-transition);
+	}
+
+	div.wui-menubar > :is(.bar, .submenu) > .main .button > .text {
+		--text-transition: width 0.3s ease-in-out, padding-left 0.3s ease-in-out, opacity 0.3s ease-in-out;
+		display: block;
+		width: 0px;
+		overflow: hidden;
+		padding-left: 0px;
+		opacity: 0;
+		transition: var(--text-transition);
+		font-size: var(--wui-menubar-button-textsize);
+	}
+
+	div.wui-menubar:not(.expanded, .autoexpand:hover, .autoexpand:focus-within, .quickpanel-submenu, .smallpanel-submenu:has(> .submenu.opened)) > .bar > .main .button:is(:hover, :focus):not(.disabled) > .tooltip,
+	div.wui-menubar.quickpanel-submenu:not(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button:is(:hover, :focus):not(.disabled, :has(> .opener)) > .tooltip {
+		display: block;
+		font-size: var(--wui-menubar-tooltip-textsize);
+	}
+
+	div.wui-menubar:not(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .group {
+		padding-left: 0px;
+	}
+
+	div.wui-menubar.centered > .bar > .main > :nth-child(1 of .center) {
+		margin-top: auto;
+	}
+
+	div.wui-menubar.centered > .bar > .main > :nth-last-child(1 of .center) {
+		margin-bottom: auto;
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) {
+		width: 200px;
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .submenu {
+		left: calc(200px - 2 * var(--wui-menubar-submenu-borderradius));
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button,
+	div.wui-menubar > .submenu > .main .button {
+		width: 190px;
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button > .photo,
+	div.wui-menubar > .submenu > .main .button > .photo {
+		left: 8px;
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button > .text,
+	div.wui-menubar > .submenu > .main .button > .text {
+		width: 140px;
+		padding-left: 12px;
+		opacity: 1;
+	}
+
+	div.wui-menubar > .submenu > .main .button > .text {
+		font-size: var(--wui-menubar-submenu-button-textsize);
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button > .text > *,
+	div.wui-menubar > .submenu > .main .button > .text > * {
+		width: 130px;
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .button > .opener {
+		display: block;
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .group .button,
+	div.wui-menubar > .submenu > .main .group .button {
+		width: 100%;
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .group .button > .text,
+	div.wui-menubar > .submenu > .main .group .button > .text {
+		width: calc(100% - 44px);
+	}
+
+	div.wui-menubar:is(.expanded, .autoexpand:hover, .autoexpand:focus-within) > .bar > .main .group .button > .text > *,
+	div.wui-menubar > .submenu > .main .group .button > .text > * {
+		width: 100%;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button,
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button > .text,
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button > .text > * {
+		width: auto;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main {
+		gap: 1px;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button {
+		height: 30px;
+		padding: 0 10px;
+		gap: 10px;
+		justify-content: flex-start;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button.separator::before {
+		top: -4px;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button > :is(img, .icon) {
+		flex-shrink: 0;
+	}
+
+	div.wui-menubar:is(.quickpanel-submenu, .smallpanel-submenu) > .submenu > .main .button > .text {
+		min-width: 0;
+		padding-left: 0;
+		padding-right: 0;
+		flex-grow: 1;
+	}
+}
+
+/* wui-icon */
+
+div.wui-menubar > .bar > .main .button > .wui-icon {
+	--wui-icon-bgcolor-out: var(--wui-menubar-bar-button-iconcolor-out);
+	--wui-icon-bgcolor-over: var(--wui-menubar-bar-button-iconcolor-over);
+}
+
+div.wui-menubar > .bar > .main .button.selected > .wui-icon {
+	--wui-icon-bgcolor-out: var(--wui-menubar-bar-button-iconcolor-selected);
+	--wui-icon-bgcolor-over: var(--wui-menubar-bar-button-iconcolor-selected);
+}
+
+div.wui-menubar > .bar > .main .button.disabled > .wui-icon {
+	--wui-icon-bgcolor-out: var(--wui-menubar-bar-button-iconcolor-disabled);
+	--wui-icon-bgcolor-over: var(--wui-menubar-bar-button-iconcolor-disabled);
+}

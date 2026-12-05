@@ -4,7 +4,7 @@
 
 # WUIDatepicker
 
-Versión: `0.15`
+Versión: `0.16`
 
 Componente para la implementación de entradas de datos de tipo fecha basada en el elemento HTML `<input type="date">`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de entradas de datos de tipo fecha basada en 
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/datepicker/wui-datepicker-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.15.js) |
-| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.15.css) |
-| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.15.root.css) |
+| JS   | [src/wui-js/main/datepicker/wui-datepicker-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.16.js) |
+| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.16.css) |
+| CSS  | [src/wui-js/main/datepicker/wui-datepicker-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/datepicker/wui-datepicker-0.16.root.css) |
 
 ## Constructor
 
@@ -61,7 +61,7 @@ Componente para la implementación de entradas de datos de tipo fecha basada en 
 | accept          | `void`               | `accept()`<br><br>Acepta la selección actual y cierra el calendario. |
 | isOpen          | `boolean`            | `isOpen()`<br><br>Retorna si el calendario está abierto. |
 | isEmpty         | `boolean`            | `isEmpty()`<br><br>Retorna si el selector no tiene ninguna fecha seleccionada. |
-| isValid         | `boolean`            | `isValid()`<br><br>Retorna si el valor ingresado corresponde a una fecha válida. |
+| isValid         | `boolean`            | `isValid()`<br><br>Retorna si el valor tiene el formato `YYYY-MM-DD` (verificado mediante expresión regular; no valida que la fecha exista en el calendario). Retorna `true` cuando el valor está vacío. |
 | destroy         | `void`               | `destroy()`<br><br>Destructor. |
 
 ## Variables CSS
@@ -166,9 +166,9 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.js"></script>
 ```
 
 Código HTML:

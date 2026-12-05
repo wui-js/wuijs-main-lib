@@ -1,0 +1,146 @@
+/*
+@file wui-buttonbar-0.1.css
+@class WUIButtonbar
+@version 0.1
+@author Sergio E. Belmar V. (wuijs.project@gmail.com)
+@copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
+*/
+
+.wui-buttonbar,
+.wui-buttonbar * {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.wui-buttonbar {
+	display: inline-flex;
+	flex-direction: row;
+	align-items: center;
+	gap: var(--wui-buttonbar-button-margin);
+}
+
+.wui-buttonbar.join {
+	box-shadow: var(--wui-buttonbar-shadow);
+	border-width: var(--wui-buttonbar-borderwidth);
+	border-style: solid;
+	border-color: var(--wui-buttonbar-bordercolor);
+	border-radius: var(--wui-buttonbar-borderradius);
+	background-color: var(--wui-buttonbar-bgcolor);
+	padding: var(--wui-buttonbar-padding);
+	overflow: hidden;
+	gap: 0;
+}
+
+.wui-buttonbar.flat {
+	box-shadow: none;
+}
+
+/* button */
+
+.wui-buttonbar > button {
+	position: relative;
+	display: flex;
+	min-width: var(--wui-buttonbar-button-minwidth);
+	height: var(--wui-buttonbar-button-height);
+	box-shadow: var(--wui-buttonbar-shadow);
+	margin: 0;
+	outline: none;
+	border-width: var(--wui-buttonbar-borderwidth);
+	border-style: solid;
+	border-color: var(--wui-buttonbar-bordercolor);
+	border-radius: var(--wui-buttonbar-borderradius);
+	background-color: var(--wui-buttonbar-bgcolor);
+	padding-top: 0;
+	padding-left: var(--wui-buttonbar-button-horizontalpadding);
+	padding-right: var(--wui-buttonbar-button-horizontalpadding);
+	padding-bottom: 0;
+	cursor: pointer;
+	transition: color .2s;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	white-space: nowrap;
+	font-size: var(--wui-buttonbar-button-textsize);
+	font-weight: inherit;
+}
+
+.wui-buttonbar.join > button {
+	box-shadow: none;
+	border-width: 0;
+	border-radius: var(--wui-buttonbar-button-borderradius);
+	background-color: transparent;
+}
+
+.wui-buttonbar.flat > button {
+	box-shadow: none;
+}
+
+.wui-buttonbar > button:not(.selected):enabled {
+	background-image: linear-gradient(var(--wui-buttonbar-button-bgcolor-out), var(--wui-buttonbar-button-bgcolor-out));
+	color: var(--wui-buttonbar-button-textcolor-out);
+}
+
+.wui-buttonbar > button:not(.selected):enabled:is(:hover, :focus-visible) {
+	background-image: linear-gradient(var(--wui-buttonbar-button-bgcolor-over), var(--wui-buttonbar-button-bgcolor-over));
+	color: var(--wui-buttonbar-button-textcolor-over);
+}
+
+.wui-buttonbar > button.selected:enabled {
+	background-image: linear-gradient(var(--wui-buttonbar-button-bgcolor-selected), var(--wui-buttonbar-button-bgcolor-selected));
+	color: var(--wui-buttonbar-button-textcolor-selected);
+}
+
+.wui-buttonbar > button:disabled {
+	box-shadow: none;
+	background-image: linear-gradient(var(--wui-buttonbar-button-bgcolor-disabled), var(--wui-buttonbar-button-bgcolor-disabled));
+	cursor: default;
+	color: var(--wui-buttonbar-button-textcolor-disabled);
+}
+
+.wui-buttonbar.join:not(.flat) > button.selected:enabled {
+	box-shadow: var(--wui-buttonbar-button-shadow-selected);
+}
+
+.wui-buttonbar.join > button:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: var(--wui-buttonbar-button-separator-verticalmargin);
+	right: 0;
+	bottom: var(--wui-buttonbar-button-separator-verticalmargin);
+	width: 1px;
+	background-color: var(--wui-buttonbar-button-separatorcolor-out);
+}
+
+.wui-buttonbar.join > button:not(:last-child):enabled:is(:hover, :focus-visible)::after,
+.wui-buttonbar.join > button:enabled:has(+ button:enabled:is(:hover, :focus-visible))::after,
+.wui-buttonbar.join > button.selected:enabled:not(:last-child)::after,
+.wui-buttonbar.join > button:has(+ button.selected:enabled)::after {
+	background-color: var(--wui-buttonbar-button-separatorcolor-selected);
+}
+
+.wui-buttonbar.join > button:disabled:not(:last-child)::after {
+	background-color: var(--wui-buttonbar-button-separatorcolor-disabled);
+}
+
+@media screen and (max-width: 767px) {
+
+	.wui-buttonbar > button {
+		min-width: var(--wui-buttonbar-mobile-button-minwidth);
+		height: var(--wui-buttonbar-mobile-button-height);
+		font-size: var(--wui-buttonbar-mobile-button-textsize);
+	}
+}
+
+/* icon */
+
+.wui-buttonbar > button > :is(div, img) {
+	width: var(--wui-buttonbar-button-iconsize);
+	height: var(--wui-buttonbar-button-iconsize);
+	flex-shrink: 0;
+	pointer-events: none;
+}
+
+.wui-buttonbar > button > div[class] {
+	background-color: currentColor;
+}

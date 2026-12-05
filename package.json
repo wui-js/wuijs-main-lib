@@ -1,9 +1,9 @@
 {
   "name": "@wui-js/main",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "license": "Apache-2.0",
   "author": "Sergio E. Belmar V. <wuijs.project@gmail.com>",
-  "description": "WUI/JS Main Lib - Open-source vanilla JavaScript/CSS library of 30 UI classes for building web user interfaces, usable independently or together.",
+  "description": "WUI/JS Main Lib - Open-source vanilla JavaScript/CSS library of 31 UI classes for building web user interfaces, usable independently or together.",
   "keywords": [
     "ui",
     "components",
@@ -39,8 +39,8 @@
     "loader/",
     "tooltip/",
     "modal/",
-    "paging/",
     "slider/",
+    "paging/",
     "tabs/",
     "menubar/",
     "tree/",
@@ -56,6 +56,7 @@
     "switch/",
     "intensity/",
     "button/",
+    "buttonbar/",
     "codebox/",
     "markdown/"
   ],

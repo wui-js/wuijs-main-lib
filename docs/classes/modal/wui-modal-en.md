@@ -4,7 +4,7 @@
 
 # WUIModal
 
-Version: `0.14`
+Version: `0.15`
 
 Component for the implementation of dialog boxes (type `message`) and pop-up windows (type `page`).
 
@@ -12,9 +12,9 @@ Component for the implementation of dialog boxes (type `message`) and pop-up win
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/modal/wui-modal-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.js) |
-| CSS  | [src/wui-js/main/modal/wui-modal-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.css) |
-| CSS  | [src/wui-js/main/modal/wui-modal-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.14.root.css) |
+| JS   | [src/wui-js/main/modal/wui-modal-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.15.js) |
+| CSS  | [src/wui-js/main/modal/wui-modal-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.15.css) |
+| CSS  | [src/wui-js/main/modal/wui-modal-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/modal/wui-modal-0.15.root.css) |
 
 ## Constructor
 
@@ -30,7 +30,7 @@ Component for the implementation of dialog boxes (type `message`) and pop-up win
 | mode            | `string`   | `"page"`      | (get/set)<br><br>Display mode of the modal.<br><br>Values:<br>• `"message"`: dialog box.<br>• `"page"`: pop-up window.<br>• `"smallpage"`: small pop-up window.<br>• `"slidepage"`: side pop-up window.<br><br>In mobile mode, the `"page"` and `"slidepage"` modes are displayed as a sheet that slides up from the bottom of the screen. |
 | slidePosition   | `string`   | `"right"`     | (get/set)<br><br>Side of the screen on which the modal opens and closes when the `mode` property is `"slidepage"`.<br><br>Values:<br>• `"left"`<br>• `"right"`<br><br>It is applied on the next opening of the modal. It has no effect in mobile mode. |
 | overlay         | `boolean`  | `true`        | (get/set)<br><br>Defines whether the background overlay is displayed. In mobile mode the overlay is always displayed.<br><br>When the `mode` property is `"slidepage"` and the value is `false`, the container element fits the modal box, allowing interaction with the background page. |
-| priority        | `boolean`  | `false`       | (get/set)<br><br>Defines whether the modal has stacking priority (`z-index`) over modals without priority. |
+| priority        | `boolean`  | `false`       | (get/set)<br><br>Defines whether the modal has stacking priority (`z-index`). A modal with priority opens with `z-index` `1001` (the `priority` class sets `1000` as the base) regardless of the open modals; one without priority opens above the open modal with the highest `z-index`, starting at `104`. |
 | transitionDelay | `number`   | `300`         | (get/set)<br><br>Duration of the modal opening and closing transitions in milliseconds. The maximize transition lasts one tenth of this value. |
 | onStartOpen     | `function` | `null`        | (get/set)<br><br>Function that is executed when the modal starts opening. If it returns exactly `false`, the opening is cancelled. |
 | onOpen          | `function` | `null`        | (get/set)<br><br>Function that is executed when the modal has completely opened. |
@@ -174,11 +174,11 @@ nav > button {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.14.css">
-<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.14.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/modal/wui-modal-0.15.css">
+<script type="text/javascript" src="/libraries/wui-js/main/modal/wui-modal-0.15.js"></script>
 ```
 
 HTML code:

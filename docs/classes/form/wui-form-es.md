@@ -4,7 +4,7 @@
 
 # WUIForm
 
-Versión: `0.16`
+Versión: `0.17`
 
 Componente para la implementación de formularios de datos. Este componente permite la implementación de elementos HTML de entrada de datos tales como `<input>`, `<select>` y `<textarea>` y objetos de la librería WUI como `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity` y `WUIButton`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de formularios de datos. Este componente perm
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/form/wui-form-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.js) |
-| CSS  | [src/wui-js/main/form/wui-form-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.css) |
-| CSS  | [src/wui-js/main/form/wui-form-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.root.css) |
+| JS   | [src/wui-js/main/form/wui-form-0.17.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.js) |
+| CSS  | [src/wui-js/main/form/wui-form-0.17.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.css) |
+| CSS  | [src/wui-js/main/form/wui-form-0.17.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.root.css) |
 
 ## Constructor
 
@@ -30,8 +30,8 @@ Componente para la implementación de formularios de datos. Este componente perm
 | bodyItems          | `array`    | `[]`                 | (get/set)<br><br>Arreglo de conjuntos de campos (`{ items: [...] }`) que describen declarativamente el cuerpo del formulario. Se utiliza como valor por defecto del parámetro `bodyItems` de `buildHtml()`. |
 | footerItems        | `array`    | `[]`                 | (get/set)<br><br>Arreglo de descriptores de botones/enlaces del pie del formulario. Se utiliza como valor por defecto del parámetro `footerItems` de `buildHtml()`. |
 | fieldsetBackground | `boolean`  | `true`               | (get/set)<br><br>Define si los conjuntos de campos (`fieldset`) muestran el fondo `--wui-form-fieldset-bgcolor`. En `false` agrega la clase `transparent-fieldsets` al elemento principal al ejecutar `init()`. Para un conjunto puntual se usa la opción `background` de `bodyItems`. |
-| fieldMode          | `string`   | `"stack"`            | (get/set)<br><br>Orden de la etiqueta y la entrada de datos de los campos. Se aplica al ejecutar `init()`.<br><br>Valores:<br>• `"stack"`, en columna, excepto los campos con la clase `inline`.<br>• `"inline"`, en fila, excepto los campos con la clase `stack` (agrega `inline-fields` al elemento principal).<br>• `"auto"`, como `"inline"` y, en móvil (ancho de hasta 767px), como `"stack"`. |
-| fieldStyle         | `string`   | `"fill"`             | (get/set)<br><br>Estilo de los campos del formulario. Agrega las clases CSS correspondientes al elemento principal del formulario al ejecutar `init()`.<br><br>Valores:<br>• `"fill"`, relleno (`fill-fields`).<br>• `"roundfill"`, relleno con esquinas redondeadas (`fill-fields round-fields`).<br>• `"border"`, borde (`border-fields`).<br>• `"roundborder"`, borde con esquinas redondeadas (`border-fields round-fields`).<br>• `"line"`, línea inferior (`line-fields`). |
+| fieldLayout          | `string`   | `"stack"`            | (get/set)<br><br>Orden de la etiqueta y la entrada de datos de los campos. Se aplica al ejecutar `init()`.<br><br>Valores:<br>• `"stack"`, en columna, excepto los campos con la clase `inline`.<br>• `"inline"`, en fila, excepto los campos con la clase `stack` (agrega `inline-fields` al elemento principal).<br>• `"auto"`, como `"inline"` y, en móvil (ancho de hasta 767px), como `"stack"`. |
+| fieldStyle         | `string`   | `"box"`              | (get/set)<br><br>Estilo de los campos del formulario. Agrega las clases CSS correspondientes al elemento principal del formulario al ejecutar `init()`.<br><br>Valores:<br>• `"box"`, campo en caja (`box-fields`). El relleno, el borde y las esquinas se definen con las variables CSS `--wui-form-input-bgcolor-*`, `--wui-form-input-bordercolor-*` y `--wui-form-input-borderradius`: con `--wui-form-input-bordercolor-out` transparente el borde solo aparece en hover y foco (relleno), y con `--wui-form-input-borderradius` igual a la mitad de `--wui-form-input-height` las esquinas quedan redondeadas.<br>• `"line"`, línea inferior (`line-fields`). |
 | submit             | `boolean`  | `true`               | (get/set)<br><br>Define si el formulario debe enviarse de forma nativa al ocurrir el evento submit. |
 | onScrolling        | `function` | `null`               | (get/set)<br><br>Función que se ejecuta al desplazar el contenido del cuerpo del formulario. |
 | onSubmit           | `function` | `null`               | (get/set)<br><br>Función que se ejecuta al enviar el formulario. |
@@ -51,15 +51,17 @@ Componente para la implementación de formularios de datos. Este componente perm
 | getRightIcon  | `HTMLElement`                                              | `getRightIcon(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML de la sección del ícono final del campo identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | getLabel      | `HTMLLabelElement`                                         | `getLabel(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML de la sección de la etiqueta del campo identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | getInput      | `HTMLInputElement\|HTMLSelectElement\|HTMLTextAreaElement` | `getInput(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML de la sección del campo de entrada identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
-| getData       | `HTMLDataElement`                                          | `getData(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML de la sección de datos del campo identificado por el nombre de la clase de estilo. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
-| getText       | `HTMLElement`                                              | `getText(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML de texto auxiliar identificado por el nombre de la clase de estilo. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
-| getValue      | `string`                                                   | `getValue(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el valor del campo de entrada identificado por el nombre del campo de entrada o el valor del campo de salida identificado por el nombre de la clase de estilo. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
+| getComponent  | `HTMLElement`                                              | `getComponent(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML raíz del componente WUI (`wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker`, `wui-avatarpicker`, `wui-switch` o `wui-intensity`) del campo identificado por el nombre del campo de entrada, o `null` si el campo no contiene un componente. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
+| getData       | `HTMLDataElement`                                          | `getData(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML de la sección de datos del campo identificado por el atributo `name` del elemento `<data>`. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
+| getText       | `HTMLElement`                                              | `getText(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el elemento HTML de texto auxiliar identificado por el atributo `name` del elemento `<data>`. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
+| getValue      | `string`                                                   | `getValue(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Retorna el valor del campo de entrada identificado por el nombre del campo de entrada o el valor del campo de salida identificado por el atributo `name` del elemento `<data>`. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | setType       | `void`                                                     | `setType(name, type[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• type:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Establece el tipo del campo de entrada identificado por el nombre del campo de entrada mediante el atributo `type` de la etiqueta `<input>`. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | setValue      | `HTMLInputElement\|HTMLSelectElement\|HTMLTextAreaElement` | `setValue(name, value[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• value:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Establece el valor del campo de entrada identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
-| setData       | `HTMLDataElement`                                          | `setData(name, value[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• value:** `mixed`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Establece el valor del elemento HTML de la sección de datos del campo identificado por el nombre de la clase de estilo. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
-| setText       | `HTMLElement`                                              | `setText(name, value[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• value:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Establece el contenido del elemento HTML de texto auxiliar identificado por el nombre de la clase de estilo. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
+| setData       | `HTMLDataElement`                                          | `setData(name, value[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• value:** `mixed`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Establece el valor del elemento HTML de la sección de datos del campo identificado por el atributo `name` del elemento `<data>`. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
+| setText       | `HTMLElement`                                              | `setText(name, value[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• value:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Establece el contenido del elemento HTML de texto auxiliar identificado por el atributo `name` del elemento `<data>`. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | setEnabled    | `void`                                                     | `setEnabled(name, value[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• value:** `boolean`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Habilita o deshabilita el campo identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | buildHtml     | `void`                                                     | `buildHtml([{ bodyItems, footerItems }])`<br><br>Parámetros:<br>**• bodyItems:** `array` (opcional, por defecto `this.bodyItems`)<br>**• footerItems:** `array` (opcional, por defecto `this.footerItems`)<br><br>Construye el HTML del cuerpo y del pie del formulario a partir de descriptores declarativos, sin instanciar los objetos WUI/JS de cada campo (eso corresponde al consumidor, sobre el HTML ya construido). Se invoca automáticamente desde `init()`. Ver [Construcción declarativa con `buildHtml()`](#wui-form-buildhtml) más abajo. |
+| init          | `void`                                                     | `init()`<br><br>Inicializa el formulario: ejecuta `buildHtml()`, aplica las clases de estilo y conecta el evento `submit`. |
 | reset         | `void`                                                     | `reset()`<br><br>Restablece los valores del formulario. |
 | focus         | `void`                                                     | `focus(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Establece el foco en el campo identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | blur          | `void`                                                     | `blur(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Quita el foco del campo identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
@@ -67,6 +69,15 @@ Componente para la implementación de formularios de datos. Este componente perm
 | change        | `void`                                                     | `change(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Desencadena el evento change en el campo identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | autosize      | `void`                                                     | `autosize(name[, position])`<br><br>Parámetros:<br>**• name:** `string`<br>**• position:** `number` (opcional, por defecto `0`)<br><br>Ajusta automáticamente la altura de un campo de texto `<textarea>` identificado por el nombre del campo de entrada. Para campos de tipo arreglo (`name="...[]"`), `position` selecciona la ocurrencia a la que apuntar. |
 | destroy       | `void`                                                     | `destroy()`<br><br>Destructor. |
+
+## Compatibilidad v0.16
+
+Los nombres de la versión `0.16` se mantienen como alias que delegan en los nombres actuales, incluso en el constructor.
+Están obsoletos y pueden eliminarse en una versión futura.
+
+| Nombre `0.16` | Nombre actual |
+| ------------- | ------------- |
+| fieldMode     | fieldLayout   |
 
 ## Variables CSS
 
@@ -77,12 +88,17 @@ Componente para la implementación de formularios de datos. Este componente perm
 | `--wui-form-body-scroll-bgcolor-out`             | Color de fondo de la barra de desplazamiento del cuerpo en estado normal. |
 | `--wui-form-body-scroll-bgcolor-over`            | Color de fondo de la barra de desplazamiento del cuerpo en estado hover/activo. |
 | `--wui-form-textsize`                            | Tamaño del texto del formulario: leyendas, campos, textos, mensajes y enlaces `.link`. |
-| `--wui-form-small-textsize`                      | Tamaño del texto de los textos y mensajes `.small`. |
+| `--wui-form-smalltextsize`                       | Tamaño del texto de los textos y mensajes `.small`. |
+| `--wui-form-outertext-borderradius`              | Radio de borde de los textos externos (`.outertext`) del cuerpo del formulario. |
+| `--wui-form-outertext-borderwidth`               | Ancho del borde de los textos externos (`.outertext`). |
+| `--wui-form-outertext-bordercolor`               | Color del borde de los textos externos (`.outertext`). |
+| `--wui-form-outertext-textcolor`                 | Color del texto de los textos externos (`.outertext`). |
 | `--wui-form-fieldset-bgcolor`                    | Color de fondo de los conjuntos de campos (`fieldset`). |
 | `--wui-form-fieldset-borderradius`               | Radio de borde de los conjuntos de campos (`fieldset`). |
 | `--wui-form-legend-texttransform`                | Transformación de texto para las leyendas (legend) de los conjuntos de campos. |
 | `--wui-form-legend-textcolor`                    | Color del texto de las leyendas (legend) de los conjuntos de campos. |
-| `--wui-form-label-inline-width`                  | Ancho de la columna izquierda (ícono izquierdo y etiqueta) de los campos en fila (clase `inline`, o `fieldMode` `inline` o `auto`). |
+| `--wui-form-label-inline-width`                  | Ancho de la columna izquierda (ícono izquierdo y etiqueta) de los campos en fila (clase `inline`, o `fieldLayout` `inline` o `auto`). |
+| `--wui-form-label-inline-lines`                  | Cantidad máxima de líneas de la etiqueta en los campos en fila con la clase `clamp` (o dentro de un formulario con `clamp-fields`). La etiqueta se centra y, pasada esa cantidad, el texto se corta. |
 | `--wui-form-label-textcolor-out`                 | Color del texto de las etiquetas (label) en estado normal. |
 | `--wui-form-label-textcolor-focus`               | Color del texto de las etiquetas (label) en estado focus. |
 | `--wui-form-label-textcolor-notempty`            | Color del texto de las etiquetas (label) cuando el campo no está vacío. |
@@ -162,7 +178,7 @@ Componente para la implementación de formularios de datos. Este componente perm
 | `--wui-form-mobile-input-borderradius`           | Radio de borde de los campos de entrada en modo móvil. |
 | `--wui-form-mobile-button-textsize`              | Tamaño del texto de los botones de los campos en modo móvil. |
 | `--wui-form-mobile-message-textsize`             | Tamaño del texto de los mensajes del formulario en modo móvil. |
-| `--wui-form-mobile-small-textsize`               | Tamaño del texto de los textos y mensajes `.small` en modo móvil. |
+| `--wui-form-mobile-smalltextsize`                | Tamaño del texto de los textos y mensajes `.small` en modo móvil. |
 
 > [!NOTE]
 > Los botones de la cabecera (`.header`) y del cuerpo (`.body`) toman los colores de `--wui-form-button-*`, unidos (`join` de `WUIButton`) o no: el formulario redefine en esas zonas las variables de color de `WUIButton` (`--wui-button-{default,submit,danger}-*` y `--wui-button-join-*`) con las suyas. Los botones del pie (`.footer`) conservan los colores de `WUIButton`.
@@ -193,11 +209,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.css">
-<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.16.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.css">
+<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.17.js"></script>
 ```
 
 Código HTML:
@@ -210,12 +226,12 @@ Código HTML:
 		<div class="body scroll">
 			<fieldset>
 				<legend>Conjunto de campos</legend>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon text-left-line"></div>
 					<label>Texto</label>
 					<input type="text" name="text" value="">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon list-check-line"></div>
 					<label>Selector</label>
 					<select name="select">
@@ -225,40 +241,40 @@ Código HTML:
 						<option value="value3">valor 3</option>
 					</select>
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon calendar-line"></div>
 					<label>Fecha</label>
 					<input type="date" name="date" value="">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon time-line"></div>
 					<label>Hora</label>
 					<input type="time" name="time" value="">
 				</div>
-				<div class="field icon-left autosize">
+				<div class="field lefticon autosize">
 					<div class="icon wui-icon text-paragraph-line"></div>
 					<label for="wuiTextarea">Área de texto</label>
 					<textarea name="textarea"></textarea>
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon palette-line"></div>
 					<label>Color</label>
 					<input type="color" name="color" value="">
 				</div>
-				<div class="field icon-left noborder">
+				<div class="field lefticon noborder">
 					<div class="icon wui-icon thermometer-half-line"></div>
 					<label>Rango</label>
 					<input type="range" name="range" value="">
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon check-line"></div>
 					<label for="checkbox" class="pointer">Caja de selección</label>
 					<input id="checkbox" type="checkbox" name="checkbox" value="1">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon chat-left-text-line"></div>
 					<label>Dato</label>
-					<data class="name" value="dato">dato</data>
+					<data class="name" name="name" value="dato">dato</data>
 				</div>
 				<div class="text my-text">
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -278,10 +294,13 @@ Código HTML:
 
 > [!NOTE]
 > Clases de estilo asignadas al ejecutar `init()`:
-> - Elemento principal, según `fieldMode`: `inline-fields` en `"inline"`, y en `"auto"` solo fuera de móvil. Cada campo invierte el modo con la clase `inline` (en fila) o `stack` (en columna). En fila, el ícono izquierdo y la etiqueta ocupan una columna izquierda de ancho `--wui-form-label-inline-width`, y la entrada de datos se alinea a la derecha: los campos de texto llenan la segunda columna con el estilo de `fieldStyle`, el switch, colorpicker, intensity y los botones conservan su tamaño, y `data` alinea su texto a la derecha. En columna, la etiqueta flota sobre la entrada de datos y, si no cabe, se acorta con puntos suspensivos; en un campo `data` sin borde (clase `noborder` o estilo `line`) salta de línea, y en un campo con switch, colorpicker, intensity, botón o casilla de verificación queda a la izquierda sin flotar, salta de línea y el control se alinea a la derecha. Para cambiar el ancho en un campo, use la llave `labelWidth` de `bodyItems` o redefina la variable en una regla CSS que apunte al campo (por ejemplo, `#myForm .field.name { --wui-form-label-inline-width: 240px; }`).
-> - Elemento principal, según `fieldStyle`: `fill-fields`, `border-fields` o `line-fields` (relleno, borde o línea inferior), más `round-fields` (esquinas redondeadas) en `"roundfill"` y `"roundborder"`.
+> - Elemento principal, según `fieldLayout`: `inline-fields` en `"inline"`, y en `"auto"` solo fuera de móvil. Cada campo invierte el modo con la clase `inline` (en fila) o `stack` (en columna). En fila, el ícono izquierdo y la etiqueta ocupan una columna izquierda de ancho `--wui-form-label-inline-width`, y la entrada de datos se alinea a la derecha: los campos de texto llenan la segunda columna con el estilo de `fieldStyle`, el switch, colorpicker, intensity y los botones conservan su tamaño, y `data` alinea su texto a la derecha. En columna, la etiqueta flota sobre la entrada de datos y, si no cabe, se acorta con puntos suspensivos; en un campo `data` sin borde (clase `noborder` o estilo `line`) salta de línea, y en un campo con switch, colorpicker, intensity, botón o casilla de verificación queda a la izquierda sin flotar, salta de línea y el control se alinea a la derecha. Para cambiar el ancho en un campo, use la llave `labelWidth` de `bodyItems` o redefina la variable en una regla CSS que apunte al campo (por ejemplo, `#myForm .field.name { --wui-form-label-inline-width: 240px; }`). Para que una etiqueta larga no haga crecer la fila, agregue la clase `clamp` al campo (o `clamp-fields` al elemento principal): la etiqueta se limita a `--wui-form-label-inline-lines` líneas (`2` por defecto) y se centra, el texto cortado termina con puntos suspensivos y el texto completo se muestra en el `title` al pasar el cursor sobre la etiqueta.
+> - Elemento principal, según `fieldStyle`: `box-fields` o `line-fields` (campo en caja o línea inferior).
 >
-> No declare estas clases en el HTML: `fieldStyle` siempre agrega su clase (por defecto `fill-fields`) y se combinaría con la declarada, y `fieldMode` agrega o quita `inline-fields`.
+> No declare estas clases en el HTML: `fieldStyle` siempre agrega su clase (por defecto `box-fields`) y se combinaría con la declarada, y `fieldLayout` agrega o quita `inline-fields`.
+
+> [!TIP]
+> Un `<fieldset>` que solo contiene un `<legend>` se comporta como subtítulo: queda con `margin-top: 10px` y su `<legend>` con `top: 0`. Sirve para titular una lista u otro elemento ubicado directo en el `.body` del formulario.
 
 Código JS:
 
@@ -323,28 +342,29 @@ un `<fieldset>` propio. `align` es opcional: `"center"` agrega la clase `center`
 | name       | `string`         | Atributo `name` del control de entrada. |
 | value      | `string\|number` | Valor inicial del control. |
 | label      | `string\|object` | Si es `string`, crea un `<label>` con ese texto. Si es `object`, crea el `<label>` sin texto (útil con `class`/`data` para integraciones como `WUILanguage`) y admite `for` (id del control a enlazar). |
-| icon       | `object`         | `{ class }`. Agrega el ícono a la izquierda del campo (clase `icon-left`). |
-| iconRight  | `object`         | `{ class }`. Agrega el ícono a la derecha del campo (clase `icon-right`). Si también se define `validate`, se usa este ícono y no se agrega uno vacío. |
+| leftIcon   | `object`         | `{ class }`. Agrega el ícono a la izquierda del campo (clase `lefticon`). Alias: `icon` (versión `0.16`). |
+| rightIcon  | `object`         | `{ class }`. Agrega el ícono a la derecha del campo (clase `righticon`). Si también se define `validate`, se usa este ícono y no se agrega uno vacío. Alias: `iconRight` (versión `0.16`). |
 | options    | `array`          | Para `select`/`wui-selectpicker`: arreglo de `{ value, text, selected, class, data }`. |
-| id         | `string`         | Id del elemento contenedor (para tipos `wui-*`, el `<div>` envolvente). |
+| id         | `string`         | Id del elemento contenedor. Aplica solo a tipos `wui-*` (el `<div>` envolvente); en tipos nativos se usa `inputId`. |
 | inputId    | `string`         | Id del control de entrada real (el `<input>`/`<select>` interno). |
 | min/max    | `string\|number` | Límites para `number`, `date`, `month`, `week`, `time`, `range`. |
-| mode       | `string`         | `"inline"` o `"stack"`: agrega esa clase al campo, que lo ordena en fila o en columna sin importar `fieldMode`. |
+| mode       | `string`         | `"inline"` o `"stack"`: agrega esa clase al campo, que lo ordena en fila o en columna sin importar `fieldLayout`. |
 | labelWidth | `string`         | Ancho de la columna de la etiqueta del campo en fila (por ejemplo, `"240px"`); redefine `--wui-form-label-inline-width` en el campo. Por defecto `"auto"`, que usa el ancho del formulario. |
 | align      | `string`         | Alineación del contenido del campo: `"left"` (por defecto), `"center"` o `"right"`. `"center"` y `"right"` agregan esa clase al campo; `"left"` o sin definir no agregan clase. |
 | noborder   | `boolean`        | Agrega la clase `noborder` al campo. |
+| clamp      | `boolean`        | Agrega la clase `clamp` al campo: limita su etiqueta a `--wui-form-label-inline-lines` líneas (véase `inline`). |
 | autosize   | `boolean`        | Para `textarea`: ajusta la altura automáticamente. |
 | resize     | `string`         | Para `textarea`: `"none"`, `"vertical"` u `"horizontal"`; agrega la clase `noresize`, `vresize` o `hresize`. |
 | hidden     | `boolean`        | Agrega la clase `hidden` al campo, que lo oculta. |
 | enabled    | `boolean`        | `false` deshabilita el campo, igual que `setEnabled(name, false)`: agrega el atributo `disabled` al control (o la clase `disabled` a `data`) y la clase `disabled` al ícono izquierdo. Por defecto `true`. |
-| validate   | `boolean`        | Agrega la clase `validate` al control y, si no se define `iconRight`, un ícono vacío a la derecha (clase `icon-right`). |
+| validate   | `boolean`        | Agrega la clase `validate` al control y, si no se define `rightIcon`, un ícono vacío a la derecha (clase `righticon`). |
 | text       | `string`         | Para los tipos estructurales `legend`, `p`, `message`: contenido de texto. |
 | class      | `string`         | Clase CSS adicional del elemento. |
 | data       | `object`         | Atributos `data-*` del elemento. |
 
 `footerItems` es un arreglo plano de descriptores de botón/enlace. Cada elemento admite `type` (`button`, por
 defecto, o `link`), `class`, `data`, `text` (`string` o `{ class }` para texto vía `WUILanguage`), `icon: { class }`,
-y — solo para `type: "link"` — `href`/`url` y `target`.
+y — solo para `type: "link"` — `href`/`url` y `target`. Un enlace (`type: "link"`) ignora `icon` y admite `text` solo como `string`.
 
 Ejemplo:
 
@@ -353,7 +373,7 @@ const form = new WUIForm({
 	selector: ".wui-form.my-form",
 	bodyItems: [{
 		items: [
-			{ name: "nickname", type: "text", label: "Nickname", icon: { class: "wui-icon person-line" } },
+			{ name: "nickname", type: "text", label: "Nickname", leftIcon: { class: "wui-icon person-line" } },
 			{ name: "role", type: "wui-selectpicker", label: "Role", options: [
 				{ value: "user", text: "User" },
 				{ value: "admin", text: "Admin" }

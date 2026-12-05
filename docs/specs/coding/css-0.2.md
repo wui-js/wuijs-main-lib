@@ -158,13 +158,13 @@ Sides in the order `top → left → right → bottom`:
 
 #### 5.2.5. Content layout
 
-`flex`, `-webkit-box-orient`, `flex-direction`, `flex-wrap`, `flex-flow`, `flex-grow`, `flex-shrink`, `flex-basis`,
-`align-content`, `align-items`, `align-self`, `justify-content`, `justify-items`, `justify-self`, `place-content`,
-`place-items`, `place-self`, `gap`, `row-gap`, `column-gap`, `order`, `grid`, `grid-column`, `grid-row`, `grid-area`,
-`grid-template-columns`, `grid-template-rows`, `grid-template-areas`, `grid-template`, `grid-auto-columns`,
-`grid-auto-rows`, `grid-auto-flow`, `columns`, `column-count`, `column-rule`, `column-span`, `column-width`,
-`list-style`, `list-style-type`, `list-style-position`, `list-style-image`, `table-layout`, `vertical-align`,
-`caption-side`, `empty-cells`.
+`flex`, `-webkit-box-orient`, `-webkit-box-pack`, `flex-direction`, `flex-wrap`, `flex-flow`, `flex-grow`,
+`flex-shrink`, `flex-basis`, `align-content`, `align-items`, `align-self`, `justify-content`, `justify-items`,
+`justify-self`, `place-content`, `place-items`, `place-self`, `gap`, `row-gap`, `column-gap`, `order`, `grid`,
+`grid-column`, `grid-row`, `grid-area`, `grid-template-columns`, `grid-template-rows`, `grid-template-areas`,
+`grid-template`, `grid-auto-columns`, `grid-auto-rows`, `grid-auto-flow`, `columns`, `column-count`, `column-rule`,
+`column-span`, `column-width`, `list-style`, `list-style-type`, `list-style-position`, `list-style-image`,
+`table-layout`, `vertical-align`, `caption-side`, `empty-cells`.
 
 #### 5.2.6. Typography and text
 
@@ -187,8 +187,8 @@ one is found, it is removed.
 When a property still needs its prefix, the prefixed declaration goes immediately before the standard one. A prefixed
 property without a standard equivalent (`-webkit-tap-highlight-color`) takes its place in §5.2.
 
-The prefixed properties without a standard equivalent are `-webkit-tap-highlight-color`, `-webkit-touch-callout` and
-`-webkit-box-orient`, and `-webkit-line-clamp` with `display: -webkit-box`. A vendor-prefixed pseudo-element
+The prefixed properties without a standard equivalent are `-webkit-tap-highlight-color`, `-webkit-touch-callout`, `-webkit-box-orient` and
+`-webkit-box-pack`, and `-webkit-line-clamp` with `display: -webkit-box`. `-webkit-box-pack` aligns the content along the axis of a `-webkit-box`, which `justify-content` does not do in that display, so it is the only way to center a line-clamped text vertically. A vendor-prefixed pseudo-element
 (`::-webkit-scrollbar`, `::-moz-range-thumb`) is a selector, not a property, and this rule does not apply to it.
 
 ```css
@@ -206,7 +206,7 @@ background-image: linear-gradient(...);
 
 ## 7. Comments
 
-Comments follow `specs-0.1.md` §8. The only form is a single line that names a rule, a section or a set of related
+Comments follow `specs-0.2.md` §8. The only form is a single line that names a rule, a section or a set of related
 rules.
 
 ```css
@@ -237,7 +237,7 @@ grep -rnE "^( {2}| {4})" {scope} --include="*.css"
 find {scope} -name "*.css" | xargs awk 'FNR==1{b=0} /^[ \t]*$/{if(b){print FILENAME":"FNR}; b=1; next} {b=0}'
 
 # §6 — prefixed property not immediately followed by its standard property, or prefixed value
-find {scope} -name "*.css" | xargs awk 'FNR==1{if(w!="")print w; w=""} {if(w!=""){if($0 !~ "^[[:space:]]*" s "[[:space:]]*:")print w; w=""}} match($0,/^[[:space:]]*-(webkit|moz|o|ms)-[a-z-]+[[:space:]]*:/){d=substr($0,RSTART,RLENGTH); gsub(/[[:space:]:]/,"",d); if(d !~ /^-webkit-(tap-highlight-color|touch-callout|box-orient|line-clamp)$/){s=d; sub(/^-[a-z]+-/,"",s); w=FILENAME":"FNR}; next} /:[^;{]*[[:space:](]-(webkit|moz|o|ms)-/ && !/display:[[:space:]]*-webkit-box/{print FILENAME":"FNR} END{if(w!="")print w}'
+find {scope} -name "*.css" | xargs awk 'FNR==1{if(w!="")print w; w=""} {if(w!=""){if($0 !~ "^[[:space:]]*" s "[[:space:]]*:")print w; w=""}} match($0,/^[[:space:]]*-(webkit|moz|o|ms)-[a-z-]+[[:space:]]*:/){d=substr($0,RSTART,RLENGTH); gsub(/[[:space:]:]/,"",d); if(d !~ /^-webkit-(tap-highlight-color|touch-callout|box-orient|box-pack|line-clamp)$/){s=d; sub(/^-[a-z]+-/,"",s); w=FILENAME":"FNR}; next} /:[^;{]*[[:space:](]-(webkit|moz|o|ms)-/ && !/display:[[:space:]]*-webkit-box/{print FILENAME":"FNR} END{if(w!="")print w}'
 
 # §7 — multi-line comments
 find {scope} -name "*.css" | xargs awk 'FNR==1{h=($0 ~ /^\/\*/)} h{if($0 ~ /\*\//)h=0; next} /\/\*/ && !/\*\//{print FILENAME":"FNR}'

@@ -13,8 +13,8 @@ When ordering lists, documentation headings or code calls that refer to the clas
 9. WUILoader
 10. WUITooltip
 11. WUIModal
-12. WUIPaging
-13. WUISlider
+12. WUISlider
+13. WUIPaging
 14. WUITabs
 15. WUIMenubar
 16. WUITree
@@ -30,5 +30,6 @@ When ordering lists, documentation headings or code calls that refer to the clas
 26. WUISwitch
 27. WUIIntensity
 28. WUIButton
-29. WUICodebox
-30. WUIMarkdown
+29. WUIButtonbar
+30. WUICodebox
+31. WUIMarkdown

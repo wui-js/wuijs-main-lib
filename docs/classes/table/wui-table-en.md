@@ -4,7 +4,7 @@
 
 # WUITable
 
-Version: `0.14`
+Version: `0.15`
 
 Component for the implementation of data tables. Unlike the `WUIList` object, the `WUITable` object includes a column header.
 
@@ -12,9 +12,9 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/table/wui-table-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.js) |
-| CSS  | [src/wui-js/main/table/wui-table-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.css) |
-| CSS  | [src/wui-js/main/table/wui-table-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.14.root.css) |
+| JS   | [src/wui-js/main/table/wui-table-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.js) |
+| CSS  | [src/wui-js/main/table/wui-table-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.css) |
+| CSS  | [src/wui-js/main/table/wui-table-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.root.css) |
 
 ## Constructor
 
@@ -84,7 +84,7 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | addColumn      | `void`        | `addColumn(options)`<br><br>Adds a new column settings to the object's column list, as defined in **Column Options**. |
 | addRow         | `void`        | `addRow(options)`<br><br>Adds a new row settings to the object's rows list, as defined by **Row Options**. |
 | print          | `void`        | `print([page])`<br><br>Arguments:<br>**• page:** `number`, page number. The default value corresponds to the `page` property. If a value other than the `page` property is passed as a parameter and if it is valid, the property will take that value.<br><br>Prints a table view; this view can be a page or the entire table depending on the `paging` property and the `page` parameter. |
-| sort           | `void`        | `first(index[, direction])`<br><br>Arguments:<br>**• index:** `number`, column number.<br>**• direction:** `string`, order direction, this can be: `"asc"` or `"desc"`. The default value is `asc`. |
+| sort           | `void`        | `sort(index[, direction])`<br><br>Arguments:<br>**• index:** `number`, column number.<br>**• direction:** `string` *optional*, order direction: `"asc"` or `"desc"`. If omitted, it toggles between both according to the current order of the column. |
 | selectRow      | `void`        | `selectRow(index[, selected])`<br><br>Arguments:<br>**• index:** `number`, row number.<br>**• selected:** `boolean`, row selection state. The default is `true`.<br><br>Select or unselect a row. |
 | selectPageRows | `void`        | `selectPageRows(page[, selected])`<br><br>Arguments:<br>**• page:** `number`, page number, starting at `0`.<br>**• selected:** `boolean`, rows selection state. The default is `true`.<br><br>Select or unselect all rows of a page. |
 | selectAllRows  | `void`        | `selectAllRows([selected])`<br><br>Arguments:<br>**• selected:** `boolean`, rows selection state. The default is `true`.<br><br>Select or unselect all rows of the data, including those of pages not displayed. |
@@ -93,8 +93,8 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | lastPage       | `void`        | `lastPage()`<br><br>Displays the view of the last page. |
 | prevPage       | `void`        | `prevPage()`<br><br>Displays the view of the previous page if it exists. |
 | nextPage       | `void`        | `nextPage()`<br><br>Displays the next page view if one exists. |
-| isPrevEnable   | `boolean`     | `isPrevEnable()`<br><br>Returns whether a previous page exists. |
-| isNextEnable   | `boolean`     | `isNextEnable()`<br><br>Returns whether a next page exists. |
+| hasPrevPage    | `boolean`     | `hasPrevPage()`<br><br>Returns whether a previous page exists. |
+| hasNextPage    | `boolean`     | `hasNextPage()`<br><br>Returns whether a next page exists. |
 | destroy        | `void`        | `destroy()`<br><br>Destroyer. |
 
 ## CSS Variables
@@ -106,7 +106,7 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | `--wui-table-borderradius`                     | Border radius for the table. |
 | `--wui-table-scroll-bgcolor-out`               | Background color of the horizontal scrollbar in normal state. |
 | `--wui-table-scroll-bgcolor-over`              | Background color of the horizontal scrollbar in hover/active state. |
-| `--wui-table-textsize`                         | Text size of the table. |
+| `--wui-table-column-textsize`                  | Text size of the column headers. |
 | `--wui-table-column-borderwidth`               | Border width for columns. |
 | `--wui-table-column-bordercolor-out`           | Border color of columns in normal state. |
 | `--wui-table-column-bordercolor-over`          | Border color of columns in hover/focus state. |
@@ -130,6 +130,7 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | `--wui-table-column-resizer-bordercolor-over`  | Border color of the column resizer in hover state. |
 | `--wui-table-column-dragger-bordercolor-over`  | Border color of the column during drag in hover state. |
 | `--wui-table-column-dragger-bgcolor-drop`      | Background color of the column when dropping during drag. |
+| `--wui-table-row-textsize`                     | Text size of the row cells. |
 | `--wui-table-row-borderwidth`                  | Border width for rows. |
 | `--wui-table-row-bordercolor-out`              | Border color of rows in normal state. |
 | `--wui-table-row-bordercolor-over`             | Border color of rows in hover/focus state. |
@@ -143,7 +144,8 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | `--wui-table-row-textcolor-over`               | Text color of rows in hover/focus state. |
 | `--wui-table-row-textcolor-selected`           | Text color of rows in selected state. |
 | `--wui-table-row-textcolor-disabled`           | Text color of rows in disabled state. |
-| `--wui-table-mobile-textsize`                  | Text size of the table in mobile mode. |
+| `--wui-table-mobile-column-textsize`           | Text size of the column headers in mobile mode. |
+| `--wui-table-mobile-row-textsize`              | Text size of the row cells in mobile mode. |
 
 ## Implementation
 
@@ -208,9 +210,9 @@ footer {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.14.css">
-<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.14.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.css">
+<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.15.js"></script>
 ```
 
 HTML code:

@@ -4,7 +4,7 @@
 
 # WUIList
 
-Version: `0.13`
+Version: `0.14`
 
 Component for the implementation of data lists and buttons for each row optionally.
 
@@ -12,9 +12,9 @@ Component for the implementation of data lists and buttons for each row optional
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/list/wui-list-0.13.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.js) |
-| CSS  | [src/wui-js/main/list/wui-list-0.13.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.css) |
-| CSS  | [src/wui-js/main/list/wui-list-0.13.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.13.root.css) |
+| JS   | [src/wui-js/main/list/wui-list-0.14.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.14.js) |
+| CSS  | [src/wui-js/main/list/wui-list-0.14.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.14.css) |
+| CSS  | [src/wui-js/main/list/wui-list-0.14.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/list/wui-list-0.14.root.css) |
 
 ## Constructor
 
@@ -56,6 +56,7 @@ Component for the implementation of data lists and buttons for each row optional
 | buttons      | `array`   | `[]`          | Array of button options for the row, in the same order as the `buttons` property. Each item accepts the `iconClass` (`string`), `bgcolor` (`string`), `danger` (`boolean`) and `enabled` (`boolean`) options, which take precedence over the same options defined in **Row Button Options**. |
 | over         | `boolean` | `true`        | Defines whether the row shows the hover/focus state (`--wui-list-row-bgcolor-over`, `--wui-list-row-textcolor-over`) and the pointer cursor. When `false`, adds the `non-over` class to the row. |
 | enabled      | `boolean` | `true`        | Defines whether the row is enabled. |
+| hidden       | `boolean` | `false`       | Defines whether the row is hidden. A hidden row is not displayed and the rounded borders move to the first and last visible rows. |
 
 ## Row Button Options
 
@@ -84,13 +85,14 @@ Component for the implementation of data lists and buttons for each row optional
 | addButton    | `void`        | `addButton(options)`<br><br>Adds a new row button settings to the object's list of row buttons, as defined by **RowButtonOptions**. |
 | print        | `void`        | `print([page])`<br><br>Arguments:<br>**• page:** `number`, page number. The default value corresponds to the `page` property. If a value other than the `page` property is passed as a parameter and if it is valid, the property will take that value.<br><br>Prints a list view; this view can be a page or the entire list depending on the `paging` property and the `page` parameter. |
 | enableRow    | `void`        | `enableRow(index[, enabled])`<br><br>Arguments:<br>**• index:** `number`, row number.<br>**• enabled:** `boolean`, row enable state. The default value is `true`.<br><br>Enables or disables a row. |
+| hiddenRow    | `void`        | `hiddenRow(index[, hidden])`<br><br>Arguments:<br>**• index:** `number`, row number.<br>**• hidden:** `boolean`, row hidden state. The default value is `true`.<br><br>Hides or shows a row and its inner row. Paging still counts hidden rows. |
 | openInnerRow | `void`        | `openInnerRow(index[, open])`<br><br>Arguments:<br>**• index:** `number`, row number.<br>**• open:** `boolean`, open state of the optional inner row content. The default value is `true`.<br><br>Opens or closes the optional inner row content. |
 | firstPage    | `void`        | `firstPage()`<br><br>Displays the view of the first page. |
 | lastPage     | `void`        | `lastPage()`<br><br>Displays the view of the last page. |
 | prevPage     | `void`        | `prevPage()`<br><br>Displays the view of the previous page if it exists. |
 | nextPage     | `void`        | `nextPage()`<br><br>Displays the next page view if one exists. |
-| isPrevEnable | `boolean`     | `isPrevEnable()`<br><br>Returns whether a previous page exists. |
-| isNextEnable | `boolean`     | `isNextEnable()`<br><br>Returns whether a next page exists. |
+| hasPrevPage  | `boolean`     | `hasPrevPage()`<br><br>Returns whether a previous page exists. |
+| hasNextPage  | `boolean`     | `hasNextPage()`<br><br>Returns whether a next page exists. |
 | destroy      | `void`        | `destroy()`<br><br>Destroyer. |
 
 ## CSS Variables
@@ -105,7 +107,11 @@ Component for the implementation of data lists and buttons for each row optional
 | `--wui-list-scroll-bgcolor-over`     | Background color of the scrollbar in hover/active state. |
 | `--wui-list-textsize`                | Text size of the list. |
 | `--wui-list-row-height`              | Height of list rows. |
+| `--wui-list-row-leftpadding`         | Left padding of the row, before the first column. |
+| `--wui-list-row-rightpadding`        | Right padding of the row, after the last column. |
 | `--wui-list-row-borderwidth`         | Border width for rows. |
+| `--wui-list-row-borderleftinset`     | Left inset of the bottom border of the rows, measured from the list edge. |
+| `--wui-list-row-borderrightinset`    | Right inset of the bottom border of the rows, measured from the list edge. |
 | `--wui-list-row-bordercolor-out`     | Border color of rows in normal state. |
 | `--wui-list-row-bordercolor-over`    | Border color of rows in hover/focus state. |
 | `--wui-list-row-bgcolor-out`         | Background color of rows in normal state. |
@@ -192,11 +198,11 @@ footer {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.13.css">
-<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.13.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.css">
+<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.14.js"></script>
 ```
 
 HTML code:

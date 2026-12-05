@@ -4,7 +4,7 @@
 
 # WUIForm
 
-Version: `0.16`
+Version: `0.17`
 
 Component for the implementation of data forms. This component allows the implementation of HTML data input elements such as `<input>`, `<select>`, and `<textarea>`, and WUI library objects such as `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity`, and `WUIButton`.
 
@@ -12,9 +12,9 @@ Component for the implementation of data forms. This component allows the implem
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/form/wui-form-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.js) |
-| CSS  | [src/wui-js/main/form/wui-form-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.css) |
-| CSS  | [src/wui-js/main/form/wui-form-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.16.root.css) |
+| JS   | [src/wui-js/main/form/wui-form-0.17.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.js) |
+| CSS  | [src/wui-js/main/form/wui-form-0.17.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.css) |
+| CSS  | [src/wui-js/main/form/wui-form-0.17.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.root.css) |
 
 ## Constructor
 
@@ -30,8 +30,8 @@ Component for the implementation of data forms. This component allows the implem
 | bodyItems          | `array`    | `[]`          | (get/set)<br><br>Array of field sets (`{ items: [...] }`) that declaratively describe the form body. Used as the default value of `buildHtml()`'s `bodyItems` parameter. |
 | footerItems        | `array`    | `[]`          | (get/set)<br><br>Array of button/link descriptors for the form footer. Used as the default value of `buildHtml()`'s `footerItems` parameter. |
 | fieldsetBackground | `boolean`  | `true`        | (get/set)<br><br>Defines whether the field sets (`fieldset`) show the `--wui-form-fieldset-bgcolor` background. When `false`, adds the `transparent-fieldsets` class to the main element when `init()` is executed. For a single set, use the `background` option of `bodyItems`. |
-| fieldMode          | `string`   | `"stack"`     | (get/set)<br><br>Order of the label and the data input of the fields. Applied when `init()` is executed.<br><br>Values:<br>• `"stack"`, in a column, except the fields with the `inline` class.<br>• `"inline"`, in a row, except the fields with the `stack` class (adds `inline-fields` to the main element).<br>• `"auto"`, like `"inline"` and, on mobile (width up to 767px), like `"stack"`. |
-| fieldStyle         | `string`   | `"fill"`      | (get/set)<br><br>Form field style. Adds the corresponding CSS classes to the main form element when `init()` is executed.<br><br>Values:<br>• `"fill"`, fill (`fill-fields`).<br>• `"roundfill"`, fill with rounded corners (`fill-fields round-fields`).<br>• `"border"`, border (`border-fields`).<br>• `"roundborder"`, border with rounded corners (`border-fields round-fields`).<br>• `"line"`, bottom line (`line-fields`). |
+| fieldLayout          | `string`   | `"stack"`     | (get/set)<br><br>Order of the label and the data input of the fields. Applied when `init()` is executed.<br><br>Values:<br>• `"stack"`, in a column, except the fields with the `inline` class.<br>• `"inline"`, in a row, except the fields with the `stack` class (adds `inline-fields` to the main element).<br>• `"auto"`, like `"inline"` and, on mobile (width up to 767px), like `"stack"`. |
+| fieldStyle         | `string`   | `"box"`       | (get/set)<br><br>Form field style. Adds the corresponding CSS classes to the main form element when `init()` is executed.<br><br>Values:<br>• `"box"`, boxed field (`box-fields`). The fill, the border and the corners are defined with the CSS variables `--wui-form-input-bgcolor-*`, `--wui-form-input-bordercolor-*` and `--wui-form-input-borderradius`: with a transparent `--wui-form-input-bordercolor-out` the border only shows on hover and focus (fill), and with `--wui-form-input-borderradius` equal to half of `--wui-form-input-height` the corners are rounded.<br>• `"line"`, bottom line (`line-fields`). |
 | submit             | `boolean`  | `true`        | (get/set)<br><br>Defines whether the form should be submitted natively when the submit event occurs. |
 | onScrolling        | `function` | `null`        | (get/set)<br><br>Function run when the content of the form body is scrolled. |
 | onSubmit           | `function` | `null`        | (get/set)<br><br>Function run when the form is submitted. |
@@ -51,15 +51,17 @@ Component for the implementation of data forms. This component allows the implem
 | getRightIcon  | `HTMLElement`                                              | `getRightIcon(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the HTML element of the field's trailing icon section identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | getLabel      | `HTMLLabelElement`                                         | `getLabel(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the HTML element of the section of the field label identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | getInput      | `HTMLInputElement\|HTMLSelectElement\|HTMLTextAreaElement` | `getInput(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the HTML element of the input field section identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
-| getData       | `HTMLDataElement`                                          | `getData(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the HTML element of the data section of the field identified by the style class name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
-| getText       | `HTMLElement`                                              | `getText(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the auxiliary HTML text element identified by the style class name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
-| getValue      | `string`                                                   | `getValue(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the value of the input field identified by the input field name or the value of the output field identified by the style class name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
+| getComponent  | `HTMLElement`                                              | `getComponent(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the root HTML element of the WUI component (`wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker`, `wui-avatarpicker`, `wui-switch` or `wui-intensity`) of the field identified by the input field name, or `null` if the field has no component. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
+| getData       | `HTMLDataElement`                                          | `getData(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the HTML element of the data section of the field identified by the `name` attribute of the `<data>` element. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
+| getText       | `HTMLElement`                                              | `getText(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the auxiliary HTML text element identified by the `name` attribute of the `<data>` element. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
+| getValue      | `string`                                                   | `getValue(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Returns the value of the input field identified by the input field name or the value of the output field identified by the `name` attribute of the `<data>` element. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | setType       | `void`                                                     | `setType(name, type[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• type:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Sets the type of the input field identified by the input field name using the `type` attribute of the `<input>` tag. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | setValue      | `HTMLInputElement\|HTMLSelectElement\|HTMLTextAreaElement` | `setValue(name, value[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• value:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Sets the value of the input field identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
-| setData       | `HTMLDataElement`                                          | `setData(name, value[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• value:** `mixed`<br>**• position:** `number` (optional, default `0`)<br><br>Sets the value of the HTML element in the data section of the field identified by the style class name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
-| setText       | `HTMLElement`                                              | `setText(name, value[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• value:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Sets the content of the auxiliary text HTML element identified by the style class name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
+| setData       | `HTMLDataElement`                                          | `setData(name, value[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• value:** `mixed`<br>**• position:** `number` (optional, default `0`)<br><br>Sets the value of the HTML element in the data section of the field identified by the `name` attribute of the `<data>` element. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
+| setText       | `HTMLElement`                                              | `setText(name, value[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• value:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Sets the content of the auxiliary text HTML element identified by the `name` attribute of the `<data>` element. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | setEnabled    | `void`                                                     | `setEnabled(name, value[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• value:** `boolean`<br>**• position:** `number` (optional, default `0`)<br><br>Enables or disables the field identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | buildHtml     | `void`                                                     | `buildHtml([{ bodyItems, footerItems }])`<br><br>Arguments:<br>**• bodyItems:** `array` (optional, default `this.bodyItems`)<br>**• footerItems:** `array` (optional, default `this.footerItems`)<br><br>Builds the form body and footer HTML from declarative descriptors, without instantiating each field's WUI/JS object (that is left to the consumer, over the already-built HTML). Called automatically from `init()`. See [Declarative building with `buildHtml()`](#wui-form-buildhtml) below. |
+| init          | `void`                                                     | `init()`<br><br>Initializes the form: runs `buildHtml()`, applies the style classes and wires the `submit` event. |
 | reset         | `void`                                                     | `reset()`<br><br>Resets the form values. |
 | focus         | `void`                                                     | `focus(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Sets the focus to the field identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | blur          | `void`                                                     | `blur(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Removes focus from the field identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
@@ -67,6 +69,15 @@ Component for the implementation of data forms. This component allows the implem
 | change        | `void`                                                     | `change(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Triggers the change event in the field identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | autosize      | `void`                                                     | `autosize(name[, position])`<br><br>Arguments:<br>**• name:** `string`<br>**• position:** `number` (optional, default `0`)<br><br>Automatically adjusts the height of a text field `<textarea>` identified by the input field name. For array-type inputs (`name="...[]"`), `position` selects which occurrence to target. |
 | destroy       | `void`                                                     | `destroy()`<br><br>Destroyer. |
+
+## v0.16 Compatibility
+
+The version `0.16` names are kept as aliases that delegate to the current names, including in the constructor. They are
+deprecated and may be removed in a future version.
+
+| `0.16` name | Current name |
+| ----------- | ------------ |
+| fieldMode   | fieldLayout  |
 
 ## CSS Variables
 
@@ -77,12 +88,17 @@ Component for the implementation of data forms. This component allows the implem
 | `--wui-form-body-scroll-bgcolor-out`             | Background color of the body scrollbar in normal state. |
 | `--wui-form-body-scroll-bgcolor-over`            | Background color of the body scrollbar in hover/active state. |
 | `--wui-form-textsize`                            | Text size of the form: legends, fields, texts, messages and `.link` links. |
-| `--wui-form-small-textsize`                      | Text size of the `.small` texts and messages. |
+| `--wui-form-smalltextsize`                       | Text size of the `.small` texts and messages. |
+| `--wui-form-outertext-borderradius`              | Border radius of the outer texts (`.outertext`) of the form body. |
+| `--wui-form-outertext-borderwidth`               | Border width of the outer texts (`.outertext`). |
+| `--wui-form-outertext-bordercolor`               | Border color of the outer texts (`.outertext`). |
+| `--wui-form-outertext-textcolor`                 | Text color of the outer texts (`.outertext`). |
 | `--wui-form-fieldset-bgcolor`                    | Background color of the field sets (`fieldset`). |
 | `--wui-form-fieldset-borderradius`               | Border radius of the field sets (`fieldset`). |
 | `--wui-form-legend-texttransform`                | Text transformation for fieldset legends. |
 | `--wui-form-legend-textcolor`                    | Text color of fieldset legends. |
-| `--wui-form-label-inline-width`                  | Width of the left column (left icon and label) of fields in a row (`inline` class, or `fieldMode` `inline` or `auto`). |
+| `--wui-form-label-inline-width`                  | Width of the left column (left icon and label) of fields in a row (`inline` class, or `fieldLayout` `inline` or `auto`). |
+| `--wui-form-label-inline-lines`                  | Maximum number of lines of the label in the fields in a row with the `clamp` class (or inside a form with `clamp-fields`). The label is centered and, beyond that number, the text is cut. |
 | `--wui-form-label-textcolor-out`                 | Text color of labels in normal state. |
 | `--wui-form-label-textcolor-focus`               | Text color of labels in focus state. |
 | `--wui-form-label-textcolor-notempty`            | Text color of labels when the field is not empty. |
@@ -162,7 +178,7 @@ Component for the implementation of data forms. This component allows the implem
 | `--wui-form-mobile-input-borderradius`           | Border radius of input fields in mobile mode. |
 | `--wui-form-mobile-button-textsize`              | Text size of the field buttons in mobile mode. |
 | `--wui-form-mobile-message-textsize`             | Text size of form messages in mobile mode. |
-| `--wui-form-mobile-small-textsize`               | Text size of the `.small` texts and messages in mobile mode. |
+| `--wui-form-mobile-smalltextsize`                | Text size of the `.small` texts and messages in mobile mode. |
 
 > [!NOTE]
 > Header (`.header`) and body (`.body`) buttons take the `--wui-form-button-*` colors, joined (`join` of `WUIButton`) or not: in those areas the form redefines the `WUIButton` color variables (`--wui-button-{default,submit,danger}-*` and `--wui-button-join-*`) with its own. Footer (`.footer`) buttons keep the `WUIButton` colors.
@@ -193,11 +209,11 @@ nav {
 HTML Head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.16.css">
-<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.16.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.css">
+<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.17.js"></script>
 ```
 
 HTML code:
@@ -210,12 +226,12 @@ HTML code:
 		<div class="body scroll">
 			<fieldset>
 				<legend>Fieldset</legend>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon text-left-line"></div>
 					<label>Text</label>
 					<input type="text" name="text" value="">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon list-check-line"></div>
 					<label>Select</label>
 					<select name="select">
@@ -225,40 +241,40 @@ HTML code:
 						<option value="value3">value 3</option>
 					</select>
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon calendar-line"></div>
 					<label>Date</label>
 					<input type="date" name="date" value="">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon time-line"></div>
 					<label>Time</label>
 					<input type="time" name="time" value="">
 				</div>
-				<div class="field icon-left autosize">
+				<div class="field lefticon autosize">
 					<div class="icon wui-icon text-paragraph-line"></div>
 					<label for="wuiTextarea">Text area</label>
 					<textarea name="textarea"></textarea>
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon palette-line"></div>
 					<label>Color</label>
 					<input type="color" name="color" value="">
 				</div>
-				<div class="field icon-left noborder">
+				<div class="field lefticon noborder">
 					<div class="icon wui-icon thermometer-half-line"></div>
 					<label>Range</label>
 					<input type="range" name="range" value="">
 				</div>
-				<div class="field icon-left inline noborder">
+				<div class="field lefticon inline noborder">
 					<div class="icon wui-icon check-line"></div>
 					<label for="checkbox" class="pointer">Checkbox</label>
 					<input id="checkbox" type="checkbox" name="checkbox" value="1">
 				</div>
-				<div class="field icon-left">
+				<div class="field lefticon">
 					<div class="icon wui-icon chat-left-text-line"></div>
 					<label>Data</label>
-					<data class="name" value="data">data</data>
+					<data class="name" name="name" value="data">data</data>
 				</div>
 				<div class="text my-text">
 					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -278,10 +294,13 @@ HTML code:
 
 > [!NOTE]
 > Style classes assigned when `init()` is executed:
-> - Main element, according to `fieldMode`: `inline-fields` for `"inline"`, and for `"auto"` only outside mobile. Each field inverts the mode with the `inline` (in a row) or `stack` (in a column) class. In a row, the left icon and the label take a left column of width `--wui-form-label-inline-width`, and the data entry is aligned to the right: text fields fill the second column with the `fieldStyle` style, the switch, colorpicker, intensity and buttons keep their size, and `data` aligns its text to the right. In a column, the label floats over the data entry and, if it does not fit, is shortened with an ellipsis; in a `data` field without border (`noborder` class or `line` style) it wraps, and in a field with a switch, colorpicker, intensity, button or checkbox it stays on the left without floating, wraps and the control is aligned to the right. To change the width in a field, use the `bodyItems` `labelWidth` key or redefine the variable in a CSS rule that targets the field (for example, `#myForm .field.name { --wui-form-label-inline-width: 240px; }`).
-> - Main element, according to `fieldStyle`: `fill-fields`, `border-fields` or `line-fields` (fill, border or bottom line), plus `round-fields` (rounded corners) for `"roundfill"` and `"roundborder"`.
+> - Main element, according to `fieldLayout`: `inline-fields` for `"inline"`, and for `"auto"` only outside mobile. Each field inverts the mode with the `inline` (in a row) or `stack` (in a column) class. In a row, the left icon and the label take a left column of width `--wui-form-label-inline-width`, and the data entry is aligned to the right: text fields fill the second column with the `fieldStyle` style, the switch, colorpicker, intensity and buttons keep their size, and `data` aligns its text to the right. In a column, the label floats over the data entry and, if it does not fit, is shortened with an ellipsis; in a `data` field without border (`noborder` class or `line` style) it wraps, and in a field with a switch, colorpicker, intensity, button or checkbox it stays on the left without floating, wraps and the control is aligned to the right. To change the width in a field, use the `bodyItems` `labelWidth` key or redefine the variable in a CSS rule that targets the field (for example, `#myForm .field.name { --wui-form-label-inline-width: 240px; }`). To keep a long label from making the row grow, add the `clamp` class to the field (or `clamp-fields` to the main element): the label is limited to `--wui-form-label-inline-lines` lines (`2` by default) and centered, the cut text ends with an ellipsis, and the whole text is shown in the `title` when hovering over the label.
+> - Main element, according to `fieldStyle`: `box-fields` or `line-fields` (boxed field or bottom line).
 >
-> Do not declare these classes in the HTML: `fieldStyle` always adds its class (`fill-fields` by default) and it would be combined with the declared one, and `fieldMode` adds or removes `inline-fields`.
+> Do not declare these classes in the HTML: `fieldStyle` always adds its class (`box-fields` by default) and it would be combined with the declared one, and `fieldLayout` adds or removes `inline-fields`.
+
+> [!TIP]
+> A `<fieldset>` that contains only a `<legend>` behaves as a subtitle: it gets `margin-top: 10px` and its `<legend>` gets `top: 0`. Useful to title a list or another element placed directly in the form `.body`.
 
 JS Code:
 
@@ -323,28 +342,29 @@ item in `items` accepts:
 | name       | `string`         | `name` attribute of the input control. |
 | value      | `string\|number` | Initial value of the control. |
 | label      | `string\|object` | If `string`, creates a `<label>` with that text. If `object`, creates the `<label>` with no text (useful with `class`/`data` for integrations like `WUILanguage`) and accepts `for` (id of the control to bind). |
-| icon       | `object`         | `{ class }`. Adds the icon on the left of the field (`icon-left` class). |
-| iconRight  | `object`         | `{ class }`. Adds the icon on the right of the field (`icon-right` class). If `validate` is also defined, this icon is used and no empty icon is added. |
+| leftIcon   | `object`         | `{ class }`. Adds the icon on the left of the field (`lefticon` class). Alias: `icon` (version `0.16`). |
+| rightIcon  | `object`         | `{ class }`. Adds the icon on the right of the field (`righticon` class). If `validate` is also defined, this icon is used and no empty icon is added. Alias: `iconRight` (version `0.16`). |
 | options    | `array`          | For `select`/`wui-selectpicker`: array of `{ value, text, selected, class, data }`. |
-| id         | `string`         | Id of the container element (for `wui-*` types, the wrapping `<div>`). |
+| id         | `string`         | Id of the container element. Applies only to `wui-*` types (the wrapping `<div>`); native types use `inputId`. |
 | inputId    | `string`         | Id of the actual input control (the inner `<input>`/`<select>`). |
 | min/max    | `string\|number` | Limits for `number`, `date`, `month`, `week`, `time`, `range`. |
-| mode       | `string`         | `"inline"` or `"stack"`: adds that class to the field, which orders it in a row or in a column regardless of `fieldMode`. |
+| mode       | `string`         | `"inline"` or `"stack"`: adds that class to the field, which orders it in a row or in a column regardless of `fieldLayout`. |
 | labelWidth | `string`         | Width of the label column of the field in a row (for example, `"240px"`); redefines `--wui-form-label-inline-width` in the field. Default `"auto"`, which uses the form width. |
 | align      | `string`         | Alignment of the field content: `"left"` (default), `"center"` or `"right"`. `"center"` and `"right"` add that class to the field; `"left"` or undefined add no class. |
 | noborder   | `boolean`        | Adds the `noborder` class to the field. |
+| clamp      | `boolean`        | Adds the `clamp` class to the field: limits its label to `--wui-form-label-inline-lines` lines (see `inline`). |
 | autosize   | `boolean`        | For `textarea`: automatically adjusts the height. |
 | resize     | `string`         | For `textarea`: `"none"`, `"vertical"` or `"horizontal"`; adds the `noresize`, `vresize` or `hresize` class. |
 | hidden     | `boolean`        | Adds the `hidden` class to the field, which hides it. |
 | enabled    | `boolean`        | `false` disables the field, like `setEnabled(name, false)`: adds the `disabled` attribute to the control (or the `disabled` class to `data`) and the `disabled` class to the left icon. Default `true`. |
-| validate   | `boolean`        | Adds the `validate` class to the control and, if `iconRight` is not defined, an empty icon on the right (`icon-right` class). |
+| validate   | `boolean`        | Adds the `validate` class to the control and, if `rightIcon` is not defined, an empty icon on the right (`righticon` class). |
 | text       | `string`         | For the structural types `legend`, `p`, `message`: text content. |
 | class      | `string`         | Additional CSS class for the element. |
 | data       | `object`         | `data-*` attributes of the element. |
 
 `footerItems` is a flat array of button/link descriptors. Each item accepts `type` (`button`, default, or `link`),
 `class`, `data`, `text` (`string` or `{ class }` for text via `WUILanguage`), `icon: { class }`, and — only for
-`type: "link"` — `href`/`url` and `target`.
+`type: "link"` — `href`/`url` and `target`. A link (`type: "link"`) ignores `icon` and accepts `text` only as a `string`.
 
 Example:
 
@@ -353,7 +373,7 @@ const form = new WUIForm({
 	selector: ".wui-form.my-form",
 	bodyItems: [{
 		items: [
-			{ name: "nickname", type: "text", label: "Nickname", icon: { class: "wui-icon person-line" } },
+			{ name: "nickname", type: "text", label: "Nickname", leftIcon: { class: "wui-icon person-line" } },
 			{ name: "role", type: "wui-selectpicker", label: "Role", options: [
 				{ value: "user", text: "User" },
 				{ value: "admin", text: "Admin" }

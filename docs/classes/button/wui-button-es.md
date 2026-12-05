@@ -4,7 +4,7 @@
 
 # WUIButton
 
-Versión: `0.17`
+Versión: `0.18`
 
 Componente para la implementación de botones basada en el elemento HTML `<button>`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/button/wui-button-0.17.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.js) |
-| CSS  | [src/wui-js/main/button/wui-button-0.17.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.css) |
-| CSS  | [src/wui-js/main/button/wui-button-0.17.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.17.root.css) |
+| JS   | [src/wui-js/main/button/wui-button-0.18.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.18.js) |
+| CSS  | [src/wui-js/main/button/wui-button-0.18.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.18.css) |
+| CSS  | [src/wui-js/main/button/wui-button-0.18.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/button/wui-button-0.18.root.css) |
 
 ## Constructor
 
@@ -27,11 +27,11 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 | Propiedad    | Tipo       | Valor predeterminado | Descripción |
 | ------------ | ---------- | -------------------- | ----------- |
 | selector     | `string`   | `".wui-button"`      | (get/set)<br><br>Selector CSS que define el elemento HTML de tipo `HTMLButtonElement` que serán convertido en el objeto. En caso de existir más de un elemento coincidente con el selector se incluirá únicamente la primera coincidencia. |
-| iconClass    | `string`   | `null`               | (get/set)<br><br>Clase CSS aplicada a un elemento `<div>` renderizado antes del `<span>` dentro del botón. Cuando no es `null`, se antepone `<div class="{iconClass}">` al contenido del botón. Tiene precedencia sobre `iconImage`. |
+| iconClass    | `string`   | `null`               | (get/set)<br><br>Clase CSS aplicada a un elemento `<div>` renderizado antes del `<span>` dentro del botón. Cuando no es `null`, se agrega `<div class="{iconClass}">` al final del contenido existente del botón. Tiene precedencia sobre `iconImage`. |
 | iconImage    | `string`   | `null`               | (get/set)<br><br>URL de una imagen renderizada como `<img src="{iconImage}">` antes del `<span>` dentro del botón. Se usa solo cuando `iconClass` es `null`. |
-| text         | `string`   | `""`                 | (get/set)<br><br>Texto o contenido HTML del elemento. Se usa solo cuando `textClass` es `null`. |
+| text         | `string`   | `""`                 | (get/set)<br><br>Texto o contenido HTML del elemento. Se escribe dentro del `<span>` cuando `textClass` no es `null`, o directamente en el botón en caso contrario. Si el elemento HTML ya contiene texto, este prevalece sobre la propiedad; si está vacío, se usa `text`. |
 | textClass    | `string`   | `null`               | (get/set)<br><br>Clase CSS aplicada al elemento `<span>` renderizado dentro del botón. Cuando no es `null`, se renderiza `<span class="{textClass}">` en lugar del texto plano. |
-| textData     | `array`    | `null`               | (get/set)<br><br>Arreglo de pares `[key, value]` agregados como atributos `data-*` al elemento `<span>`. Requiere que `textClass` esté definido. Ejemplo: `[["id", "42"], ["lang", "es"]]` genera `data-id="42" data-lang="es"`. |
+| textData     | `object`   | `null`               | (get/set)<br><br>Objeto plano cuyas entradas se agregan como atributos `data-*` al elemento `<span>`. No admite arreglos. Requiere que `textClass` esté definido. Ejemplo: `{ id: "42", lang: "es" }` genera `data-id="42" data-lang="es"`. |
 | submit       | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `submit` al elemento `<button>`, aplicando los estilos de botón de envío. |
 | danger       | `boolean`  | `false`              | (get/set)<br><br>Cuando es `true`, agrega la clase CSS `danger` al elemento `<button>`, aplicando los estilos de botón de peligro. |
 | warning      | `boolean`  | `false`              | (get/set)<br><br>Obsoleta: alias de `danger`, se mantiene por compatibilidad. |
@@ -54,9 +54,9 @@ Componente para la implementación de botones basada en el elemento HTML `<butto
 | init         | `void`        | `init()`<br><br>Inicializa el objeto. |
 | focus        | `void`        | `focus()`<br><br>Da foco al botón. |
 | blur         | `void`        | `blur()`<br><br>Saca el foco al botón. |
-| select       | `select`      | `select()`<br><br>Selecciona el botón. |
-| unselect     | `unselect`    | `unselect()`<br><br>Deselecciona el botón. |
-| isSelected   | `isSelected`  | `isSelected()`<br><br>Retorna si el botón está seleccionado. |
+| select       | `void`        | `select()`<br><br>Selecciona el botón. Actúa solo si `selectable` y `enabled` son `true`. |
+| unselect     | `void`        | `unselect()`<br><br>Deselecciona el botón. Actúa solo si `selectable` y `enabled` son `true`. |
+| isSelected   | `boolean`     | `isSelected()`<br><br>Retorna si el botón está seleccionado. Retorna `false` si `selectable` o `enabled` es `false`. |
 | destroy      | `void`        | `destroy()`<br><br>Destructor. |
 
 ## Variables CSS
@@ -164,11 +164,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.15.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.17.css">
-<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.17.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.18.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/button/wui-button-0.18.css">
+<script type="text/javascript" src="/libraries/wui-js/main/button/wui-button-0.18.js"></script>
 ```
 
 Código HTML:

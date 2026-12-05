@@ -75,9 +75,8 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | addOption       | `void`               | `addOption(option)`<br><br>Parámetros:<br>**• option:** `object`.<br><br>Agrega una opción a la lista, según la definición de **Opciones de Menú**. |
 | hiddenOption    | `void`               | `hiddenOption(index[, hidden])`<br><br>Parámetros:<br>**• index:** `number`<br>**• hidden:** `boolean` (opcional, por defecto `true`)<br><br>Oculta (`true`) o muestra (`false`) la opción ubicada en la posición `index` de la lista, tanto en el elemento base `<select>` como en la lista de opciones del selector. |
 | enabledOption   | `void`               | `enabledOption(index[, enabled])`<br><br>Parámetros:<br>**• index:** `number`<br>**• enabled:** `boolean` (opcional, por defecto `true`)<br><br>Habilita (`true`) o deshabilita (`false`) la opción ubicada en la posición `index` de la lista, tanto en el elemento base `<select>` como en la lista de opciones del selector. |
-| ~~loadOptions~~ | `void`               | `loadOptions(options)` **Deprecado**, usar `refresh()` en su lugar.<br><br>Parámetros:<br>**• options:** `array`.<br><br>Carga un arreglo de opciones, limpiando las existentes previamente. |
+| setOptions      | `void`               | `setOptions([options])`<br><br>Parámetros:<br>**• options:** `array` *opcional*, arreglo de opciones. El valor predeterminado corresponde a la propiedad `options`.<br><br>Carga un arreglo de opciones, limpiando las existentes previamente. |
 | clearOptions    | `void`               | `clearOptions()`<br><br>Elimina todas las opciones de la lista. |
-| refresh         | `void`               | `refresh(options)`<br><br>Parámetros:<br>**• options:** `array`.<br><br>Carga un arreglo de opciones, limpiando las existentes previamente. |
 | open            | `void`               | `open()`<br><br>Abre la lista de opciones. En modo escritorio, reduce automáticamente la cantidad de opciones visibles para que la lista se ajuste dentro del ancestro más cercano que recorte contenido (`overflow: hidden`, `auto`, `scroll` o `clip`), además del límite del viewport. |
 | close           | `void`               | `close()`<br><br>Cierra la lista de opciones. |
 | toggle          | `void`               | `toggle()`<br><br>Alterna el estado de apertura de la lista de opciones. |
@@ -109,6 +108,7 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | `--wui-selectpicker-viewicon-iconcolor`              | Color del icono de la opción seleccionada. |
 | `~~--wui-selectpicker-viewinput-paddingleft~~`       | Padding izquierdo del campo de entrada de visualización. |
 | `--wui-selectpicker-viewinput-leftpadding`           | Padding izquierdo del campo de entrada de visualización. |
+| `--wui-selectpicker-viewinput-textalign`             | Alineación horizontal del texto del campo de entrada de visualización. |
 | `--wui-selectpicker-viewinput-textsize`              | Tamaño del texto del campo de visualización. |
 | `--wui-selectpicker-viewinput-textcolor-out`         | Color del texto del campo de entrada de visualización en estado normal. |
 | `--wui-selectpicker-viewinput-textcolor-over`        | Color del texto del campo de entrada de visualización en estado hover. |
@@ -137,6 +137,7 @@ Componente para la implementación de entradas de datos de tipo lista de selecci
 | `--wui-selectpicker-box-option-iconcolor-selected`   | Color del icono de las opciones de la caja desplegable en estado seleccionado. |
 | `--wui-selectpicker-box-option-iconcolor-disabled`   | Color del icono de las opciones de la caja desplegable en estado deshabilitado. |
 | `--wui-selectpicker-box-option-checkicon-src`        | Fuente de la imagen del icono de verificación de las opciones<br>(formato: `url()` o `none` para utilizar la fuente predeterminada). |
+| `--wui-selectpicker-box-option-textalign`            | Alineación horizontal del texto de las opciones de la caja desplegable. |
 | `--wui-selectpicker-box-option-textsize`             | Tamaño del texto de las opciones de la caja desplegable. |
 | `--wui-selectpicker-box-option-textcolor-empty`      | Color del texto de las opciones vacías de la caja desplegable. |
 | `--wui-selectpicker-box-option-textcolor-out`        | Color del texto de las opciones de la caja desplegable en estado normal. |

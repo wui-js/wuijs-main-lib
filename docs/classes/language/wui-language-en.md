@@ -230,7 +230,7 @@ const language = new WUILanguage({
 	mode: "json",
 	fixedDictionary: {
 		"{app}": "WUI/JS",
-		"{version}": "0.17.0"
+		"{version}": "0.18.0"
 	},
 	langDictionary: {
 		en: {
@@ -244,7 +244,7 @@ const language = new WUILanguage({
 
 language.load();
 // titles.welcome -> "Hello, welcome to WUI/JS"
-// texts.version  -> "WUI/JS version 0.17.0"
+// texts.version  -> "WUI/JS version 0.18.0"
 ```
 
 > [!IMPORTANT]

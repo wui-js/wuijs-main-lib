@@ -7,6 +7,140 @@
 
 # Registro de Cambios
 
+## [v0.18.0] - 2026-12-04
+
+Características:
+
+1. Se actualizó cargador de recursos `wui.js`.
+	- Se agregó la clase WUIIcon `0.16` en la entrada `libraries["0.18.0"]`.
+	- Se agregó la clase WUIButtonbar `0.1` en la entrada `libraries["0.18.0"]`.
+2. Se agregó la clase WUIButtonbar `0.1`, barra de botones basada en el elemento HTML `<button>`, al estilo de los controles segmentados de macOS/iOS. No depende de otras clases.
+	- Construye un elemento `<button>` por cada elemento de la propiedad `buttons`, con las opciones `iconClass`, `iconImage`, `text`, `textClass`, `textData`, `selectable`, `selected`, `enabled`, `hidden`, `onClick` y `onDblClick`. Los botones seleccionables llevan la clase `selectable`, y el seleccionado la clase `selected`.
+	- La propiedad `join` (`true` por defecto) dibuja los botones juntos dentro del borde, el fondo y la sombra de la barra, con un separador entre cada par; con `false`, los botones se separan por `--wui-buttonbar-button-margin` y cada uno toma el borde, el radio, el fondo y la sombra de la barra. La propiedad `flat` elimina la sombra.
+	- La propiedad `radio` (`true` por defecto) define la selección: excluyente (modo radio), como un control segmentado, o independiente por botón.
+	- `onClick(index, selected, options)` y `onDblClick(index, selected, options)` se ejecutan para los botones sin `onClick` u `onDblClick` propio; `selected` es `null` en los botones no seleccionables. El doble clic ejecuta antes los dos clics que lo componen.
+	- Métodos `getButton()`, `getSelected()`, `selectButton()`, `enableButton()` y `hiddenButton()`. Un botón oculto se retira del contenedor, de modo que los separadores y la unión de la barra se calculan sólo sobre los botones visibles.
+3. Se actualizó versión clase WUIBody a `0.12`.
+	- `import()` registra un error en la consola si no existe el elemento de destino, en lugar de fallar al reemplazar su HTML.
+	- Los mensajes de depuración de `import()` muestran el `id` del elemento entre comillas simples.
+4. Se actualizó versión clase WUIScrolly a `0.10`.
+	- La función `rafThrottle()` declarada dentro de `init()` pasó a ser el método privado `#rafThrottle()`.
+	- Se aplicaron las propiedades abreviadas de `js-0.2` §9 (`top` y `behavior`).
+	- El cálculo de la altura de una sección, repetido en `init()` y `goSection()`, pasó al método privado `#getSectionHeight()`.
+5. Se actualizó versión clase WUIIcon a `0.16`.
+	- Se agregó el ícono `diagram-tree2-line`.
+	- Se agregó el ícono `diagram-tree2-fill`.
+	- Se agregó el ícono `diagram-tree3-line`.
+	- Se agregó el ícono `diagram-tree3-fill`.
+	- Se agregó el ícono `files-line`.
+	- Se agregó el ícono `files-fill`.
+	- Se agregó el ícono `box-line`.
+	- Se agregó el ícono `box-fill`.
+	- Se agregó el ícono `shield-exclamation-line`.
+	- Se agregó el ícono `shield-exclamation-fill`.
+	- Se agregó el ícono `api-fill`.
+6. Se actualizó versión clase WUIModal a `0.15`.
+	- Se cambió el `z-index` de la clase `priority` de `101` a `1000`.
+	- Un modal con `priority` se abre con `z-index` `1001`, sin importar los modales abiertos; antes se apilaba sobre el de mayor `z-index` abierto, como los modales sin prioridad.
+	- La función `rafThrottle()` declarada dentro de `init()` pasó a ser el método privado `#rafThrottle()`.
+	- `#runTransition()` y `#cancelTransition()` se movieron antes de `#setStyle()`, según el orden canónico de `js-components`.
+7. Se actualizó versión clase WUISlider a `0.12`.
+	- La función `rafThrottle()` declarada dentro de `init()` pasó a ser el método privado `#rafThrottle()`.
+	- Se aplicaron las propiedades abreviadas de `js-0.2` §9 (`slide`).
+8. Se actualizó versión clase WUIPaging a `0.14`.
+	- Se agregó el método `addPage(options)`, que agrega una página al final con las opciones `target`, `content` y `scroll`, si no existe otra con el mismo `target`, y retorna su índice.
+	- La preparación de cada página (clases `selected`, `left` y `right`, y el seguimiento del desplazamiento) pasó al método privado `#preparePage()`, que usan `init()` y `addPage()`.
+	- Se agregó el método `removePage(target)`, que retira una página; si es la seleccionada, antes selecciona la anterior (o la siguiente si es la primera), y ajusta el índice actual y el historial.
+	- La función `rafThrottle()` declarada dentro de `init()` pasó a ser el método privado `#rafThrottle()`.
+9. Se actualizó versión clase WUITabs a `0.9`.
+	- Se renombró la propiedad `layout` a `tabsLayout`, con los valores `"topbar"` (por defecto) y `"bottombar"` en lugar de `"top"` y `"bottom"`, que agregan al componente la clase del mismo nombre en vez de `top` o `bottom`. Se agregó un alias de compatibilidad con la versión `0.8` para el nombre anterior y sus valores, incluido el del constructor.
+	- Se agregó la propiedad `tabsStyle` (`"join"` por defecto), con los valores `"join"` y `"strip"`, que agrega al componente las clases `join-tabs` o `strip-tabs`. Las esquinas redondeadas se definen con `--wui-tabs-tab-borderradius`. Reemplaza las clases `fill`, `border` y `round`, que se eliminaron.
+	- El estilo `"join"` une la pestaña seleccionada al cuerpo. El estilo `"strip"` ubica las pestañas en una barra separada del cuerpo, con un espacio entre ellas, borde transparente salvo en estado hover o seleccionado, y una línea de separación a la derecha de cada pestaña, salvo en la seleccionada, en la anterior a ella y en la última, al estilo de la barra de pestañas de Safari. La barra tiene color de fondo, margen horizontal, el mismo radio de borde que las pestañas y un relleno uniforme igual al margen de pestaña, de modo que las pestañas quedan centradas verticalmente y a la misma distancia de los extremos.
+	- Se agregó el método `enableTab()` y el estado deshabilitado de las pestañas (clase `disabled`): una pestaña deshabilitada no responde al clic ni a `select()`.
+	- Se agregaron las variables CSS `--wui-tabs-tab-height` (`40px` por defecto) y `--wui-tabs-tab-margin` (`5px` por defecto), alto y margen de las pestañas, que reemplazan los valores fijos.
+	- Se agregó la variable CSS `--wui-tabs-tab-borderradius` (`10px` por defecto), que reemplaza el radio fijo de las pestañas. Con la mitad de `--wui-tabs-tab-height` las pestañas quedan redondeadas (antes `20px` fijo en los estilos redondeados).
+	- Se agregaron las variables CSS `--wui-tabs-tab-bordercolor-disabled`, `--wui-tabs-tab-bgcolor-disabled`, `--wui-tabs-tab-iconcolor-disabled` y `--wui-tabs-tab-textcolor-disabled`.
+	- Se agregaron las variables CSS del estilo `"strip"`: `--wui-tabs-tab-strip-bgcolor`, `--wui-tabs-tab-strip-horizontalmargin`, `--wui-tabs-tab-strip-horizontalgap`, `--wui-tabs-tab-strip-separatorcolor-out`, `--wui-tabs-tab-strip-separatorcolor-over`, `--wui-tabs-tab-strip-separatorcolor-disabled` y `--wui-tabs-tab-strip-separator-verticalmargin`.
+10. Se actualizó versión clase WUIMenubar a `0.12`.
+	- Se unificaron las propiedades `topOptions`, `mainOptions` y `bottomOptions` en la propiedad `options`. Se agregó un alias de compatibilidad con la versión `0.11` para los nombres anteriores, incluido el del constructor: los botones asignados con `topOptions` o `bottomOptions` reciben `mobile: false` si no lo definen, de modo que mantienen su comportamiento en móvil.
+	- Se agregó la opción de botón `position`, con los valores `"top"`, `"center"` (por defecto) y `"bottom"`, que ubica el botón en la parte superior, media o inferior de la barra. Sólo aplica a los botones de primer nivel de `options`.
+	- Se agregó la opción de botón `mobile` (`true` por defecto), que define si el botón es visible en modo móvil. Sólo aplica a los botones de primer nivel de `options`. En móvil ya no se ocultan los botones superiores e inferiores: se ven todos los que no tengan `mobile: false`, en orden superior, central e inferior, de izquierda a derecha.
+	- Los elementos `.top`, `.main` y `.bottom` de la barra se unificaron en `.main`. Cada botón recibe la clase de su posición (`top`, `center` o `bottom`) y la clase `hidden-mobile` cuando `mobile` es `false`; el CSS los ubica con `order` y márgenes automáticos. Los separadores (`.separation.top` y `.separation.bottom`) se crean dentro de `.main` sólo cuando hay botones a ambos lados.
+	- Con `autoSeparation: false` y `centered: false`, el espacio entre los botones superiores y los centrales es de 5px (antes 15px, por el relleno de cada bloque).
+	- Se eliminó el alias de compatibilidad con la versión `0.10` (`topButtons`, `mainButtons`, `bottomButtons`, `getButtonOptions`, `selectButton` y `enableButton`).
+	- Se renombró la opción de botón `radioMode` a `radio`, con el mismo comportamiento y la misma propiedad que WUIButtonbar.
+	- Se renombró la opción de botón `buttons`, que define el submenú, a `options`, con la misma estructura de opciones.
+	- Se agregaron los métodos `addOption(option[, parentId])`, que agrega un botón a la barra o al submenú de otro botón (en la barra, la muestra si estaba vacía y crea los separadores que correspondan), y `removeOption(id)`, que retira un botón y su submenú (quita los separadores que sobran y oculta la barra si queda vacía).
+	- Se renombró el método privado `#addOption()`, que crea el botón de una opción sin agregarlo, a `#buildButton()`, según `js-components` §7 [8].
+	- La creación del botón de una opción en la barra principal (posición, clase `hidden-mobile` y ubicación), repetida en `init()` y `addOption()`, pasó al método privado `#addButton()`, y la de los separadores y la visibilidad de la barra al método privado `#refreshBar()`, que usan `init()`, `addOption()` y `removeOption()`.
+	- El submenú se muestra siempre expandido, con el texto de sus botones, en escritorio y móvil.
+	- La lista del submenú se alinea arriba en escritorio y móvil; `centered` sólo centra la barra.
+	- Las opciones anidadas del submenú se muestran como grupos colapsables con un chevron hacia abajo o hacia arriba (los mismos SVG de WUISelectpicker), en todos los niveles; antes una opción con hijos reemplazaba el contenido del submenú.
+	- Se agregó la propiedad `submenuMode` (`"panel"` por defecto, `"inner"`, `"quickpanel"` o `"smallpanel"`) y las variables `--wui-menubar-submenu-opener-openicon-src` y `--wui-menubar-submenu-opener-closeicon-src`.
+	- El botón de cierre del submenú muestra una x alineada a la derecha, en escritorio y móvil, con el ícono `close` (el `x-lg-line` de WUIIcon) y la variable `--wui-menubar-closeicon-src`. Se eliminaron los íconos `opener-close` y `mobile-opener-close` y sus variables `--wui-menubar-opener-closeicon-src` y `--wui-menubar-mobile-opener-closeicon-src`.
+	- `init()` aplica las clases `centered` y `compacted`, y `#addButton()` la clase `hidden-mobile`, con `classList.toggle()`.
+	- Se agregó la propiedad `onOpen`, función que se ejecuta al abrir el submenú y recibe el identificador del botón padre.
+	- **Cambio incompatible:** las propiedades `expansive`, `autoClose` y `fixed` se reemplazan por `barMode` (`"collapsed"` por defecto, `"expanded"` o `"autoexpand"`), sin alias. Se eliminan el botón expansor y el encabezado de la barra. El botón de cierre del submenú se muestra siempre y elegir una opción sin hijos cierra el submenú. La barra pegada a los bordes se obtiene con `--wui-menubar-margin` en `0px` (con unidad), que también quita el redondeo de la barra y su borde en los lados que tocan la pantalla. También se elimina la propiedad `hiddenPassiveBorder`, cuyo efecto ahora se deduce de `--wui-menubar-margin: 0px` (el borde de la barra desaparece en los lados que tocan la pantalla).
+	- En móvil, el alto del submenú se ajusta al contenido hasta el margen superior; la lista muestra desplazamiento sólo al alcanzarlo.
+	- En móvil, el panel del submenú no tiene redondeo inferior: ese borde queda detrás de la barra, y sus esquinas redondeadas dejaban un hueco visible junto a los extremos de la barra.
+	- Las variables `--wui-menubar-expander-*` se reemplazan por `--wui-menubar-close-bgcolor` y `--wui-menubar-close-iconcolor`.
+	- El botón de cierre del submenú no tiene efecto al pasar el cursor y su ícono usa `--wui-menubar-submenu-button-iconsize`.
+	- Se agregó la propiedad `submenuReselect` (`false` por defecto): con `true`, el submenú de un botón de primer nivel con `options` se abre sólo al pulsarlo cuando ya estaba seleccionado; la primera pulsación sólo lo selecciona y ejecuta su `onClick`. No aplica con `submenuMode: "quickpanel"` en escritorio.
+	- Se agregaron los valores `"quickpanel"` y `"smallpanel"` de `submenuMode` (clases `quickpanel-submenu` y `smallpanel-submenu`). En escritorio muestran un panel compacto, sin cabecera ni botón de cierre, sobre la barra y alineado con el botón que lo abre, con alto y ancho según su contenido (con tope en el ancho del panel normal) y que se cierra cuando el puntero (mouse) sale del menú. `"quickpanel"` se abre al pasar el puntero (mouse) sobre un botón de primer nivel con `options` y no muestra tooltips en la barra; `"smallpanel"` se abre con clic y muestra el tooltip sólo mientras el panel está cerrado. En móvil se comportan como `"panel"`.
+	- Se agregó la opción de botón `separator` (clase `separator`), que dibuja una línea de separación antes del botón, con el color `--wui-menubar-separation-bordercolor`. Aplica en el submenú, en los grupos de `submenuMode: "inner"` y en la barra en escritorio.
+	- **Cambio incompatible:** la propiedad `separations` se renombra a `autoSeparation`, sin alias.
+	- Las funciones `onClick` y `onSelect` (propiedades y opción de botón `onClick`) reciben `(id, enabled, option)`: `option` es una copia de la opción del botón, sin sus funciones.
+	- Con `submenuMode: "quickpanel"`, la barra muestra el tooltip al pasar el puntero sobre un botón sin `options`.
+	- Se agregó la variable `--wui-menubar-submenu-button-textsize` (`14px`, el tamaño de las opciones de WUISelectpicker): las opciones del submenú dejan de usar `--wui-menubar-button-textsize`, que queda sólo para la barra.
+	- Se agregó la variable `--wui-menubar-mobile-submenu-button-textsize` (`16px`, el tamaño de las opciones de WUISelectpicker en modo móvil): en modo móvil, el texto de las opciones del submenú deja de usar `--wui-menubar-submenu-button-textsize`.
+	- En escritorio, el panel compacto de `submenuMode: "quickpanel"` y `"smallpanel"` usa las medidas de las opciones de WUISelectpicker: botones de `30px` de alto, con `1px` de separación entre ellos, `10px` de relleno lateral y `10px` entre el ícono y el texto. El submenú normal y el modo móvil mantienen sus botones de `36px`.
+11. Se actualizó versión clase WUIList a `0.14`.
+	- Se corrigió un error: al selector de `.overflow` y `.text-overflow` de las celdas le faltaba la coma entre sus dos partes y nunca coincidía, así que el texto largo de una celda no se cortaba con puntos suspensivos y pasaba a dos líneas, sobre todo al abrir la botonera de la fila.
+	- Se agregaron las variables `--wui-list-row-leftpadding`, `--wui-list-row-rightpadding`, `--wui-list-row-borderleftinset` y `--wui-list-row-borderrightinset`. El padding se aplica al `strip` antes de la primera columna y después de la última. La sangría deja el borde inferior de la fila a esa distancia de los bordes de la lista. El borde pasó de cada celda a un `::after` del `strip`, y se eliminó la regla que dejaba sin borde la primera celda: una columna vacía de ancho fijo ya no simula el divisor con sangría.
+	- Se extrajeron de `print()` los métodos privados `#closeStrips()` (cierre de las filas deslizadas, antes duplicado), `#resolveButtonOption()` (opciones de botón por fila o generales, antes cuatro cadenas de ternarios) y `#getClientX()`.
+	- Se corrigió un error: en la segunda página o siguientes, y en listas con filas internas (`innerContent`), cerrar una fila deslizada o pulsar uno de sus botones buscaba la fila con `.row:nth-of-type()` por posición y apuntaba a otra fila o a ninguna (`TypeError`). Cada fila guarda ahora la referencia a su elemento.
+	- Se corrigió un error: `enableRow()` y `openInnerRow()` buscaban la fila por posición con `:nth-of-type()`, que falla en las mismas condiciones; ahora la buscan por `data-index`.
+	- Los eventos de deslizamiento de cada fila se registraban una vez por botón; ahora se registran una sola vez por fila.
+	- Se agregó la opción de fila `hidden` y el método `hiddenRow(index[, hidden])`, que oculta o muestra una fila y su fila interna con la clase `hidden`. Los bordes y los radios de la primera y la última fila, y el separador entre filas, pasaron a las clases `first` y `last`, que el componente asigna a la primera y la última fila visibles en `print()`, `hiddenRow()` y `openInnerRow()`, de modo que las filas ocultas no los reciben.
+12. Se actualizó versión clase WUITable a `0.15`.
+	- Se separó el tamaño del texto de la tabla en uno para las cabeceras de columna y otro para las celdas de fila: se eliminaron `--wui-table-textsize` y `--wui-table-mobile-textsize`, y se agregaron `--wui-table-column-textsize`, `--wui-table-row-textsize`, `--wui-table-mobile-column-textsize` y `--wui-table-mobile-row-textsize`. `font-size` pasó de `div.wui-table` a las reglas de `th` y `td`, en modo normal y móvil. Los valores por defecto de las filas conservan los anteriores (`12px` en escritorio y `14px` en móvil) y los de las columnas son 1px menores (`11px` y `13px`). Un proyecto que redefinía las variables eliminadas debe usar las nuevas.
+13. Se actualizó versión clase WUIForm a `0.17`.
+	- Se agregó el método `getComponent(name[, position])`, que retorna el elemento raíz del componente WUI (`wui-selectpicker`, `wui-datepicker`, `wui-timepicker`, `wui-colorpicker`, `wui-avatarpicker`, `wui-switch` o `wui-intensity`) de un campo, o `null` si el campo no tiene componente.
+	- Los valores de `fieldStyle` pasan a `"box"` (por defecto) y `"line"`, con las clases `box-fields` y `line-fields`: se eliminaron `"fill"`, `"roundfill"`, `"border"` y `"roundborder"`, y las clases `fill-fields`, `border-fields` y `round-fields`. El relleno, el borde y las esquinas del estilo `"box"` se definen con las variables CSS de los campos (`--wui-form-input-bordercolor-out`, `--wui-form-input-borderradius`).
+	- Se renombró la propiedad `fieldMode` a `fieldLayout`. Se agregó un alias de compatibilidad con la versión `0.16` para el nombre anterior, incluido el del constructor.
+	- Se agregó la clase `clamp` de campo (`clamp-fields` para todo el formulario) y la variable `--wui-form-label-inline-lines` (`2` por defecto): en un campo en fila la etiqueta se limita a esa cantidad de líneas y se centra, de modo que una etiqueta larga ya no hace crecer el campo. El texto cortado termina con puntos suspensivos y, al pasar el cursor sobre la etiqueta, se muestra completo en su `title`.
+	- Un `<fieldset>` que solo contiene un `<legend>` queda con `margin-top: 10px` y su `<legend>` con `top: 0`, lo que permite usarlo como subtítulo antes de una lista u otro elemento ubicado directo en el `.body` del formulario.
+	- Se renombraron las variables CSS `--wui-form-small-textsize` y `--wui-form-mobile-small-textsize` a `--wui-form-smalltextsize` y `--wui-form-mobile-smalltextsize`.
+	- Se agregó la clase `outertext` del cuerpo (`.body > .outertext`), un texto con borde fuera de los conjuntos de campos, con la opción `center`, y las variables CSS `--wui-form-outertext-borderradius`, `--wui-form-outertext-borderwidth`, `--wui-form-outertext-bordercolor` y `--wui-form-outertext-textcolor`.
+	- La función `rafThrottle()` declarada dentro de `init()` pasó a ser el método privado `#rafThrottle()`.
+	- Se renombraron las clases de campo `icon-left` e `icon-right` a `lefticon` y `righticon`, y las opciones de ítem `icon` e `iconRight` a `leftIcon` y `rightIcon`. Las opciones conservan un alias de compatibilidad con la versión `0.16`; las clases no.
+	- El espacio de `40px` de un campo `righticon` se reserva sólo mientras su ícono derecho está visible (sin la clase `hidden`): un campo con validación ya no lo reserva mientras es válido, y un ícono derecho permanente lo conserva siempre.
+	- El label de un campo deja de recibir la clase `fixed` por la sola presencia de un `<data>`: queda flotante sólo mientras el `<data>` es visible (`:has(~ data:not([style*="display: none"]))`). Un campo con un control y un `<data>` que alternan por `style.display` mantiene el label según el control cuando el `<data>` está oculto. `fixed` queda para los campos `date`, `time` y `range`.
+	- En un campo `righticon` con la clase `invalid`, el `.opener` (chevron) de `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker` y `WUIColorpicker` se oculta (`visibility: hidden`), para que no quede bajo el ícono de validación; reaparece al retirarse `invalid`.
+14. Se actualizó versión clase WUIFormat a `0.9`.
+	- Se corrigió un error: `Number.prototype.wuiToString()`, `Date.prototype.wuiLoad()` y `Date.prototype.wuiToString()` completaban con los valores por defecto el objeto `options` recibido, modificando el objeto de quien llama. Ahora trabajan sobre una copia combinada con los valores por defecto.
+	- Se corrigió un error: el patrón `yy` de `Date.prototype.wuiToString()` devolvía una cadena vacía; ahora devuelve los dos últimos dígitos del año.
+	- Se corrigió un error: los formatos `numeric` y `longtime` de `Date.prototype.wuiToString()` no eliminaban los espacios del patrón (`2026 11 26 09 05 07`); ahora devuelven `20261126090507` y `2026-11-26T09:05:07`, el mismo formato que lee `wuiLoad()`.
+	- Se eliminó de `Date.prototype.wuiToString()` una rama para `rfc1123` y `rfc2616` que no se ejecutaba, porque esos formatos retornan antes con `toUTCString()`.
+15. Se actualizó versión clase WUIDatepicker a `0.16`.
+	- La selección de una opción, repetida en `#printMonths()` y `#printDays()`, pasó al método privado `#selectOption()`.
+	- Se corrigió un error: al elegir un mes, el encabezado del período reemplazaba con `innerHTML` sus elementos `.text` y `.icon`, y desde entonces no se actualizaba al navegar ni mostraba el ícono. Ahora sólo se actualiza el texto.
+	- Se corrigió un error: al deseleccionar la opción seleccionada, la fecha de navegación quedaba en `null` y `prev()` o `next()` lanzaban un `TypeError`. La fecha de navegación ahora conserva la de la opción.
+16. Se actualizó versión clase WUIColorpicker a `0.16`.
+	- La función `rafThrottle()` declarada dentro de `init()` pasó a ser el método privado `#rafThrottle()`.
+17. Se actualizó versión clase WUIAvatarpicker a `0.4`.
+	- Se aplicaron las propiedades abreviadas de `js-0.2` §9 (`width` y `height`).
+18. Se actualizó versión clase WUIIntensity a `0.9`.
+	- La correspondencia entre valor e intensidad (`none`, `low`, `half` y `high`), escrita tres veces con `switch` en el setter `value` y en el evento `input`, pasó al dato estático privado `#intensities`.
+	- Se corrigió un error: `init()` no aplicaba el valor inicial (`value`) al `range` ni a `data-value`; el componente quedaba en `3` y sin `data-value`, también con `enabled: false`.
+19. Se actualizó versión clase WUIButton a `0.18`.
+	- Se corrigió un error: el ícono con `float-left` o `float-right` es absoluto y no reservaba espacio, de modo que se superponía con el texto del botón. El botón con un ícono visible usa un relleno horizontal de `15px` (antes `clamp()` con `2.5vw`) y reserva el espacio del ícono en su lado (separación del ícono, tamaño del ícono y `5px` entre el ícono y el texto), de modo que crece con su texto. El ícono con `hidden`, y en modo móvil el ícono con `mobile-disabled`, no reservan espacio.
+20. Se cambió el orden canónico de las clases: WUISlider, WUIPaging y WUITabs (antes WUIPaging, WUISlider y WUITabs), en `class-order.md`, el README y `package.json`.
+	- Se agregó WUIButtonbar después de WUIButton.
+21. Se modificó la clase WUISelectpicker `0.16`, sin cambio de versión.
+	- En escritorio, las opciones de la caja tienen `1px` de separación entre ellas. El alto máximo de la lista suma esa separación y sigue mostrando 11 opciones. La caja de modo móvil no cambia.
+	- Se agregaron las variables `--wui-selectpicker-viewinput-textalign` y `--wui-selectpicker-box-option-textalign` (`left` por defecto), que definen la alineación horizontal del texto del campo de visualización y de las opciones de la caja.
+
 ## [v0.17.0] - 2026-11-07
 
 Características:

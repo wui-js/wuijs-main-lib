@@ -1,7 +1,7 @@
 # CSS — Components
 
 Rules for the style sheets of the component classes of a WUIJS library: `{prefix}-{component}-{version}.css`,
-`{prefix}-{component}-{version}.root.css` and the complementary sheets of a component. They extend `css-0.1.md` and
+`{prefix}-{component}-{version}.root.css` and the complementary sheets of a component. They extend `css-0.2.md` and
 never repeat it.
 
 ## 1. Header
@@ -63,7 +63,7 @@ iframe {
 
 ## 4. Rule order
 
-The structure that `css-0.1.md` §4 follows is the HTML structure of the component: the root element, then its children
+The structure that `css-0.2.md` §4 follows is the HTML structure of the component: the root element, then its children
 in the order the class builds them (the order of its `#htmlElements`).
 
 The `.root.css` sheet is exempt from rule order, since it holds a single `:root` block.
@@ -121,7 +121,7 @@ The values a project may customize are library variables, declared in the compon
 ## 6. Local variables
 
 A local variable is a custom property whose name has no library prefix (`--button-radius`). It is declared inside a rule
-as the first declaration (`css-0.1.md` §5.1) and serves only that rule and its descendants.
+as the first declaration (`css-0.2.md` §5.1) and serves only that rule and its descendants.
 
 - Its name is kebab-case and starts with a word of the component (`--button-radius`, `--box-filter`).
 - A value that a project should be able to customize is a library variable (§5), not a local one.
