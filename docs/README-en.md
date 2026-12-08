@@ -14,9 +14,9 @@
 |                      | |
 | -------------------- | --- |
 | **Library name**     | `wuijs-main-lib` |
-| **Library version**  | `0.18.0` ([Change Log](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/CHANGELOG-en.md)) |
+| **Library version**  | `0.18.1` ([Change Log](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/CHANGELOG-en.md)) |
 | **NPM package**      | `@wui-js/main` ([npm](https://www.npmjs.com/package/@wui-js/main)) |
-| **Document version** | `0.18.0.20261121.0` |
+| **Document version** | `0.18.1.20261206.0` |
 | **License**          | `Apache License 2.0` |
 | **Author**           | `Sergio E. Belmar V. <wuijs.project@gmail.com>` |
 | **Repository**       | [https://github.com/wui-js/wuijs-main-lib](https://github.com/wui-js/wuijs-main-lib) |
@@ -109,7 +109,7 @@ WUI/JS Main Lib is part of the WUI/JS project, which currently consists of 8 rep
 | [WUIBody](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/body/wui-body-en.md)                         | `0.12`  | Utilities for HTML body management. Allows the import of CSS/JS/HTML content and facilitates implementation in native mobile environments. |
 | [WUILanguage](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/language/wui-language-en.md)             | `0.10`  | Utilities for interfaces with different languages management. Allows you to load language files in JS or JSON format and dynamically update the content of HTML elements based on the language. |
 | [WUIScrolly](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/scrolly/wui-scrolly-en.md)                | `0.10`  | Utilities for animating HTML elements management using the "onscroll" event of the HTML page body. |
-| [WUIIcon](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/icon/wui-icon-en.md)                         | `0.16`  | Pre-designed icons set loaded via CSS, for use in interfaces. |
+| [WUIIcon](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/icon/wui-icon-en.md)                         | `0.17`  | Pre-designed icons set loaded via CSS, for use in interfaces. |
 | [WUIFade](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/fade/wui-fade-en.md)                         | `0.8`   | Utilities for fading out and fading control in HTML elements with opacity. |
 | [WUILoader](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/loader/wui-loader-en.md)                   | `0.7`   | Component for the implementation of loading animations. |
 | [WUITooltip](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tooltip/wui-tooltip-en.md)                | `0.7`   | Component for the implementation of tooltip texts. |
@@ -120,8 +120,8 @@ WUI/JS Main Lib is part of the WUI/JS project, which currently consists of 8 rep
 | [WUIMenubar](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/menubar/wui-menubar-en.md)                | `0.12`  | Component for the implementation of menu bars. |
 | [WUITree](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/tree/wui-tree-en.md)                         | `0.3`   | Component for the implementation of collapsible node trees. |
 | [WUIList](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/list/wui-list-en.md)                         | `0.14`  | Component for the implementation of data lists and buttons for each row optionally. |
-| [WUITable](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/table/wui-table-en.md)                      | `0.15`  | Component for the implementation of data tables. Unlike the `WUIList` component, the `WUITable` component includes a column header. |
-| [WUIForm](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/form/wui-form-en.md)                         | `0.17`  | Component for the implementation of data forms. This component allows the implementation of HTML data input elements such as `<input>`, `<select>`, and `<textarea>`, and WUI library objects such as `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity`, and `WUIButton`. |
+| [WUITable](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/table/wui-table-en.md)                      | `0.16`  | Component for the implementation of data tables. Unlike the `WUIList` component, the `WUITable` component includes a column header. |
+| [WUIForm](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/form/wui-form-en.md)                         | `0.18`  | Component for the implementation of data forms. This component allows the implementation of HTML data input elements such as `<input>`, `<select>`, and `<textarea>`, and WUI library objects such as `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity`, and `WUIButton`. |
 | [WUIFormat](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/format/wui-format-en.md)                   | `0.9`   | Utilities for management and validation `string`, `number` and `Date` data formats. |
 | [WUISelectpicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/selectpicker/wui-selectpicker-en.md) | `0.16`  | Component for the implementation of multiple or exclusive selection list data inputs based on HTML element `<select>`. |
 | [WUIDatepicker](https://github.com/wui-js/wuijs-main-lib/blob/main/docs/classes/datepicker/wui-datepicker-en.md)       | `0.16`  | Component for the implementation of date type data inputs based on HTML element `<input type="date">`. |
@@ -180,7 +180,7 @@ To install the WUI/JS library from GitHub, you must clone the official distribut
 Assuming the project where it will be deployed has a source directory: `./src` and within that, a `./src/libraries` library directory, you must type the following in the terminal:
 
 ```bash
-git clone --branch v0.18.0 https://git@github.com/wui-js/wuijs-main-lib.git
+git clone --branch v0.18.1 https://git@github.com/wui-js/wuijs-main-lib.git
 cp -r ./wuijs-main-lib/src/wui-js/ ../src/libraries/
 ```
 
@@ -232,8 +232,8 @@ HTML code:
 		<meta name="theme-color" content="">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/loader/wui-loader-0.7.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/loader/wui-loader-0.7.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.root.css">
@@ -252,10 +252,10 @@ HTML code:
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/tree/wui-tree-0.3.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/list/wui-list-0.14.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.root.css">
-		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.18.root.css">
+		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.18.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.root.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.css">
 		<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.root.css">
@@ -286,7 +286,7 @@ HTML code:
 		<script type="text/javascript" src="/libraries/wui-js/main/body/wui-body-0.12.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/language/wui-language-0.10.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/scrolly/wui-scrolly-0.10.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.16.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/icon/wui-icon-0.17.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/fade/wui-fade-0.8.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/loader/wui-loader-0.7.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/tooltip/wui-tooltip-0.7.js"></script>
@@ -297,8 +297,8 @@ HTML code:
 		<script type="text/javascript" src="/libraries/wui-js/main/menubar/wui-menubar-0.12.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/tree/wui-tree-0.3.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/list/wui-list-0.14.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.15.js"></script>
-		<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.17.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.16.js"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.18.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/format/wui-format-0.9.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/selectpicker/wui-selectpicker-0.16.js"></script>
 		<script type="text/javascript" src="/libraries/wui-js/main/datepicker/wui-datepicker-0.16.js"></script>
@@ -345,7 +345,7 @@ This loader allows you to integrate all WUI libraries into a web page, either fu
 		<meta name="application-name" content="">
 		<meta name="theme-color" content="">
 		<link type="text/css" rel="stylesheet" href="./settings/wui.root.css">
-		<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.0"></script>
+		<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.1"></script>
 	</head>
 	<body>
 	</body>
@@ -368,7 +368,7 @@ Optionally, libraries can be included individually. To do this, add them to the 
 Library names passed in the `class` parameter should not contain the version suffix (`-x.x`) as the version will be automatically defined by the simple load script.
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.0&c=selectpicker,switch"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.1&c=selectpicker,switch"></script>
 ```
 
 > [!NOTE]
@@ -377,7 +377,7 @@ Library names passed in the `class` parameter should not contain the version suf
 Additionally, you can omit loading the `root.css` files for each library by adding the `root` parameter with the value `0` (zero) to the `wui.js` file URL.
 
 ```html
-<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.0&c=selectpicker,switch&r=0"></script>
+<script type="text/javascript" src="/libraries/wui-js/main/wui.js?v=0.18.1&c=selectpicker,switch&r=0"></script>
 ```
 
 > [!TIP]

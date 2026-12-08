@@ -7,6 +7,27 @@
 
 # Registro de Cambios
 
+## [v0.18.1] - 2026-12-06
+
+Características:
+
+1. Se actualizó cargador de recursos `wui.js`.
+	- Se agregó la clase WUIIcon `0.17` en la entrada `libraries["0.18.1"]`.
+	- Se agregó la clase WUITable `0.16` en la entrada `libraries["0.18.1"]`.
+	- Se agregó la clase WUIForm `0.18` en la entrada `libraries["0.18.1"]`.
+2. Se actualizó versión clase WUIIcon a `0.17`.
+	- Se agregó el ícono `passport-line`.
+	- Se agregó el ícono `passport-fill`.
+	- Se agregó el ícono `gender-line`.
+	- Se agregó el ícono `gender-female-line`.
+	- Se agregó el ícono `gender-male-line`.
+	- Se agregó el ícono `rings-line`.
+	- Se agregó el ícono `rings-fill`.
+3. Se actualizó versión clase WUITable a `0.16`.
+	- Se corrigió la alineación horizontal de los elementos `wui-icon` en las celdas: con `align` `"center"` o `"right"` (en la tabla, la sección o la columna) el ícono permanecía a la izquierda, porque `text-align` no mueve un elemento de bloque. Se agregaron reglas que aplican márgenes automáticos al `wui-icon` en esos casos.
+4. Se actualizó versión clase WUIForm a `0.18`.
+	- Se agregó la propiedad `class` a los campos de `buildHtml`, que agrega clases al elemento `.field`.
+
 ## [v0.18.0] - 2026-12-05
 
 Características:

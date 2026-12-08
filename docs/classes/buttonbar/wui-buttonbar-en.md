@@ -126,8 +126,8 @@ nav {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/buttonbar/wui-buttonbar-0.1.root.css">
 <link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/buttonbar/wui-buttonbar-0.1.css">
 <script type="text/javascript" src="/libraries/wui-js/main/buttonbar/wui-buttonbar-0.1.js"></script>

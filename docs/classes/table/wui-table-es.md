@@ -4,7 +4,7 @@
 
 # WUITable
 
-Versión: `0.15`
+Versión: `0.16`
 
 Componente para la implementación de tablas de datos. A diferencia del objeto `WUIList`, el objeto `WUITable` incluye una cabecera de columnas.
 
@@ -12,9 +12,9 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/table/wui-table-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.js) |
-| CSS  | [src/wui-js/main/table/wui-table-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.css) |
-| CSS  | [src/wui-js/main/table/wui-table-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.root.css) |
+| JS   | [src/wui-js/main/table/wui-table-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.16.js) |
+| CSS  | [src/wui-js/main/table/wui-table-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.16.css) |
+| CSS  | [src/wui-js/main/table/wui-table-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.16.root.css) |
 
 ## Constructor
 
@@ -35,7 +35,7 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 | total        | `number`   | `0`                  | (get)<br><br>Número total de filas. |
 | columns      | `array`    | `[]`                 | (get/set)<br><br>Lista de columnas de la tabla, según la definición de **Opciones de Columna**. |
 | rows         | `array`    | `[]`                 | (get/set)<br><br>Lista de filas de la tabla, según la definición de **Opciones de Fila**. |
-| align        | `string`   | `"left"`             | (get/set)<br><br>Modo de alineación horizontal del contenido de la tabla.<br><br>Valores:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
+| align        | `string`   | `"left"`             | (get/set)<br><br>Modo de alineación horizontal del contenido de la tabla. Aplica al texto y a los elementos `wui-icon` de las celdas.<br><br>Valores:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
 | valign       | `string`   | `"middle"`           | (get/set)<br><br>Modo de alineación vertical del contenido de la tabla.<br><br>Valores:<br>• `"top"`<br>• `"middle"`<br>• `"bottom"` |
 | sortable     | `boolean`  | `true`               | (get/set)<br><br>Define si las filas son ordenables por columna. |
 | resizable    | `boolean`  | `true`               | (get/set)<br><br>Define si las columnas son redimensionables. |
@@ -52,7 +52,7 @@ Componente para la implementación de tablas de datos. A diferencia del objeto `
 | --------- | --------- | -------------------- | ----------- |
 | label     | `string`  | `""`                 | Etiqueta de la columna. |
 | width     | `string`  | `undefined`          | Ancho de la columna. Este puede estar expresado como número asociado a píxeles o en formato compatible CSS. |
-| align     | `string`  | `WUITable.align`     | Modo de alineación horizontal del contenido de la columna. Esta opción tiene prioridad sobre la propiedad `align`.<br><br>Valores:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
+| align     | `string`  | `WUITable.align`     | Modo de alineación horizontal del contenido de la columna, texto y elementos `wui-icon` incluidos. Esta opción tiene prioridad sobre la propiedad `align`.<br><br>Valores:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
 | valign    | `string`  | `WUITable.valign`    | Modo de alineación vertical del contenido de la columna. Esta opción tiene prioridad sobre la propiedad `valign`.<br><br>Valores:<br>• `"top"`<br>• `"middle"`<br>• `"bottom"` |
 | sortable  | `boolean` | `WUITable.sortable`  | Define si las filas son ordenables en base a la columna. Esta opción tiene prioridad sobre la propiedad `sortable`. |
 | resizable | `boolean` | `WUITable.resizable` | Define si la columna es redimensionables. Esta opción tiene prioridad sobre la propiedad `resizable`. |
@@ -210,9 +210,9 @@ footer {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.16.js"></script>
 ```
 
 Código HTML:

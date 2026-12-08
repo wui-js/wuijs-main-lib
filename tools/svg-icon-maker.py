@@ -7,7 +7,7 @@ import urllib.parse
 import argparse
 
 # Default arguments
-DEFAULT_CSS_PATH = "../src/wui-js/main/icon/wui-icon-0.16.css"
+DEFAULT_CSS_PATH = "../src/wui-js/main/icon/wui-icon-0.17.css"
 DEFAULT_OUT_DIR = "../imgs/icons/"
 DEFAULT_ICON_COLOR = "#a2a9b6"
 DEFAULT_ICON_SIZE = 24

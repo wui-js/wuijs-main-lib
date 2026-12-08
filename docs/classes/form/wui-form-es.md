@@ -4,7 +4,7 @@
 
 # WUIForm
 
-Versión: `0.17`
+Versión: `0.18`
 
 Componente para la implementación de formularios de datos. Este componente permite la implementación de elementos HTML de entrada de datos tales como `<input>`, `<select>` y `<textarea>` y objetos de la librería WUI como `WUISelectpicker`, `WUIDatepicker`, `WUITimepicker`, `WUIColorpicker`, `WUISwitch`, `WUIIntensity` y `WUIButton`.
 
@@ -12,9 +12,9 @@ Componente para la implementación de formularios de datos. Este componente perm
 
 | Tipo | Archivo |
 |:----:| ------- |
-| JS   | [src/wui-js/main/form/wui-form-0.17.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.js) |
-| CSS  | [src/wui-js/main/form/wui-form-0.17.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.css) |
-| CSS  | [src/wui-js/main/form/wui-form-0.17.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.17.root.css) |
+| JS   | [src/wui-js/main/form/wui-form-0.18.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.18.js) |
+| CSS  | [src/wui-js/main/form/wui-form-0.18.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.18.css) |
+| CSS  | [src/wui-js/main/form/wui-form-0.18.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/form/wui-form-0.18.root.css) |
 
 ## Constructor
 
@@ -209,11 +209,11 @@ nav {
 Cabecera HTML:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.16.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.17.css">
-<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.17.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/icon/wui-icon-0.17.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.18.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/form/wui-form-0.18.css">
+<script type="text/javascript" src="/libraries/wui-js/main/form/wui-form-0.18.js"></script>
 ```
 
 Código HTML:
@@ -359,8 +359,8 @@ un `<fieldset>` propio. `align` es opcional: `"center"` agrega la clase `center`
 | enabled    | `boolean`        | `false` deshabilita el campo, igual que `setEnabled(name, false)`: agrega el atributo `disabled` al control (o la clase `disabled` a `data`) y la clase `disabled` al ícono izquierdo. Por defecto `true`. |
 | validate   | `boolean`        | Agrega la clase `validate` al control y, si no se define `rightIcon`, un ícono vacío a la derecha (clase `righticon`). |
 | text       | `string`         | Para los tipos estructurales `legend`, `p`, `message`: contenido de texto. |
-| class      | `string`         | Clase CSS adicional del elemento. |
-| data       | `object`         | Atributos `data-*` del elemento. |
+| class      | `string`         | Clases CSS agregadas al elemento `.field` (separadas por espacios). En los tipos `wui-*` se aplican además al `<div>` envolvente, y en los tipos estructurales (`legend`, `hr`, `div`, `p`, `message`, que no tienen `.field`) al propio elemento. |
+| data       | `object`         | Atributos `data-*` del elemento `.field`. En los tipos `wui-*` se aplican además al `<div>` envolvente.                                                                                                                                            |
 
 `footerItems` es un arreglo plano de descriptores de botón/enlace. Cada elemento admite `type` (`button`, por
 defecto, o `link`), `class`, `data`, `text` (`string` o `{ class }` para texto vía `WUILanguage`), `icon: { class }`,
@@ -373,7 +373,7 @@ const form = new WUIForm({
 	selector: ".wui-form.my-form",
 	bodyItems: [{
 		items: [
-			{ name: "nickname", type: "text", label: "Nickname", leftIcon: { class: "wui-icon person-line" } },
+			{ name: "nickname", type: "text", class: "my-field", label: "Nickname", leftIcon: { class: "wui-icon person-line" } },
 			{ name: "role", type: "wui-selectpicker", label: "Role", options: [
 				{ value: "user", text: "User" },
 				{ value: "admin", text: "Admin" }

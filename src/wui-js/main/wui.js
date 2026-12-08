@@ -1,7 +1,7 @@
 /*
  * @file wui.js
  * @class WUI
- * @version 0.18.0
+ * @version 0.18.1
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
@@ -15,7 +15,7 @@
 		const getParams = get.split("&");
 		const jsParams = {};
 		const cacheBuster = Date.now();
-		const version = "0.18.0";
+		const version = "0.18.1";
 		const libraries = {};
 		const createResource = (tag, attributes) => {
 			return new Promise((resolve, reject) => {
@@ -323,6 +323,11 @@
 			"intensity": { v: "0.9" },
 			"button": { v: "0.18" },
 			"buttonbar": { v: "0.1" }
+		});
+		libraries["0.18.1"] = Object.assign({}, libraries["0.18.0"], {
+			"icon": { v: "0.17" },
+			"table": { v: "0.16" },
+			"form": { v: "0.18" }
 		});
 		const tasks = [];
 		let ver = version;

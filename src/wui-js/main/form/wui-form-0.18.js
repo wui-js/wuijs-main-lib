@@ -1,14 +1,14 @@
 /*
- * @file wui-form-0.17.js
+ * @file wui-form-0.18.js
  * @class WUIForm
- * @version 0.17
+ * @version 0.18
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIForm {
 
-	static version = "0.17";
+	static version = "0.18";
 	static #defaults = {
 		selector: ".wui-form",
 		bodyItems: [],
@@ -158,8 +158,8 @@ class WUIForm {
 		if (typeof (attr.id) === "string" && attr.id !== "") {
 			element.id = attr.id;
 		}
-		if (typeof (attr.class) === "string" && attr.class !== "") {
-			element.className = attr.class;
+		if (typeof (attr.class) === "string" && attr.class.trim() !== "") {
+			element.classList.add(...attr.class.trim().split(/\s+/));
 		}
 		if (typeof (attr.data) === "object" && !Array.isArray(attr.data) && attr.data !== null) {
 			Object.assign(element.dataset, attr.data);
@@ -293,8 +293,8 @@ class WUIForm {
 							}
 							fieldset.append(element);
 						} else {
-							const field = document.createElement("div");
-							field.className = "field";
+							const field = this.#buildElement("div", { class: item.class, data: item.data });
+							field.classList.add("field");
 							if (typeof (item.mode) === "string" && item.mode.match(/^(inline|stack)$/i)) {
 								field.classList.add(item.mode.toLowerCase());
 							}
@@ -660,7 +660,7 @@ class WUIForm {
 					}
 				}
 				if (label instanceof HTMLLabelElement) {
-					if (type.match(/^(date|time|range)$/)) {
+					if (tag === "data" || type.match(/^(date|time|range)$/)) {
 						label.classList.add("fixed");
 					}
 					if (input.value !== "" || type.match(/date|time/)) {

@@ -4,7 +4,7 @@
 
 # WUITable
 
-Version: `0.15`
+Version: `0.16`
 
 Component for the implementation of data tables. Unlike the `WUIList` object, the `WUITable` object includes a column header.
 
@@ -12,9 +12,9 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/main/table/wui-table-0.15.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.js) |
-| CSS  | [src/wui-js/main/table/wui-table-0.15.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.css) |
-| CSS  | [src/wui-js/main/table/wui-table-0.15.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.15.root.css) |
+| JS   | [src/wui-js/main/table/wui-table-0.16.js](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.16.js) |
+| CSS  | [src/wui-js/main/table/wui-table-0.16.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.16.css) |
+| CSS  | [src/wui-js/main/table/wui-table-0.16.root.css](https://github.com/wui-js/wuijs-main-lib/blob/main/src/wui-js/main/table/wui-table-0.16.root.css) |
 
 ## Constructor
 
@@ -35,7 +35,7 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | total        | `number`   | `0`            | (get)<br><br>Total number of rows. |
 | columns      | `array`    | `[]`           | (get/set)<br><br>List of columns in the table, as defined by **Column Options**. |
 | rows         | `array`    | `[]`           | (get/set)<br><br>List of rows in the tabla, as defined by **Row Options**. |
-| align        | `string`   | `"left"`       | (get/set)<br><br>Horizontal alignment mode for table content.<br><br>Values:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
+| align        | `string`   | `"left"`       | (get/set)<br><br>Horizontal alignment mode for table content. It applies to the text and to the `wui-icon` elements of the cells.<br><br>Values:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
 | valign       | `string`   | `"middle"`     | (get/set)<br><br>Vertical alignment mode for table content.<br><br>Values:<br>• `"top"`<br>• `"middle"`<br>• `"bottom"` |
 | sortable     | `boolean`  | `true`         | (get/set)<br><br>Defines whether rows are sortable by column. |
 | resizable    | `boolean`  | `true`         | (get/set)<br><br>Defines whether columns are resizable. |
@@ -52,7 +52,7 @@ Component for the implementation of data tables. Unlike the `WUIList` object, th
 | --------- | --------- | -------------------- | ----------- |
 | label     | `string`  | `""`                 | Column label. |
 | width     | `string`  | `undefined`          | Column width. This can be expressed as a number associated with pixels or in a CSS compatible format. |
-| align     | `string`  | `WUITable.align`     | Horizontal alignment mode for column content. This option takes precedence over the `align` property.<br><br>Values:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
+| align     | `string`  | `WUITable.align`     | Horizontal alignment mode for column content, text and `wui-icon` elements included. This option takes precedence over the `align` property.<br><br>Values:<br>• `"left"`<br>• `"center"`<br>• `"right"` |
 | valign    | `string`  | `WUITable.valign`    | Vertical alignment mode for column content. This option takes precedence over the `valign` property.<br><br>Values:<br>• `"top"`<br>• `"middle"`<br>• `"bottom"` |
 | sortable  | `boolean` | `WUITable.sortable`  | Defines whether rows are sortable by column. This option takes precedence over the `sortable` property. |
 | resizable | `boolean` | `WUITable.resizable` | Defines whether the column is resizable. This option takes precedence over the `resizable` property. |
@@ -210,9 +210,9 @@ footer {
 HTML head:
 
 ```html
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.root.css">
-<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.15.css">
-<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.15.js"></script>
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.root.css">
+<link type="text/css" rel="stylesheet" href="/libraries/wui-js/main/table/wui-table-0.16.css">
+<script type="text/javascript" src="/libraries/wui-js/main/table/wui-table-0.16.js"></script>
 ```
 
 HTML code:
